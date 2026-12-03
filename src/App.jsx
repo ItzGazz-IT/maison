@@ -1,0 +1,31 @@
+import { StoreProvider } from './store.jsx';
+import { useSmoothScroll } from './hooks/useSmoothScroll.js';
+import Nav from './components/Nav.jsx';
+import Hero from './components/Hero.jsx';
+import Collection from './components/Collection.jsx';
+import Anatomy from './components/Anatomy.jsx';
+import Sets from './components/Sets.jsx';
+import Ritual from './components/Ritual.jsx';
+import Story from './components/Story.jsx';
+import Footer from './components/Footer.jsx';
+import BagDrawer from './components/BagDrawer.jsx';
+
+export default function App() {
+  useSmoothScroll();
+  return (
+    <StoreProvider>
+      <a className="skip" href="#collection">Skip to the collection</a>
+      <Nav />
+      <main>
+        <Hero />
+        <Collection />
+        <Anatomy />
+        <Sets />
+        <Ritual />
+        <Story />
+      </main>
+      <Footer />
+      <BagDrawer />
+    </StoreProvider>
+  );
+}

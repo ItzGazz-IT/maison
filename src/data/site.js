@@ -1,0 +1,78 @@
+/* =====================================================================
+   Everything editable lives here: store links, prices, scents, sets.
+   ===================================================================== */
+
+// Your Shopify store. Swap for your live domain once the password is removed.
+export const STORE_URL = 'https://8dzcgw-ex.myshopify.com';
+
+// Prices in rand. `null` hides the price on the site.
+// From the Maison d’Or catalogue (provisional): 8 ml diffuser R89.99.
+export const DIFFUSER_PRICE = 89.99;
+
+// To make "Checkout" fill the Shopify cart, paste each product's variant ID
+// (Shopify admin › Products › open product › the number at the end of the variant URL).
+// While an ID is missing, checkout opens the store's collection page instead.
+
+const img = (name) => new URL(`../assets/${name}.webp`, import.meta.url).href;
+
+export const SCENTS = [
+  { id: 'sillage', name: 'Sillage d’Argent', family: 'him', notes: ['Citrus', 'pepper', 'cedar'],            accent: '#A9ADB3', setting: 'Brushed steel' },
+  { id: 'pierre',  name: 'Pierre de Nuit',   family: 'him', notes: ['Bergamot', 'pepper', 'amberwood'],      accent: '#6B737D', setting: 'Slate' },
+  { id: 'brise',   name: 'Brise Verte',      family: 'him', notes: ['Grapefruit', 'rosemary', 'vetiver'],    accent: '#8BA43F', setting: 'Green glass' },
+  { id: 'bois',    name: 'Bois de Minuit',   family: 'him', notes: ['Cardamom', 'iris', 'sandalwood'],       accent: '#9A6238', setting: 'Walnut' },
+  { id: 'vanille', name: 'Vanille de Nuit',  family: 'her', notes: ['Orange blossom', 'jasmine', 'vanilla'], accent: '#D08A33', setting: 'Amber light' },
+  { id: 'rose',    name: 'Rose Velours',     family: 'her', notes: ['Rose', 'raspberry', 'white musk'],      accent: '#9B2436', setting: 'Velvet' },
+  { id: 'fleur',   name: 'Fleur Dorée',      family: 'her', notes: ['Neroli', 'orange blossom', 'tonka'],    accent: '#D9C29A', setting: 'Travertine' },
+  { id: 'iris',    name: 'Iris de Soie',     family: 'her', notes: ['Iris', 'white tea', 'sandalwood'],      accent: '#A49BD1', setting: 'Silk' },
+].map((s) => ({
+  ...s,
+  img: img(`scent-${s.id}`),
+  bg: img(`scent-${s.id}-bg`),
+  price: DIFFUSER_PRICE,
+  variantId: null,
+}));
+
+export const SETS = [
+  { id: 'drive',    name: 'The Drive Set',    desc: 'Diffuser, 16 ml refill and black microfibre cloth', price: null, variantId: null, feature: true },
+  { id: 'duo',      name: 'The Two-Car Duo',  desc: 'Two diffusers, two cloths. Pick each scent.',        price: null, variantId: null, feature: true, pickTwo: true },
+  { id: 'diffuser', name: 'The Diffuser',     desc: 'One 8 ml diffuser in your chosen scent.',            price: DIFFUSER_PRICE, variantId: null },
+  { id: 'refill',   name: 'The Refill',       desc: '16 ml of your chosen fragrance.',                    price: null, variantId: null },
+  { id: 'gift',     name: 'The Gift Set',     desc: 'Two diffusers, a cloth and a gift note.',            price: null, variantId: null },
+];
+
+export const IMAGES = {
+  mirror: img('mirror'),
+  mirror900: img('mirror-900'),
+  mirrorPlate: img('mirror-plate'),
+  mirrorBottle: img('mirror-bottle'),
+  studio: img('studio'),
+};
+
+// Geometry of the cut-out in the rear-view mirror photo (pixels of the 1448 × 1086 original).
+export const MIRROR = {
+  size: [1448, 1086],
+  focus: [0.62, 0.42],            // matches the <img> object-position
+  rect: [950, 140, 195, 580],     // bottle cut-out
+  pivot: [1047, 150],             // where the cord loops over the mirror stem
+  glass: [0.082, 0.691, 0.903, 0.976],
+};
+
+export const formatPrice = (n) => (n == null ? '' : `R${n.toFixed(2)}`);
+
+export const LINKS = {
+  collection: `${STORE_URL}/collections/all`,
+  cart: `${STORE_URL}/cart`,
+  account: `${STORE_URL}/account`,
+  search: `${STORE_URL}/search`,
+  care: `${STORE_URL}/pages/care-guide`,       // TODO: create this page in Shopify, or change the link
+  contact: `${STORE_URL}/pages/contact`,
+  shipping: `${STORE_URL}/policies/shipping-policy`,
+  returns: `${STORE_URL}/policies/refund-policy`,
+  newsletter: `${STORE_URL}/contact#newsletter`,
+};
+
+export function checkoutUrl(items) {
+  const lines = items.filter((i) => i.variantId);
+  if (!items.length || lines.length !== items.length) return LINKS.collection;
+  return `${STORE_URL}/cart/${lines.map((i) => `${i.variantId}:${i.qty}`).join(',')}`;
+}
