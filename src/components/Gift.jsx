@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { SETS, formatPrice } from '../data/site.js';
+import { SETS, formatPrice, variantFor } from '../data/site.js';
 import { useStore } from '../store.jsx';
 import Reveal from './Reveal.jsx';
 import Logo from './Logo.jsx';
@@ -24,9 +24,11 @@ export default function Gift() {
     card.current.style.setProperty('--tx', ((e.clientX - r.left) / r.width - .5).toFixed(3));
     card.current.style.setProperty('--ty', ((e.clientY - r.top) / r.height - .5).toFixed(3));
   };
+  const v = variantFor('gift', scent.id);
   const buy = () => add({
     key: `set:gift:${scent.id}:${msg}:${from}`, name: gift.name,
-    detail: `${scent.name} · note: “${shown}”${from ? ` from ${from}` : ''}`, price: gift.price, img: gift.img960, variantId: gift.variantId,
+    detail: `${scent.name} · note: “${shown}”${from ? ` from ${from}` : ''}`, price: v?.price ?? gift.price, img: gift.img960, variantId: v?.id ?? null,
+    note: `Gift card (${scent.name}): “${shown}”${from ? ` from ${from}` : ''}`,   // goes on the order in Shopify
   });
 
   return (
@@ -42,7 +44,7 @@ export default function Gift() {
             <label htmlFor="gift-from">From</label>
             <input id="gift-from" maxLength={30} value={from} onChange={(e) => setFrom(e.target.value)} placeholder="Your name" />
             <ScentSwitch label="Gift Set in" />
-            <button className="btn" onClick={buy}>Add the Gift Set in {scent.name} {gift.price != null && <span>{formatPrice(gift.price)}</span>}</button>
+            <button className="btn" onClick={buy} disabled={!gift.live}>{gift.live ? <>Add the Gift Set in {scent.name} {gift.price != null && <span>{formatPrice(gift.price)}</span>}</> : 'Gift Set coming soon'}</button>
           </Reveal>
         </div>
         <div className="gift-stage" onPointerMove={tilt} onPointerLeave={() => { card.current?.style.setProperty('--tx', 0); card.current?.style.setProperty('--ty', 0); }}>

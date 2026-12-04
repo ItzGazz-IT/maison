@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { DIFFUSER_PRICE, SCENTS, formatPrice } from '../data/site.js';
+import { DIFFUSER_PRICE, SCENTS, formatPrice, variantFor } from '../data/site.js';
 import { useStore } from '../store.jsx';
 import Reveal from './Reveal.jsx';
 
@@ -24,14 +24,17 @@ export default function SetBuilder() {
   const [uid, setUid] = useState(0);
   useEffect(() => { if (chosen) setPicked((p) => (p.length ? p : [{ uid: -1, id: scent.id }])); }, [chosen, scent.id]);
   const list = picked.map((p) => ({ ...p, s: SCENTS.find((x) => x.id === p.id) }));
-  const total = picked.length * DIFFUSER_PRICE;
+  const vs = picked.map((p) => variantFor('diffuser', p.id));
+  const total = vs.reduce((n, v) => n + (v?.price ?? DIFFUSER_PRICE), 0);
+  // one Shopify line per diffuser, merged by scent; left out until every scent is linked
+  const lines = vs.every(Boolean) ? [...vs.reduce((m, v) => m.set(v.id, (m.get(v.id) || 0) + 1), new Map())] : null;
   const slots = SLOTS[picked.length] || [];
 
   const drop = (id) => { if (picked.length >= MAX) return; setPicked((p) => [...p, { uid, id }]); setUid((n) => n + 1); };
   const lift = (u) => setPicked((p) => p.filter((x) => x.uid !== u));
   const buy = () => add({
     key: `build:${picked.map((p) => p.id).join('+')}`, name: 'Your set',
-    detail: list.map((p) => p.s.name).join(' + '), price: total, img: TABLE960, variantId: null,
+    detail: list.map((p) => p.s.name).join(' + '), price: total, img: TABLE960, lines,
   });
 
   return (

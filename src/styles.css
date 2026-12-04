@@ -446,6 +446,7 @@ h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-
 .set.small h3 { font-size: 28px; }
 .set.small p { font-size: 15px; }
 .set.small .text-link { justify-self: start; margin-top: 6px; }
+.set.small .soon { justify-self: start; margin-top: 6px; font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--faint); }
 
 /* =====================================================================
    SET BUILDER + GIFT NOTE

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { SCENTS, SETS, formatPrice } from '../data/site.js';
+import { SCENTS, SETS, formatPrice, variantFor } from '../data/site.js';
 import { useStore } from '../store.jsx';
 import Reveal from './Reveal.jsx';
 import Tilt from './Tilt.jsx';
@@ -32,10 +32,13 @@ export default function Sets() {
   const { scent, setScentId, add } = useStore();
   const [second, setSecond] = useState(SCENTS[5].id);
   const two = SCENTS.find((s) => s.id === second);
-  const buy = (set, scents) => add({
-    key: `set:${set.id}:${scents.map((s) => s.id).join('+')}`, name: set.name,
-    detail: scents.map((s) => s.name).join(' + '), price: set.price, img: set.img960, variantId: set.variantId,
-  });
+  const buy = (set, scents) => {
+    const v = variantFor(set.id, scents[0].id, scents[1]?.id);
+    add({
+      key: `set:${set.id}:${scents.map((s) => s.id).join('+')}`, name: set.name,
+      detail: scents.map((s) => s.name).join(' + '), price: v?.price ?? set.price, img: set.img960, variantId: v?.id ?? null,
+    });
+  };
   const [drive, duo, ...rest] = SETS;
 
   return (
@@ -55,7 +58,7 @@ export default function Sets() {
                 <h3 className="serif">{drive.name}</h3>
                 <p>{drive.desc}</p>
                 <p className="chosen">In <b>{scent.name}</b></p>
-                <button className="btn" onClick={() => buy(drive, [scent])}>Add the set {drive.price != null && <span>{formatPrice(drive.price)}</span>}</button>
+                <button className="btn" onClick={() => buy(drive, [scent])} disabled={!drive.live}>{drive.live ? <>Add the set {drive.price != null && <span>{formatPrice(drive.price)}</span>}</> : 'Coming soon'}</button>
               </div>
             </Tilt>
           </Reveal>
@@ -72,7 +75,7 @@ export default function Sets() {
                     {SCENTS.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
                   </select>
                 </div>
-                <button className="btn" onClick={() => buy(duo, [scent, two])}>Add the duo</button>
+                <button className="btn" onClick={() => buy(duo, [scent, two])} disabled={!duo.live}>{duo.live ? <>Add the duo {duo.price != null && <span>{formatPrice(duo.price)}</span>}</> : 'Coming soon'}</button>
               </div>
             </Tilt>
           </Reveal>
@@ -85,7 +88,9 @@ export default function Sets() {
                 <div className="set-body z2">
                   <h3 className="serif">{set.name}</h3>
                   <p>{set.desc}</p>
-                  <button className="text-link light" onClick={() => buy(set, [scent])}>Add in {scent.name} {set.price != null && `· ${formatPrice(set.price)}`}</button>
+                  {set.live
+                    ? <button className="text-link light" onClick={() => buy(set, [scent])}>Add in {scent.name} {set.price != null && `· ${formatPrice(set.price)}`}</button>
+                    : <span className="soon">Coming soon</span>}
                 </div>
               </Tilt>
             </Reveal>

@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "sync-shop": "node scripts/sync-shop.mjs"
   },
   "dependencies": {
     "lenis": "1.1.13",
