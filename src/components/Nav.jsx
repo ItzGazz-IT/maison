@@ -9,7 +9,7 @@ const Icon = {
   bag: <svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12.5H6.2z" /><path d="M9 8V6.5a3 3 0 0 1 6 0V8" /></svg>,
 };
 
-const MENU = [['Shop', '#collection'], ['Sets', '#sets'], ['The bottle', '#anatomy'], ['Our story', '#story']];
+const MENU = [['Shop', '#collection'], ['Find yours', '#finder'], ['Sets', '#sets'], ['The bottle', '#anatomy'], ['Our story', '#story']];
 
 export default function Nav() {
   const { count, setBagOpen, flash } = useStore();

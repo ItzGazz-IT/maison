@@ -3,6 +3,7 @@ import { SCENTS, SETS, formatPrice } from '../data/site.js';
 import { useStore } from '../store.jsx';
 import Reveal from './Reveal.jsx';
 import Tilt from './Tilt.jsx';
+import SetBuilder from './SetBuilder.jsx';
 
 function Picker({ value, onChange, label }) {
   return (
@@ -90,6 +91,7 @@ export default function Sets() {
             </Reveal>
           ))}
         </ul>
+        <SetBuilder />
       </div>
     </section>
   );

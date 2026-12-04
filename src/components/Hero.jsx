@@ -45,6 +45,7 @@ export default function Hero() {
     return () => clearTimeout(t);
   }, [idx, auto, inView]);
   useEffect(() => { setSeen((s) => new Set([...s, idx, (idx + 1) % SCENES.length])); }, [idx]);
+  useEffect(() => { window.dispatchEvent(new CustomEvent('md:scene', { detail: SCENES[idx].id })); }, [idx]);   // the cabin sound follows the weather
 
   const choose = (i) => { setAuto(false); setIdx(i); if (i > 0) setScentId(SCENES[i].id); };
 
