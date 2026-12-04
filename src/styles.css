@@ -171,9 +171,7 @@ h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-
 
 /* every scene is the same shot from the driver's seat; only the world outside changes */
 .scene img, .mirror-gl { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 42%; }
-.mirror-img { transform: scale(1.02) translate(calc(var(--px) * -6px), calc(var(--py) * -4px)); }
-.scene.on .mirror-img { animation: drift 18s ease-in-out infinite alternate; }
-@keyframes drift { to { object-position: 60% 40%; } }
+.mirror-img { transform: scale(calc(var(--z, 1) * 1.02)) translate(calc(var(--px) * -6px), calc(var(--py) * -4px)); }
 .scene-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
 .mirror-gl { display: block; opacity: 0; transition: opacity .8s var(--ease); }
 .gl-on .mirror-gl { opacity: 1; }

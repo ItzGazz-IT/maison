@@ -94,7 +94,7 @@ export default function MirrorScene({ scenes, index, active, onReady, onFail }) 
           if (!cache.has(i)) {
             const sc = scenes[i];
             cache.set(i, Promise.all([reduce ? loadImg(sc.poster).then((tex) => ({ tex, video: null })) : loadVideo(sc.video, sc.poster), loadImg(sc.bottle)])
-              .then(([p, b]) => ({ plate: p.tex, video: p.video, bottle: b })));
+              .then(([p, b]) => ({ plate: p.tex, video: p.video, bottle: b, frame: sc.frame || [1, ...MIRROR.focus] })));
           }
           return cache.get(i);
         };
@@ -109,7 +109,7 @@ export default function MirrorScene({ scenes, index, active, onReady, onFail }) 
         const u = {
           uPlateA: { value: s0.plate }, uBottleA: { value: s0.bottle }, uPlateB: { value: s0.plate }, uBottleB: { value: s0.bottle }, uMix: { value: 0 },
           uRes: { value: new THREE.Vector2() }, uImg: { value: new THREE.Vector2(...MIRROR.size) },
-          uFocus: { value: new THREE.Vector2(...MIRROR.focus) }, uRect: { value: new THREE.Vector4(...MIRROR.rect) },
+          uFocus: { value: new THREE.Vector2(...(s0.frame ? s0.frame.slice(1) : MIRROR.focus)) }, uRect: { value: new THREE.Vector4(...MIRROR.rect) },
           uGlass: { value: new THREE.Vector4(...MIRROR.glass) }, uPivot: { value: new THREE.Vector2(...MIRROR.pivot) },
           uAngle: { value: 0 }, uZoom: { value: 1 }, uTime: { value: 0 }, uSweep: { value: -1 }, uSweepI: { value: 0 },
           uGlint: { value: .5 }, uPar: { value: new THREE.Vector2() },
@@ -144,6 +144,7 @@ export default function MirrorScene({ scenes, index, active, onReady, onFail }) 
 
         // Changing world: load it, start its loop, dissolve into it, then rest the old one.
         let fade = null, shown = first, want = first, prev = null;
+        const cam = { from: s0.frame || [1, ...MIRROR.focus], to: s0.frame || [1, ...MIRROR.focus], now: (s0.frame || [1, ...MIRROR.focus]).slice() };
         const show = async (i) => {
           want = i; get((i + 1) % scenes.length);                  // warm the next one
           const next = await get(i);
@@ -152,7 +153,8 @@ export default function MirrorScene({ scenes, index, active, onReady, onFail }) 
           prev = cur; cur = next;
           if (next.video) { next.video.currentTime = 0; play(next); }
           u.uPlateB.value = next.plate; u.uBottleB.value = next.bottle; u.uMix.value = 0;
-          fade = { t0: performance.now(), dur: reduce ? 400 : 1600 }; shown = i;
+          fade = { t0: performance.now(), dur: reduce ? 400 : 2200 }; shown = i;
+          cam.from = cam.now.slice(); cam.to = next.frame;
           if (!reduce) pend.v += .02 * (Math.random() < .5 ? -1 : 1);
           dirty = true; wake();
         };
@@ -167,7 +169,9 @@ export default function MirrorScene({ scenes, index, active, onReady, onFail }) 
           raf = requestAnimationFrame(frame);
           if (fade) {
             const k = Math.min(1, (performance.now() - fade.t0) / fade.dur);
-            u.uMix.value = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+            const e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+            u.uMix.value = Math.min(1, e * 1.25);
+            for (let j = 0; j < 3; j++) cam.now[j] = cam.from[j] + (cam.to[j] - cam.from[j]) * e;      // the camera glides to the new car's framing
             if (k >= 1) {
               u.uPlateA.value = u.uPlateB.value; u.uBottleA.value = u.uBottleB.value; u.uMix.value = 0; fade = null;
               if (prev && prev !== cur) pause(prev);
@@ -188,7 +192,8 @@ export default function MirrorScene({ scenes, index, active, onReady, onFail }) 
           }
           u.uPar.value.set(ptr.x, ptr.y);
           u.uGlint.value = .55 + ptr.x * .5;
-          u.uZoom.value = 1 + (reduce ? 0 : p * .12);
+          u.uZoom.value = cam.now[0] * (1 + (reduce ? 0 : p * .12));
+          u.uFocus.value.set(cam.now[1], cam.now[2]);
           u.uTime.value = t;
           renderer.render(scene, camera);
           if (firstFrame) { firstFrame = false; onReady?.(); }

@@ -20,6 +20,17 @@ const media = (name) => `./media/${name}`;
 const ext = typeof document !== 'undefined' && document.createElement('video').canPlayType('video/mp4; codecs="avc1.640028"') ? 'mp4' : 'webm';
 const loop = (id) => ({ video: media(`${id}-plate.${ext}`), poster: media(`${id}-plate.webp`), mobile: media(`${id}-m.${ext}`), mobilePoster: media(`${id}-m.webp`) });
 
+const FRAMES = {
+  sillage: [1.10, .68, .40],
+  pierre: [1.22, .72, .40],
+  brise: [1.06, .66, .44],
+  bois: [1.17, .70, .37],
+  vanille: [1.12, .64, .45],
+  rose: [1.20, .73, .42],
+  fleur: [1.08, .67, .40],
+  iris: [1.15, .71, .43],
+};
+
 export const SCENTS = [
   { id: 'sillage', name: 'Sillage d’Argent', family: 'him', notes: ['Citrus', 'pepper', 'cedar'],            accent: '#A9ADB3', setting: 'Brushed steel', place: 'Coast road, first light' },
   { id: 'pierre',  name: 'Pierre de Nuit',   family: 'him', notes: ['Bergamot', 'pepper', 'amberwood'],      accent: '#6B737D', setting: 'Slate',         place: 'The city, after midnight' },
@@ -31,7 +42,9 @@ export const SCENTS = [
   { id: 'iris',    name: 'Iris de Soie',     family: 'her', notes: ['Iris', 'white tea', 'sandalwood'],      accent: '#A49BD1', setting: 'Silk',          place: 'Lavender hour, soft rain' },
 ].map((s) => ({
   ...s,
-  scene: { img: img(`mirror-${s.id}`), img900: img(`mirror-${s.id}-900`), bottle: img(`mirror-${s.id}-bottle`), ...loop(s.id) },
+  // each car is framed a little differently: [zoom, focus x, focus y] of the 1448 x 1086 shot
+  frame: FRAMES[s.id],
+  scene: { img: img(`mirror-${s.id}`), img900: img(`mirror-${s.id}-900`), bottle: img(`mirror-${s.id}-bottle`), frame: FRAMES[s.id], ...loop(s.id) },
   img: img(`scent-${s.id}`),
   price: DIFFUSER_PRICE,
   variantId: null,

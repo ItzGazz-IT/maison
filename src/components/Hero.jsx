@@ -8,7 +8,7 @@ import MirrorScene from './MirrorScene.jsx';
 // Scene 0 is the original photograph; then one world per scent, same car, same bottle.
 const SCENES = [
   { id: 'mirror', name: 'On the mirror', place: 'Country road, golden hour',
-    scene: { img: IMAGES.mirror, img900: IMAGES.mirror900, bottle: IMAGES.mirrorBottle, ...MIRROR_LOOP } },
+    scene: { img: IMAGES.mirror, img900: IMAGES.mirror900, bottle: IMAGES.mirrorBottle, frame: [1, .62, .42], ...MIRROR_LOOP } },
   ...SCENTS,
 ];
 const GL_SCENES = SCENES.map((s) => s.scene);
@@ -75,7 +75,7 @@ export default function Hero() {
           <div key={s.id} className={`scene ${idx === i ? 'on' : ''}`} aria-hidden={idx !== i}>
             {seen.has(i) && (phone
               ? <PhoneLoop scene={s.scene} on={idx === i && inView} alt={alt(s, i)} />
-              : <img className="mirror-img" src={s.scene.img} srcSet={`${s.scene.img900} 900w, ${s.scene.img} 1448w`} sizes="100vw"
+              : <img className="mirror-img" style={{ objectPosition: `${s.scene.frame[1] * 100}% ${s.scene.frame[2] * 100}%`, '--z': s.scene.frame[0], transformOrigin: `${s.scene.frame[1] * 100}% ${s.scene.frame[2] * 100}%` }} src={s.scene.img} srcSet={`${s.scene.img900} 900w, ${s.scene.img} 1448w`} sizes="100vw"
                      alt={alt(s, i)} fetchpriority={i === 0 ? 'high' : undefined} />)}
           </div>
         ))}
