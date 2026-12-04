@@ -6,7 +6,7 @@ import { prefersReducedMotion } from '../hooks/useSmoothScroll.js';
 
 // Scene 0 is the diffuser on its own; then one drive per scent. Real footage, slowed and looped.
 const SCENES = [
-  { id: 'mirror', name: 'On the mirror', place: 'Golden hour, after the rain',
+  { id: 'mirror', name: 'On the mirror', place: 'Dusk, after the rain',
     scene: { img: IMAGES.mirror, img900: IMAGES.mirror900, frame: [1, .7, .45], ...MIRROR_LOOP } },
   ...SCENTS,
 ];
@@ -65,7 +65,7 @@ export default function Hero() {
   }, []);
 
   const addScent = (s) => add({ key: `scent:${s.id}`, name: s.name, detail: '8 ml diffuser', price: s.price, img: s.img, variantId: s.variantId });
-  const alt = (s, i) => (i === 0 ? 'A Maison d’Or diffuser hanging from a car’s rear-view mirror at golden hour'
+  const alt = (s, i) => (i === 0 ? 'A Maison d’Or diffuser hanging from a car’s rear-view mirror at dusk, after rain'
     : `The ${s.name} diffuser hanging from the rear-view mirror: ${s.place.toLowerCase()}`);
 
   return (
