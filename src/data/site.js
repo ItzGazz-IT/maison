@@ -16,16 +16,17 @@ export const DIFFUSER_PRICE = 89.99;
 const img = (name) => new URL(`../assets/${name}.webp`, import.meta.url).href;
 
 export const SCENTS = [
-  { id: 'sillage', name: 'Sillage d’Argent', family: 'him', notes: ['Citrus', 'pepper', 'cedar'],            accent: '#A9ADB3', setting: 'Brushed steel' },
-  { id: 'pierre',  name: 'Pierre de Nuit',   family: 'him', notes: ['Bergamot', 'pepper', 'amberwood'],      accent: '#6B737D', setting: 'Slate' },
-  { id: 'brise',   name: 'Brise Verte',      family: 'him', notes: ['Grapefruit', 'rosemary', 'vetiver'],    accent: '#8BA43F', setting: 'Green glass' },
-  { id: 'bois',    name: 'Bois de Minuit',   family: 'him', notes: ['Cardamom', 'iris', 'sandalwood'],       accent: '#9A6238', setting: 'Walnut' },
-  { id: 'vanille', name: 'Vanille de Nuit',  family: 'her', notes: ['Orange blossom', 'jasmine', 'vanilla'], accent: '#D08A33', setting: 'Amber light' },
-  { id: 'rose',    name: 'Rose Velours',     family: 'her', notes: ['Rose', 'raspberry', 'white musk'],      accent: '#9B2436', setting: 'Velvet' },
-  { id: 'fleur',   name: 'Fleur Dorée',      family: 'her', notes: ['Neroli', 'orange blossom', 'tonka'],    accent: '#D9C29A', setting: 'Travertine' },
-  { id: 'iris',    name: 'Iris de Soie',     family: 'her', notes: ['Iris', 'white tea', 'sandalwood'],      accent: '#A49BD1', setting: 'Silk' },
+  { id: 'sillage', name: 'Sillage d’Argent', family: 'him', notes: ['Citrus', 'pepper', 'cedar'],            accent: '#A9ADB3', setting: 'Brushed steel', place: 'Coast road, first light' },
+  { id: 'pierre',  name: 'Pierre de Nuit',   family: 'him', notes: ['Bergamot', 'pepper', 'amberwood'],      accent: '#6B737D', setting: 'Slate',         place: 'The city, after midnight' },
+  { id: 'brise',   name: 'Brise Verte',      family: 'him', notes: ['Grapefruit', 'rosemary', 'vetiver'],    accent: '#8BA43F', setting: 'Green glass',   place: 'Forest pass, after rain' },
+  { id: 'bois',    name: 'Bois de Minuit',   family: 'him', notes: ['Cardamom', 'iris', 'sandalwood'],       accent: '#9A6238', setting: 'Walnut',        place: 'Mountain road, blue hour' },
+  { id: 'vanille', name: 'Vanille de Nuit',  family: 'her', notes: ['Orange blossom', 'jasmine', 'vanilla'], accent: '#D08A33', setting: 'Amber light',   place: 'The Karoo, sundown' },
+  { id: 'rose',    name: 'Rose Velours',     family: 'her', notes: ['Rose', 'raspberry', 'white musk'],      accent: '#9B2436', setting: 'Velvet',        place: 'Dusk, as the lights come on' },
+  { id: 'fleur',   name: 'Fleur Dorée',      family: 'her', notes: ['Neroli', 'orange blossom', 'tonka'],    accent: '#D9C29A', setting: 'Travertine',    place: 'Coast road, morning' },
+  { id: 'iris',    name: 'Iris de Soie',     family: 'her', notes: ['Iris', 'white tea', 'sandalwood'],      accent: '#A49BD1', setting: 'Silk',          place: 'Lavender hour, soft rain' },
 ].map((s) => ({
   ...s,
+  scene: { img: img(`mirror-${s.id}`), img900: img(`mirror-${s.id}-900`), plate: img(`mirror-${s.id}-plate`), bottle: img(`mirror-${s.id}-bottle`) },
   img: img(`scent-${s.id}`),
   bg: img(`scent-${s.id}-bg`),
   price: DIFFUSER_PRICE,

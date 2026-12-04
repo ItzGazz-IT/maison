@@ -1,35 +1,46 @@
 import { useEffect, useRef } from 'react';
-import { IMAGES, MIRROR } from '../data/site.js';
+import { MIRROR } from '../data/site.js';
 import { prefersReducedMotion } from '../hooks/useSmoothScroll.js';
 
 /*
   The rear-view mirror photograph, split into two layers (a clean plate and the
-  bottle cut-out) and composited in a Three.js shader. The bottle hangs from the
-  mirror stem and swings like a real pendulum: sideways pointer speed is cornering,
-  scroll speed is braking, and there is always a faint engine idle.
+  bottle cut-out) and composited in a Three.js shader. Each scent has its own
+  plate (the world outside the windscreen) and a relit bottle; the shader holds two
+  at once and dissolves between them, so the bottle keeps swinging through the change.
+
+  Physics: sideways pointer speed is cornering, scroll speed is braking, and there
+  is always a faint engine idle.
 */
 const frag = `
 precision highp float;
-uniform sampler2D uPlate, uBottle;
+uniform sampler2D uPlateA, uBottleA, uPlateB, uBottleB;
 uniform vec2 uRes, uImg, uFocus, uPivot, uPar;
 uniform vec4 uRect, uGlass;
-uniform float uAngle, uZoom, uTime, uSweep, uSweepI, uGlint;
+uniform float uAngle, uZoom, uTime, uSweep, uSweepI, uGlint, uMix;
 varying vec2 vUv;
-vec3 plate(vec2 px) { px = clamp(px, vec2(1.0), uImg - 1.0); return texture2D(uPlate, vec2(px.x / uImg.x, 1.0 - px.y / uImg.y)).rgb; }
+vec2 puv(vec2 px) { px = clamp(px, vec2(1.0), uImg - 1.0); return vec2(px.x / uImg.x, 1.0 - px.y / uImg.y); }
+float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 void main() {
   float s = max(uRes.x / uImg.x, uRes.y / uImg.y);
   vec2 frag = vec2(vUv.x, 1.0 - vUv.y) * uRes;
   frag = (frag - uRes * uFocus) / uZoom + uRes * uFocus;
   vec2 px = (frag - (uRes - uImg * s) * uFocus) / s;
 
-  vec3 col = plate(px + uPar * vec2(7.0, 4.0));                  // background (far)
+  // the dissolve: a soft, slightly grainy wipe that drifts from the light source outward
+  float T = 1.05 - uMix * 1.35;
+  float w = smoothstep(T, T + .3, 1.0 - length((px / uImg - vec2(.38, .36)) * vec2(1.0, .8)) * .9 + hash(floor(px / 3.0)) * .06);
+  w = uMix >= 1.0 ? 1.0 : (uMix <= 0.0 ? 0.0 : w);
+
+  vec2 far = puv(px + uPar * vec2(7.0, 4.0));                    // background (far)
+  vec3 col = mix(texture2D(uPlateA, far).rgb, texture2D(uPlateB, far).rgb, w);
 
   vec2 q = px - uPar * vec2(2.0, 1.0);                           // bottle (near)
   vec2 d = q - uPivot; float c = cos(-uAngle), sn = sin(-uAngle);
   q = uPivot + vec2(c * d.x - sn * d.y, sn * d.x + c * d.y);
   vec2 b = (q - uRect.xy) / uRect.zw;
   if (b.x > 0.0 && b.x < 1.0 && b.y > 0.0 && b.y < 1.0) {
-    vec4 bc = texture2D(uBottle, vec2(b.x, 1.0 - b.y));
+    vec2 bt = vec2(b.x, 1.0 - b.y);
+    vec4 bc = mix(texture2D(uBottleA, bt), texture2D(uBottleB, bt), w);
     float g = smoothstep(uGlass.x, uGlass.x + .03, b.x) * smoothstep(uGlass.z, uGlass.z - .03, b.x)
             * smoothstep(uGlass.y, uGlass.y + .02, b.y) * smoothstep(uGlass.w, uGlass.w - .02, b.y);
     float lum = dot(bc.rgb, vec3(.299, .587, .114));
@@ -38,18 +49,17 @@ void main() {
     bc.rgb += g * light * vec3(1.0, .84, .62) * (.05 + lum * 1.3);
     col = mix(col, bc.rgb, bc.a);
   }
-  float n = fract(sin(dot(gl_FragCoord.xy + fract(uTime) * 91.0, vec2(12.9898, 78.233))) * 43758.5453);
-  col += (n - .5) * .02;
+  col += (hash(gl_FragCoord.xy + fract(uTime) * 91.0) - .5) * .02;
   gl_FragColor = vec4(col, 1.0);
 }`;
 
-export default function MirrorScene({ active, onReady, onFail }) {
+export default function MirrorScene({ scenes, index, active, onReady, onFail }) {
   const canvasRef = useRef(null);
-  const activeRef = useRef(active);
-  const wake = useRef(() => {});
-  activeRef.current = active;
+  const live = useRef({ active, index, wake: () => {}, show: () => {} });
+  live.current.active = active;
 
-  useEffect(() => { if (active) wake.current(); }, [active]);
+  useEffect(() => { if (active) live.current.wake(); }, [active]);
+  useEffect(() => { live.current.index = index; live.current.show(index); }, [index]);
 
   useEffect(() => {
     let disposed = false, cleanup = () => {};
@@ -64,11 +74,17 @@ export default function MirrorScene({ active, onReady, onFail }) {
 
         const loader = new THREE.TextureLoader();
         const load = (src) => new Promise((res, rej) => loader.load(src, (t) => { t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; res(t); }, undefined, rej));
-        const [plateTex, bottleTex] = await Promise.all([load(IMAGES.mirrorPlate), load(IMAGES.mirrorBottle)]);
+        const cache = new Map();                                   // scene index -> Promise<[plate, bottle]>
+        const get = (i) => {
+          if (!cache.has(i)) cache.set(i, Promise.all([load(scenes[i].plate), load(scenes[i].bottle)]));
+          return cache.get(i);
+        };
+        const first = live.current.index;
+        const [p0, b0] = await get(first);
         if (disposed) return;
 
         const u = {
-          uPlate: { value: plateTex }, uBottle: { value: bottleTex },
+          uPlateA: { value: p0 }, uBottleA: { value: b0 }, uPlateB: { value: p0 }, uBottleB: { value: b0 }, uMix: { value: 0 },
           uRes: { value: new THREE.Vector2() }, uImg: { value: new THREE.Vector2(...MIRROR.size) },
           uFocus: { value: new THREE.Vector2(...MIRROR.focus) }, uRect: { value: new THREE.Vector4(...MIRROR.rect) },
           uGlass: { value: new THREE.Vector4(...MIRROR.glass) }, uPivot: { value: new THREE.Vector2(...MIRROR.pivot) },
@@ -82,8 +98,8 @@ export default function MirrorScene({ active, onReady, onFail }) {
         })));
         const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 
-        const resize = () => { renderer.setSize(canvas.clientWidth, canvas.clientHeight, false); renderer.getDrawingBufferSize(u.uRes.value); dirty = true; };
         let dirty = true;
+        const resize = () => { renderer.setSize(canvas.clientWidth, canvas.clientHeight, false); renderer.getDrawingBufferSize(u.uRes.value); dirty = true; };
         const ro = new ResizeObserver(resize); ro.observe(canvas);
 
         const pend = { a: 0, v: 0 };
@@ -95,22 +111,46 @@ export default function MirrorScene({ active, onReady, onFail }) {
           ptr.lx = e.clientX; ptr.lt = now; dirty = true;
         };
         let lastY = window.scrollY;
-        const onScroll = () => { const dy = window.scrollY - lastY; lastY = window.scrollY; dirty = true; if (!reduce) pend.v += Math.max(-.005, Math.min(.005, dy * .00007)); };
+        const onScroll = () => {
+          const dy = window.scrollY - lastY; lastY = window.scrollY; dirty = true;
+          if (!reduce) pend.v += Math.max(-.005, Math.min(.005, dy * .00007));
+          wake();
+        };
         window.addEventListener('pointermove', onMove, { passive: true });
         window.addEventListener('scroll', onScroll, { passive: true });
 
+        // Changing scene: load the next world, then dissolve into it. A little nudge
+        // to the bottle, as if the car has just pulled away somewhere new.
+        let fade = null, shown = first, want = first;
+        const show = async (i) => {
+          want = i; get((i + 1) % scenes.length);                  // warm the next one
+          const [p, b] = await get(i);
+          if (disposed || want !== i || i === shown) return;
+          if (fade) { u.uPlateA.value = u.uPlateB.value; u.uBottleA.value = u.uBottleB.value; }
+          u.uPlateB.value = p; u.uBottleB.value = b; u.uMix.value = 0;
+          fade = { t0: performance.now(), dur: reduce ? 400 : 1500 }; shown = i;
+          if (!reduce) pend.v += .02 * (Math.random() < .5 ? -1 : 1);
+          dirty = true; wake();
+        };
+
         const clock = new THREE.Clock();
-        let raf = 0, first = true, running = false;
+        let raf = 0, firstFrame = true, running = false;
         const frame = () => {
           const dt = Math.min(clock.getDelta(), 1 / 30), t = clock.elapsedTime;
           const top = canvas.getBoundingClientRect().top;
           const p = Math.min(1, Math.max(0, -top / window.innerHeight));
-          if (!activeRef.current || p >= 1) { running = false; return; }   // sleep until needed
+          if (!live.current.active || p >= 1) { running = false; return; }    // sleep until needed
           raf = requestAnimationFrame(frame);
-          if (reduce && !dirty && !first) return;
+          if (fade) {
+            const k = Math.min(1, (performance.now() - fade.t0) / fade.dur);
+            u.uMix.value = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+            if (k >= 1) { u.uPlateA.value = u.uPlateB.value; u.uBottleA.value = u.uBottleB.value; u.uMix.value = 0; fade = null; }
+            dirty = true;
+          }
+          if (reduce && !dirty && !firstFrame) return;
           dirty = false;
           if (!reduce) {
-            const k = 3.2, c = .42;                                         // ~3.5 s swing, slow decay
+            const k = 3.2, c = .42;                                             // ~3.5 s swing, slow decay
             pend.v += (-k * pend.a - c * pend.v) * dt;
             pend.a = Math.max(-.05, Math.min(.05, pend.a + pend.v * dt));
             ptr.x += (ptr.tx - ptr.x) * (1 - Math.exp(-dt * 2.5));
@@ -124,17 +164,19 @@ export default function MirrorScene({ active, onReady, onFail }) {
           u.uZoom.value = 1 + (reduce ? 0 : p * .12);
           u.uTime.value = t;
           renderer.render(scene, camera);
-          if (first) { first = false; onReady?.(); }
+          if (firstFrame) { firstFrame = false; onReady?.(); }
         };
-        wake.current = () => { if (!running) { running = true; clock.getDelta(); dirty = true; raf = requestAnimationFrame(frame); } };
-        const onScrollWake = () => wake.current();
-        window.addEventListener('scroll', onScrollWake, { passive: true });
-        wake.current();
+        const wake = () => { if (!running) { running = true; clock.getDelta(); dirty = true; raf = requestAnimationFrame(frame); } };
+        live.current.wake = wake; live.current.show = show;
+        wake();
+        if (live.current.index !== first) show(live.current.index);
+        get((first + 1) % scenes.length);
 
         cleanup = () => {
           cancelAnimationFrame(raf); ro.disconnect();
-          window.removeEventListener('pointermove', onMove); window.removeEventListener('scroll', onScroll); window.removeEventListener('scroll', onScrollWake);
-          renderer.dispose(); plateTex.dispose(); bottleTex.dispose();
+          window.removeEventListener('pointermove', onMove); window.removeEventListener('scroll', onScroll);
+          renderer.dispose();
+          cache.forEach((pr) => pr.then((ts) => ts.forEach((tx) => tx.dispose())));
         };
       } catch (err) {
         console.warn('Live mirror scene unavailable; showing the photograph.', err);

@@ -137,44 +137,14 @@ h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-
 .scene { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 1.4s var(--ease), visibility 1.4s; }
 .scene.on { opacity: 1; visibility: visible; }
 
-/* the rear-view mirror */
-.scene.mirror img, .mirror-gl { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 42%; }
-.mirror-img {
-  transform: scale(calc(1.02 + var(--sp) * .1)) translate(calc(var(--px) * -6px), calc(var(--py) * -4px));
-  transition: opacity .6s;
-}
-.mirror-img.gl-ready { opacity: 0; }
-.mirror-gl { display: block; }
-.scene.mirror.on .mirror-img:not(.gl-ready) { animation: drift 18s ease-in-out infinite alternate; }
+/* every scene is the same shot from the driver's seat; only the world outside changes */
+.scene img, .mirror-gl { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 42%; }
+.mirror-img { transform: scale(calc(1.02 + var(--sp) * .1)) translate(calc(var(--px) * -6px), calc(var(--py) * -4px)); }
+.scene.on .mirror-img { animation: drift 18s ease-in-out infinite alternate; }
 @keyframes drift { to { object-position: 60% 40%; } }
-
-/* each scent: a blurred room of its own colour, the real photo floating in front */
-.scene.scent { background: #070708; }
-.scent-bg {
-  position: absolute; inset: -12%; width: 124%; height: 124%; object-fit: cover; filter: blur(26px) saturate(1.15) brightness(.62);
-  transform: translate(calc(var(--px) * 18px), calc(var(--py) * 12px)) scale(1.06);
-}
-.scene.scent.on .scent-bg { animation: breathe 14s ease-in-out infinite alternate; }
-@keyframes breathe { from { filter: blur(26px) saturate(1.15) brightness(.56); } to { filter: blur(22px) saturate(1.3) brightness(.7); } }
-.scent-light {
-  position: absolute; inset: 0; mix-blend-mode: soft-light;
-  background: radial-gradient(60% 70% at calc(66% + var(--px) * 8%) calc(44% + var(--py) * 8%), rgba(255, 244, 220, .55), transparent 60%);
-}
-.scent-frame {
-  position: absolute; margin: 0; left: 52%; top: 44%;
-  width: min(44vh, 30vw, 440px); aspect-ratio: 1;
-  transform: translateY(-50%) perspective(1100px) rotateY(calc(var(--px) * -7deg)) rotateX(calc(var(--py) * 5deg)) translateY(calc(var(--sp) * -60px));
-  box-shadow: 0 50px 90px -30px rgba(0, 0, 0, .75), 0 0 0 1px rgba(255, 255, 255, .06);
-  overflow: hidden; transition: transform .25s linear;
-}
-.scent-frame img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); }
-.scene.scent.on .scent-frame img { animation: frame-in 1.6s var(--ease) both; }
-@keyframes frame-in { from { transform: scale(1.16); filter: brightness(.6); } }
-.sheen {
-  position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
-  background: linear-gradient(115deg, transparent 35%, rgba(255, 250, 235, .22) 48%, transparent 60%);
-  background-size: 260% 100%; background-position: calc(60% + var(--px) * 40%) 0;
-}
+.mirror-gl { display: block; opacity: 0; transition: opacity .8s var(--ease); }
+.gl-on .mirror-gl { opacity: 1; }
+.gl-on .scene { transition: none; }
 
 .hero-shade {
   position: absolute; inset: 0; pointer-events: none;
@@ -201,6 +171,7 @@ h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-
 }
 .now .label { font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
 .now b { font-size: clamp(28px, 2.6vw, 40px); line-height: 1.05; font-style: italic; }
+.now .place { font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--ivory); opacity: .85; }
 .now .sub { color: var(--mute); font-size: 14px; }
 .now .add {
   margin-top: 10px; display: inline-flex; gap: 12px; align-items: center; padding: 10px 0;
@@ -420,8 +391,7 @@ h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-
   .nav-left ul, .hide-sm { display: none; }
   .brand svg, .nav.solid .brand svg { height: 40px; }
   .hero { height: calc(100svh - 34px); min-height: 560px; }
-  .scene.mirror img { object-position: 70% 40%; }
-  .scent-frame { left: auto; right: 50%; top: 42%; width: min(62vw, 340px); transform: translate(50%, -50%) rotate(calc(var(--px) * 2deg)); }
+  .scene img { object-position: 70% 40%; }
   .hero-shade { background: linear-gradient(0deg, rgba(6, 6, 7, .95) 0%, rgba(6, 6, 7, .55) 42%, transparent 66%), linear-gradient(180deg, rgba(6, 6, 7, .55) 0%, transparent 22%); }
   .hero-copy { bottom: 168px; right: var(--pad); }
   .hero h1 { font-size: clamp(46px, 13vw, 76px); }
@@ -457,9 +427,5 @@ h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .2s !important; }
   .reveal { transform: none; }
-  .scent-frame, .scent-bg, .mirror-img { transform: none; }
-  .scent-frame { transform: translateY(-50%); }
-}
-@media (prefers-reduced-motion: reduce) and (max-width: 899px) {
-  .scent-frame { transform: translate(50%, -50%); }
+  .mirror-img { transform: none; }
 }
