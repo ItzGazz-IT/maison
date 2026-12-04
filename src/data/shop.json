@@ -1,1 +1,837 @@
-{ "synced": null, "products": {} }
+{
+  "synced": "2026-12-04T14:56:59.040Z",
+  "products": {
+    "buy-2-get-1-free": {
+      "title": "Buy 2, Get 1 Free",
+      "options": [
+        "Scents"
+      ],
+      "variants": [
+        {
+          "id": 68523952931036,
+          "options": [
+            "NOIR 01 + NOIR 01 + NOIR 01"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523952963804,
+          "options": [
+            "NOIR 01 + NOIR 01 + BLEU 02"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523952996572,
+          "options": [
+            "NOIR 01 + NOIR 01 + INTENSE 03"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523953029340,
+          "options": [
+            "NOIR 01 + NOIR 01 + BELLE 04"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523953062108,
+          "options": [
+            "NOIR 01 + NOIR 01 + LIBERTÉ 05"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523953094876,
+          "options": [
+            "NOIR 01 + NOIR 01 + ROUGE 06"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523953127644,
+          "options": [
+            "NOIR 01 + BLEU 02 + BLEU 02"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523953160412,
+          "options": [
+            "NOIR 01 + BLEU 02 + INTENSE 03"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523953193180,
+          "options": [
+            "NOIR 01 + BLEU 02 + BELLE 04"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523953225948,
+          "options": [
+            "NOIR 01 + BLEU 02 + LIBERTÉ 05"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523953258716,
+          "options": [
+            "NOIR 01 + BLEU 02 + ROUGE 06"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523953291484,
+          "options": [
+            "NOIR 01 + INTENSE 03 + INTENSE 03"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523953324252,
+          "options": [
+            "NOIR 01 + INTENSE 03 + BELLE 04"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523953357020,
+          "options": [
+            "NOIR 01 + INTENSE 03 + LIBERTÉ 05"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523953389788,
+          "options": [
+            "NOIR 01 + INTENSE 03 + ROUGE 06"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523953422556,
+          "options": [
+            "NOIR 01 + BELLE 04 + BELLE 04"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523953455324,
+          "options": [
+            "NOIR 01 + BELLE 04 + LIBERTÉ 05"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523953488092,
+          "options": [
+            "NOIR 01 + BELLE 04 + ROUGE 06"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523953520860,
+          "options": [
+            "NOIR 01 + LIBERTÉ 05 + LIBERTÉ 05"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523953553628,
+          "options": [
+            "NOIR 01 + LIBERTÉ 05 + ROUGE 06"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523953586396,
+          "options": [
+            "NOIR 01 + ROUGE 06 + ROUGE 06"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523953619164,
+          "options": [
+            "BLEU 02 + BLEU 02 + BLEU 02"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523953651932,
+          "options": [
+            "BLEU 02 + BLEU 02 + INTENSE 03"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523953684700,
+          "options": [
+            "BLEU 02 + BLEU 02 + BELLE 04"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523953717468,
+          "options": [
+            "BLEU 02 + BLEU 02 + LIBERTÉ 05"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523953750236,
+          "options": [
+            "BLEU 02 + BLEU 02 + ROUGE 06"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523953783004,
+          "options": [
+            "BLEU 02 + INTENSE 03 + INTENSE 03"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523953815772,
+          "options": [
+            "BLEU 02 + INTENSE 03 + BELLE 04"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523953848540,
+          "options": [
+            "BLEU 02 + INTENSE 03 + LIBERTÉ 05"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523953881308,
+          "options": [
+            "BLEU 02 + INTENSE 03 + ROUGE 06"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523953914076,
+          "options": [
+            "BLEU 02 + BELLE 04 + BELLE 04"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523953946844,
+          "options": [
+            "BLEU 02 + BELLE 04 + LIBERTÉ 05"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523953979612,
+          "options": [
+            "BLEU 02 + BELLE 04 + ROUGE 06"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523954012380,
+          "options": [
+            "BLEU 02 + LIBERTÉ 05 + LIBERTÉ 05"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523954045148,
+          "options": [
+            "BLEU 02 + LIBERTÉ 05 + ROUGE 06"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523954077916,
+          "options": [
+            "BLEU 02 + ROUGE 06 + ROUGE 06"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523954110684,
+          "options": [
+            "INTENSE 03 + INTENSE 03 + INTENSE 03"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523954143452,
+          "options": [
+            "INTENSE 03 + INTENSE 03 + BELLE 04"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523954176220,
+          "options": [
+            "INTENSE 03 + INTENSE 03 + LIBERTÉ 05"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523954208988,
+          "options": [
+            "INTENSE 03 + INTENSE 03 + ROUGE 06"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523954241756,
+          "options": [
+            "INTENSE 03 + BELLE 04 + BELLE 04"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523954274524,
+          "options": [
+            "INTENSE 03 + BELLE 04 + LIBERTÉ 05"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523954307292,
+          "options": [
+            "INTENSE 03 + BELLE 04 + ROUGE 06"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523954340060,
+          "options": [
+            "INTENSE 03 + LIBERTÉ 05 + LIBERTÉ 05"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523954372828,
+          "options": [
+            "INTENSE 03 + LIBERTÉ 05 + ROUGE 06"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523954405596,
+          "options": [
+            "INTENSE 03 + ROUGE 06 + ROUGE 06"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523954438364,
+          "options": [
+            "BELLE 04 + BELLE 04 + BELLE 04"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523954471132,
+          "options": [
+            "BELLE 04 + BELLE 04 + LIBERTÉ 05"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523954503900,
+          "options": [
+            "BELLE 04 + BELLE 04 + ROUGE 06"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523954536668,
+          "options": [
+            "BELLE 04 + LIBERTÉ 05 + LIBERTÉ 05"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523954569436,
+          "options": [
+            "BELLE 04 + LIBERTÉ 05 + ROUGE 06"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523954602204,
+          "options": [
+            "BELLE 04 + ROUGE 06 + ROUGE 06"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523954634972,
+          "options": [
+            "LIBERTÉ 05 + LIBERTÉ 05 + LIBERTÉ 05"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523954667740,
+          "options": [
+            "LIBERTÉ 05 + LIBERTÉ 05 + ROUGE 06"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523954700508,
+          "options": [
+            "LIBERTÉ 05 + ROUGE 06 + ROUGE 06"
+          ],
+          "price": 179.98,
+          "available": true
+        },
+        {
+          "id": 68523954733276,
+          "options": [
+            "ROUGE 06 + ROUGE 06 + ROUGE 06"
+          ],
+          "price": 179.98,
+          "available": true
+        }
+      ]
+    },
+    "new-car-gift": {
+      "title": "The New-Car Gift",
+      "options": [
+        "Title"
+      ],
+      "variants": [
+        {
+          "id": 68523952767196,
+          "options": [
+            "Default Title"
+          ],
+          "price": 109.99,
+          "available": true
+        }
+      ]
+    },
+    "signature-car-kit": {
+      "title": "Signature Car Kit",
+      "options": [
+        "Title"
+      ],
+      "variants": [
+        {
+          "id": 68523952603356,
+          "options": [
+            "Default Title"
+          ],
+          "price": 139.99,
+          "available": true
+        }
+      ]
+    },
+    "signature-gift-set": {
+      "title": "Signature Gift Set",
+      "options": [
+        "Title"
+      ],
+      "variants": [
+        {
+          "id": 68523952341212,
+          "options": [
+            "Default Title"
+          ],
+          "price": 119.99,
+          "available": true
+        }
+      ]
+    },
+    "complete-collection": {
+      "title": "Complete Six-Fragrance Collection",
+      "options": [
+        "Title"
+      ],
+      "variants": [
+        {
+          "id": 68523952144604,
+          "options": [
+            "Default Title"
+          ],
+          "price": 449.99,
+          "available": true
+        }
+      ]
+    },
+    "discovery-set": {
+      "title": "Discovery Set",
+      "options": [
+        "Set"
+      ],
+      "variants": [
+        {
+          "id": 68523951947996,
+          "options": [
+            "For Him"
+          ],
+          "price": 239.99,
+          "available": true
+        },
+        {
+          "id": 68523951980764,
+          "options": [
+            "For Her"
+          ],
+          "price": 239.99,
+          "available": true
+        }
+      ]
+    },
+    "mix-and-match-duo": {
+      "title": "Mix & Match Duo",
+      "options": [
+        "Scents"
+      ],
+      "variants": [
+        {
+          "id": 68523951063260,
+          "options": [
+            "NOIR 01 + NOIR 01"
+          ],
+          "price": 159.99,
+          "available": true
+        },
+        {
+          "id": 68523951096028,
+          "options": [
+            "NOIR 01 + BLEU 02"
+          ],
+          "price": 159.99,
+          "available": true
+        },
+        {
+          "id": 68523951128796,
+          "options": [
+            "NOIR 01 + INTENSE 03"
+          ],
+          "price": 159.99,
+          "available": true
+        },
+        {
+          "id": 68523951161564,
+          "options": [
+            "NOIR 01 + BELLE 04"
+          ],
+          "price": 159.99,
+          "available": true
+        },
+        {
+          "id": 68523951194332,
+          "options": [
+            "NOIR 01 + LIBERTÉ 05"
+          ],
+          "price": 159.99,
+          "available": true
+        },
+        {
+          "id": 68523951227100,
+          "options": [
+            "NOIR 01 + ROUGE 06"
+          ],
+          "price": 159.99,
+          "available": true
+        },
+        {
+          "id": 68523951259868,
+          "options": [
+            "BLEU 02 + BLEU 02"
+          ],
+          "price": 159.99,
+          "available": true
+        },
+        {
+          "id": 68523951292636,
+          "options": [
+            "BLEU 02 + INTENSE 03"
+          ],
+          "price": 159.99,
+          "available": true
+        },
+        {
+          "id": 68523951325404,
+          "options": [
+            "BLEU 02 + BELLE 04"
+          ],
+          "price": 159.99,
+          "available": true
+        },
+        {
+          "id": 68523951358172,
+          "options": [
+            "BLEU 02 + LIBERTÉ 05"
+          ],
+          "price": 159.99,
+          "available": true
+        },
+        {
+          "id": 68523951390940,
+          "options": [
+            "BLEU 02 + ROUGE 06"
+          ],
+          "price": 159.99,
+          "available": true
+        },
+        {
+          "id": 68523951423708,
+          "options": [
+            "INTENSE 03 + INTENSE 03"
+          ],
+          "price": 159.99,
+          "available": true
+        },
+        {
+          "id": 68523951456476,
+          "options": [
+            "INTENSE 03 + BELLE 04"
+          ],
+          "price": 159.99,
+          "available": true
+        },
+        {
+          "id": 68523951489244,
+          "options": [
+            "INTENSE 03 + LIBERTÉ 05"
+          ],
+          "price": 159.99,
+          "available": true
+        },
+        {
+          "id": 68523951522012,
+          "options": [
+            "INTENSE 03 + ROUGE 06"
+          ],
+          "price": 159.99,
+          "available": true
+        },
+        {
+          "id": 68523951554780,
+          "options": [
+            "BELLE 04 + BELLE 04"
+          ],
+          "price": 159.99,
+          "available": true
+        },
+        {
+          "id": 68523951587548,
+          "options": [
+            "BELLE 04 + LIBERTÉ 05"
+          ],
+          "price": 159.99,
+          "available": true
+        },
+        {
+          "id": 68523951620316,
+          "options": [
+            "BELLE 04 + ROUGE 06"
+          ],
+          "price": 159.99,
+          "available": true
+        },
+        {
+          "id": 68523951653084,
+          "options": [
+            "LIBERTÉ 05 + LIBERTÉ 05"
+          ],
+          "price": 159.99,
+          "available": true
+        },
+        {
+          "id": 68523951685852,
+          "options": [
+            "LIBERTÉ 05 + ROUGE 06"
+          ],
+          "price": 159.99,
+          "available": true
+        },
+        {
+          "id": 68523951718620,
+          "options": [
+            "ROUGE 06 + ROUGE 06"
+          ],
+          "price": 159.99,
+          "available": true
+        }
+      ]
+    },
+    "fragrance-refill": {
+      "title": "Fragrance Refill · 8 ml",
+      "options": [
+        "Scent"
+      ],
+      "variants": [
+        {
+          "id": 68523950768348,
+          "options": [
+            "NOIR 01"
+          ],
+          "price": 49.99,
+          "available": true
+        },
+        {
+          "id": 68523950801116,
+          "options": [
+            "BLEU 02"
+          ],
+          "price": 49.99,
+          "available": true
+        },
+        {
+          "id": 68523950833884,
+          "options": [
+            "INTENSE 03"
+          ],
+          "price": 49.99,
+          "available": true
+        },
+        {
+          "id": 68523950866652,
+          "options": [
+            "BELLE 04"
+          ],
+          "price": 49.99,
+          "available": true
+        },
+        {
+          "id": 68523950899420,
+          "options": [
+            "LIBERTÉ 05"
+          ],
+          "price": 49.99,
+          "available": true
+        },
+        {
+          "id": 68523950932188,
+          "options": [
+            "ROUGE 06"
+          ],
+          "price": 49.99,
+          "available": true
+        }
+      ]
+    },
+    "car-diffuser": {
+      "title": "Car Diffuser · 8 ml",
+      "options": [
+        "Scent"
+      ],
+      "variants": [
+        {
+          "id": 68523950375132,
+          "options": [
+            "NOIR 01"
+          ],
+          "price": 89.99,
+          "available": true
+        },
+        {
+          "id": 68523950407900,
+          "options": [
+            "BLEU 02"
+          ],
+          "price": 89.99,
+          "available": true
+        },
+        {
+          "id": 68523950440668,
+          "options": [
+            "INTENSE 03"
+          ],
+          "price": 89.99,
+          "available": true
+        },
+        {
+          "id": 68523950473436,
+          "options": [
+            "BELLE 04"
+          ],
+          "price": 89.99,
+          "available": true
+        },
+        {
+          "id": 68523950506204,
+          "options": [
+            "LIBERTÉ 05"
+          ],
+          "price": 89.99,
+          "available": true
+        },
+        {
+          "id": 68523950538972,
+          "options": [
+            "ROUGE 06"
+          ],
+          "price": 89.99,
+          "available": true
+        }
+      ]
+    }
+  }
+}
