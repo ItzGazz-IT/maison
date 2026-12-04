@@ -15,7 +15,8 @@ precision highp float;
 uniform sampler2D uPlateA, uBottleA, uPlateB, uBottleB;
 uniform vec2 uRes, uImg, uFocus, uPivot, uPar;
 uniform vec4 uRect, uGlass;
-uniform float uAngle, uZoom, uTime, uSweep, uSweepI, uGlint, uMix;
+uniform float uAngle, uZoom, uTime, uSweep, uSweepI, uGlint, uMix, uLiq, uWave;
+const float LVL = .7534;                                         // the photographed meniscus, in bottle space
 varying vec2 vUv;
 vec2 puv(vec2 px) { px = clamp(px, vec2(1.0), uImg - 1.0); return vec2(px.x / uImg.x, 1.0 - px.y / uImg.y); }
 float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
@@ -42,7 +43,12 @@ void main() {
   q = uPivot + vec2(c * d.x - sn * d.y, sn * d.x + c * d.y);
   vec2 b = (q - uRect.xy) / uRect.zw;
   if (b.x > 0.0 && b.x < 1.0 && b.y > 0.0 && b.y < 1.0) {
-    vec2 bt = vec2(b.x, 1.0 - b.y);
+    // the scent inside stays level while the glass swings, overshoots, and settles: move the real meniscus
+    float inx = smoothstep(.205, .235, b.x) * smoothstep(.795, .765, b.x);
+    float xs = b.x - .5;
+    float ys = LVL + tan(uLiq) * xs * (195.0 / 580.0) + uWave * (sin(xs * 38.0 + uTime * 7.0) + .5 * sin(-xs * 23.0 + uTime * 4.3));
+    float wv = b.y < LVL ? smoothstep(LVL - .035, LVL, b.y) : 1.0 - smoothstep(LVL, LVL + .06, b.y);
+    vec2 bt = vec2(b.x, 1.0 - (b.y - (ys - LVL) * inx * wv));
     vec4 bc = mix(texture2D(uBottleA, bt), texture2D(uBottleB, bt), w);
     float g = smoothstep(uGlass.x, uGlass.x + .03, b.x) * smoothstep(uGlass.z, uGlass.z - .03, b.x)
             * smoothstep(uGlass.y, uGlass.y + .02, b.y) * smoothstep(uGlass.w, uGlass.w - .02, b.y);
@@ -50,6 +56,7 @@ void main() {
     float diag = b.x + (b.y - uGlass.y) * 1.6;
     float light = exp(-pow((diag - uSweep) * 8.0, 2.0)) * uSweepI + exp(-pow((diag - uGlint) * 6.0, 2.0)) * .18;
     bc.rgb += g * light * vec3(1.0, .84, .62) * (.05 + lum * 1.3);
+    bc.rgb += inx * exp(-pow((b.y - ys) / .0035, 2.0)) * (.06 + abs(uLiq) * 1.5) * vec3(1.0, .9, .72);   // light running along the surface
     col = mix(col, bc.rgb, bc.a);
   }
   col += (hash(gl_FragCoord.xy + fract(uTime) * 91.0) - .5) * .018;
@@ -112,7 +119,7 @@ export default function MirrorScene({ scenes, index, active, onReady, onFail }) 
           uFocus: { value: new THREE.Vector2(...(s0.frame ? s0.frame.slice(1) : MIRROR.focus)) }, uRect: { value: new THREE.Vector4(...MIRROR.rect) },
           uGlass: { value: new THREE.Vector4(...MIRROR.glass) }, uPivot: { value: new THREE.Vector2(...MIRROR.pivot) },
           uAngle: { value: 0 }, uZoom: { value: 1 }, uTime: { value: 0 }, uSweep: { value: -1 }, uSweepI: { value: 0 },
-          uGlint: { value: .5 }, uPar: { value: new THREE.Vector2() },
+          uGlint: { value: .5 }, uLiq: { value: 0 }, uWave: { value: .0004 }, uPar: { value: new THREE.Vector2() },
         };
         const scene = new THREE.Scene();
         scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
@@ -126,6 +133,7 @@ export default function MirrorScene({ scenes, index, active, onReady, onFail }) 
         const ro = new ResizeObserver(resize); ro.observe(canvas);
 
         const pend = { a: 0, v: 0 };
+        const liq = { a: 0, v: 0 };                                 // the scent's surface, lagging the glass
         const ptr = { x: 0, y: 0, tx: 0, ty: 0, lx: null, lt: 0 };
         const onMove = (e) => {
           ptr.tx = e.clientX / window.innerWidth * 2 - 1; ptr.ty = e.clientY / window.innerHeight * 2 - 1;
@@ -187,6 +195,10 @@ export default function MirrorScene({ scenes, index, active, onReady, onFail }) 
             ptr.x += (ptr.tx - ptr.x) * (1 - Math.exp(-dt * 2.5));
             ptr.y += (ptr.ty - ptr.y) * (1 - Math.exp(-dt * 2.5));
             u.uAngle.value = pend.a + Math.sin(t * 1.7) * .0028 + Math.sin(t * 3.9 + 1.3) * .0009;
+            liq.v += (38 * (-u.uAngle.value * 1.5 - liq.a) - 2.6 * liq.v) * dt;     // a sloshing spring: ~1 Hz, overshoots, settles
+            liq.a = Math.max(-.12, Math.min(.12, liq.a + liq.v * dt));
+            u.uLiq.value = liq.a;
+            u.uWave.value = .0004 + Math.min(.0022, Math.abs(liq.v) * .006);       // ripples when it moves, a faint engine shiver at rest
             const ph = (performance.now() / 1000 % 10) / 10;
             u.uSweep.value = -0.4 + ph * 2.2; u.uSweepI.value = Math.sin(Math.PI * ph) ** 2 * .5;
           }

@@ -11,6 +11,11 @@ export const scrollToId = (id) => {
   else el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
 };
 
+export const scrollToY = (y) => {
+  if (lenis) lenis.scrollTo(y, { immediate: true });
+  else window.scrollTo(0, y);
+};
+
 /* Weighted, inertial scrolling on desktop. Off for touch and reduced motion. */
 export function useSmoothScroll() {
   useEffect(() => {

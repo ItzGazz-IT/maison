@@ -9,6 +9,7 @@ import Sets from './components/Sets.jsx';
 import Ritual from './components/Ritual.jsx';
 import Story from './components/Story.jsx';
 import Footer from './components/Footer.jsx';
+import ScrollBottle from './components/ScrollBottle.jsx';
 import BagDrawer from './components/BagDrawer.jsx';
 
 export default function App() {
@@ -27,6 +28,7 @@ export default function App() {
         <Story />
       </main>
       <Footer />
+      <ScrollBottle />
       <BagDrawer />
     </StoreProvider>
   );
