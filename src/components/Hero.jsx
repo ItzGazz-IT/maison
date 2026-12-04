@@ -30,9 +30,9 @@ function SceneLoop({ scene, on, phone, alt }) {
 export default function Hero() {
   const { add, setScentId } = useStore();
   const [idx, setIdx] = useState(0);
-  const [auto, setAuto] = useState(() => !prefersReducedMotion());
+  const [auto, setAuto] = useState(true);
   const [seen, setSeen] = useState(() => new Set([0, 1]));
-  const [motion] = useState(() => !prefersReducedMotion() && !(navigator.connection && navigator.connection.saveData));
+  const [motion] = useState(() => !(navigator.connection && navigator.connection.saveData));
   const [phone] = useState(() => window.matchMedia('(max-width: 899px)').matches);
   const [viewRef, inView] = useInView({ live: true, margin: '0px' });
   const stage = useRef(null);

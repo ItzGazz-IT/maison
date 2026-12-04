@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
+import { useStore } from '../store.jsx';
 import Reveal from './Reveal.jsx';
 import { useScrollProgress, smooth } from '../hooks/useScrollProgress.js';
-import { prefersReducedMotion } from '../hooks/useSmoothScroll.js';
 
 const part = (n) => new URL(`../assets/part-${n}.webp`, import.meta.url).href;
 const PLATE = new URL('../assets/anat-plate.webp', import.meta.url).href;
@@ -12,32 +12,34 @@ const PLATE = new URL('../assets/anat-plate.webp', import.meta.url).href;
   All parts are cut from the same studio photograph and share one box (216 x 660 px of the 1672 x 941 shot).
   y: where the part sits in the box (%), lift: how far it moves when the bottle opens (% of the box).
 */
-const PARTS = [
+const parts = (scent) => [
   { id: 'cord',  y: 38, lift: -16, t: 'Braided cord',      d: 'Black and gold, long enough to clear any mirror stem. Loops on in a second.' },
   { id: 'bead',  y: 47, lift: -11, t: 'Wooden bead',       d: 'Slides down to set the drop, so the bottle never touches the windscreen.' },
   { id: 'cap',   y: 64, lift: -3,  t: 'Ribbed wooden cap', d: 'Loosen it a quarter turn for a stronger scent; close it when the car is parked.' },
   { id: 'crest', y: 84, lift: 8,   t: 'The crest',         d: 'Our shield and monogram in gold, printed straight onto the glass.' },
-  { id: 'glass', y: 95, lift: 8,   t: '8 ml clear glass',  d: 'Heavy, clear and refillable. About four to six weeks per fill.' },
+  { id: 'glass', y: 95, lift: 8,   t: '8 ml clear glass',  d: `Heavy, clear and refillable. Holds 8 ml of ${scent.name}: about four to six weeks.` },
 ];
+const COUNT = 5;
 const MOVE = { cord: -16, bead: -11, cap: -3, glass: 8 };
 
 export default function Anatomy() {
-  const reduce = useRef(prefersReducedMotion()).current;
+  const { scent } = useStore();
+  const PARTS = parts(scent);
   const [active, setActive] = useState(-1);
   const stage = useRef(null);
   const ref = useScrollProgress((p) => {
     const el = stage.current; if (!el) return;
     // open 0.06-0.40, hold, close 0.74-0.92; the scent drains as it opens and refills as it closes
-    const e = reduce ? 1 : smooth(p, .06, .4) * (1 - smooth(p, .74, .92));
-    const fill = reduce ? 1 : 1 - .82 * smooth(p, .1, .34) + .82 * smooth(p, .7, .96);
+    const e = smooth(p, .06, .4) * (1 - smooth(p, .74, .92));
+    const fill = 1 - .82 * smooth(p, .1, .34) + .82 * smooth(p, .7, .96);
     el.style.setProperty('--e', e.toFixed(4));
     el.style.setProperty('--fill', fill.toFixed(4));
-    const k = reduce ? PARTS.length - 1 : Math.floor((p - .16) / .1);
-    setActive(e < .15 ? -1 : Math.min(PARTS.length - 1, Math.max(0, k)));
+    const k = Math.floor((p - .16) / .1);
+    setActive(e < .15 ? -1 : Math.min(COUNT - 1, Math.max(0, k)));
   });
 
   return (
-    <section id="anatomy" className={`anatomy ${reduce ? 'still' : ''}`} ref={ref}>
+    <section id="anatomy" className="anatomy" ref={ref}>
       <div className="anat-stick">
         <div className="anat-copy">
           <Reveal as="h2">Made to hang<br /><em className="serif">beautifully.</em></Reveal>

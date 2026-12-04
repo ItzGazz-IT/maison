@@ -3,13 +3,21 @@ import { SCENTS } from './data/site.js';
 
 const Ctx = createContext(null);
 const KEY = 'md-bag-v1';
+const PICK = 'md-scent-v1';
 
 function readBag() {
   try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; }
 }
 
 export function StoreProvider({ children }) {
-  const [scentId, setScentId] = useState(SCENTS[0].id);
+  // the scent the visitor has chosen (hero, a card, the finder, a picker); the sections below follow it
+  const [scentId, setScentRaw] = useState(() => { try { const v = localStorage.getItem(PICK); return SCENTS.some((s) => s.id === v) ? v : SCENTS[0].id; } catch { return SCENTS[0].id; } });
+  const [picked, setPicked] = useState(() => { try { return !!localStorage.getItem(PICK); } catch { return false; } });
+  const setScentId = useCallback((id) => {
+    if (!SCENTS.some((s) => s.id === id)) return;
+    setScentRaw(id); setPicked(true);
+    try { localStorage.setItem(PICK, id); } catch {}
+  }, []);
   const [bag, setBag] = useState(readBag);
   const [bagOpen, setBagOpen] = useState(false);
   const [flash, setFlash] = useState(0);
@@ -28,10 +36,10 @@ export function StoreProvider({ children }) {
   const setQty = useCallback((key, qty) => setBag((b) => (qty <= 0 ? b.filter((x) => x.key !== key) : b.map((x) => (x.key === key ? { ...x, qty } : x)))), []);
 
   const value = useMemo(() => ({
-    scent: SCENTS.find((s) => s.id === scentId), setScentId,
+    scent: SCENTS.find((s) => s.id === scentId), setScentId, picked,
     bag, add, setQty, bagOpen, setBagOpen, flash,
     count: bag.reduce((n, x) => n + x.qty, 0),
-  }), [scentId, bag, add, setQty, bagOpen, flash]);
+  }), [scentId, picked, setScentId, bag, add, setQty, bagOpen, flash]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

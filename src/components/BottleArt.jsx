@@ -1,9 +1,9 @@
 /*
   The diffuser drawn in gold line, for the animated sections. Coordinates: 200 wide;
   the bead sits at (100, 92), the glass spans y 166-246.
-  fill 0-1 scent level · capLift px · stopper 0-1 (the plastic stopper coming out) · cord: length above the bead
+  fill 0-1 scent level · tone [light, deep] liquid colours · capLift px · stopper 0-1 (the plastic stopper coming out) · cord: length above the bead
 */
-export function BottleArt({ fill = 1, capLift = 0, capShift = 0, stopper = 0, cord = 60, id = 'b', wave = 0 }) {
+export function BottleArt({ fill = 1, capLift = 0, capShift = 0, stopper = 0, cord = 60, id = 'b', wave = 0, tone = ['#E8C27E', '#9A6524'] }) {
   const top = 241 - fill * 66;
   const w = wave * 3;
   return (
@@ -11,7 +11,7 @@ export function BottleArt({ fill = 1, capLift = 0, capShift = 0, stopper = 0, co
       <defs>
         <clipPath id={`${id}-in`}><rect x="63" y="171" width="74" height="70" rx="6" /></clipPath>
         <linearGradient id={`${id}-sc`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#E8C27E" stopOpacity=".95" /><stop offset="1" stopColor="#9A6524" stopOpacity=".95" />
+          <stop offset="0" stopColor={tone[0]} stopOpacity=".95" style={{ transition: 'stop-color .8s' }} /><stop offset="1" stopColor={tone[1]} stopOpacity=".95" style={{ transition: 'stop-color .8s' }} />
         </linearGradient>
       </defs>
       {/* cord: two strands down to the bead, then a V to the cap */}
@@ -40,12 +40,12 @@ export function BottleArt({ fill = 1, capLift = 0, capShift = 0, stopper = 0, co
 }
 
 /* The 16 ml refill: a clear dropper bottle with a black collar and bulb. Tip of the pipette at (0, 0). */
-export function DropperArt() {
+export function DropperArt({ tone = '#C9973F' }) {
   return (
     <g className="art-dropper">
       <path className="ln" d="M-1.5 0 L-3 -18 L-3 -60 M1.5 0 L3 -18 L3 -60" opacity=".6" />
       <rect className="ln glass" x="-30" y="-150" width="60" height="96" rx="10" />
-      <rect x="-26" y="-118" width="52" height="60" rx="6" fill="#C9973F" opacity=".55" />
+      <rect x="-26" y="-118" width="52" height="60" rx="6" fill={tone} opacity=".6" style={{ transition: 'fill .8s' }} />
       <rect className="dark" x="-20" y="-180" width="40" height="30" rx="3" />
       <path className="dark" d="M-9 -180 Q-10 -214 0 -216 Q10 -214 9 -180 Z" />
     </g>

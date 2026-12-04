@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react';
-import { prefersReducedMotion } from '../hooks/useSmoothScroll.js';
 
 /*
   Gold dust hanging in the dark behind the whole page, in real 3D.
@@ -33,7 +32,7 @@ void main() {
 export default function AmbientField() {
   const ref = useRef(null);
   useEffect(() => {
-    if (!document.documentElement.classList.contains('has-gl') || prefersReducedMotion()) return;
+    if (!document.documentElement.classList.contains('has-gl') ) return;
     let off = false, cleanup = () => {};
     (async () => {
       const T = await import('../gl/three-lite.js');

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { DIFFUSER_PRICE, SCENTS, formatPrice } from '../data/site.js';
 import { useStore } from '../store.jsx';
 import Reveal from './Reveal.jsx';
@@ -18,9 +18,11 @@ const SLOTS = {
 
 /* Build your own set: every scent you tap drops onto the cloth, the total updates as you go. */
 export default function SetBuilder() {
-  const { add } = useStore();
-  const [picked, setPicked] = useState([]);           // [{ uid, id }]
+  const { add, scent, picked: chosen } = useStore();
+  // once the visitor has a scent, it starts on the cloth for them
+  const [picked, setPicked] = useState(() => (chosen ? [{ uid: -1, id: scent.id }] : []));  // [{ uid, id }]
   const [uid, setUid] = useState(0);
+  useEffect(() => { if (chosen) setPicked((p) => (p.length ? p : [{ uid: -1, id: scent.id }])); }, [chosen, scent.id]);
   const list = picked.map((p) => ({ ...p, s: SCENTS.find((x) => x.id === p.id) }));
   const total = picked.length * DIFFUSER_PRICE;
   const slots = SLOTS[picked.length] || [];
@@ -40,7 +42,7 @@ export default function SetBuilder() {
         <div className="builder-chips" role="group" aria-label="Add a scent to your set">
           {SCENTS.map((s) => (
             <button key={s.id} style={{ '--accent': s.accent }} onClick={() => drop(s.id)} disabled={picked.length >= MAX}>
-              <span className="dot" />{s.name}
+              <span className="dot" />{s.name}{chosen && s.id === scent.id && <small className="yours">yours</small>}
             </button>
           ))}
         </div>

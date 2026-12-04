@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { MIRROR_LOOP, SCENTS, formatPrice } from '../data/site.js';
 import { useStore } from '../store.jsx';
 import { useInView } from '../hooks/useInView.js';
-import { prefersReducedMotion } from '../hooks/useSmoothScroll.js';
 import Reveal from './Reveal.jsx';
 
 /*
@@ -53,9 +52,10 @@ export default function Finder() {
   const [picks, setPicks] = useState([]);
   const [ref, inView] = useInView({ live: true, margin: '200px 0px' });
   const phone = useMemo(() => window.matchMedia('(max-width: 899px)').matches, []);
-  const motion = useMemo(() => !prefersReducedMotion(), []);
+  const motion = useMemo(() => !(navigator.connection && navigator.connection.saveData), []);
   const best = leader(picks);
   const done = picks.length === QUESTIONS.length;
+  useEffect(() => { if (done && best) setScentId(best.id); }, [done, best, setScentId]);   // the match becomes their scent across the page
   const step = QUESTIONS[Math.min(picks.length, QUESTIONS.length - 1)];
   const bg = best ? best.id : 'mirror';
   const [seen, setSeen] = useState(() => new Set(['mirror']));

@@ -4,21 +4,19 @@ import Reveal from './Reveal.jsx';
 import Logo from './Logo.jsx';
 import { useInView } from '../hooks/useInView.js';
 import { useScrollProgress, ramp } from '../hooks/useScrollProgress.js';
-import { prefersReducedMotion } from '../hooks/useSmoothScroll.js';
 
 const STORY = 'We started Maison d’Or with a simple idea: the scent inside your car should feel as considered as the rest of it. Founded by Gareth and Kgomotso.';
 
 /* The story types itself out once you reach it; the full text is always there for screen readers. */
 function Typed({ text }) {
   const [ref, inView] = useInView({ margin: '0px 0px -20% 0px' });
-  const reduce = useRef(prefersReducedMotion()).current;
-  const [n, setN] = useState(reduce ? text.length : 0);
+  const [n, setN] = useState(0);
   useEffect(() => {
-    if (!inView || reduce) return;
+    if (!inView) return;
     let i = 0;
     const id = setInterval(() => { i += 1; setN(i); if (i >= text.length) clearInterval(id); }, 26);
     return () => clearInterval(id);
-  }, [inView, reduce, text]);
+  }, [inView, text]);
   return (
     <p ref={ref} className="lede typed">
       <span className="ghost" aria-hidden="true">{text}</span>
@@ -40,7 +38,6 @@ export default function Story() {
   }, { mode: 'through', end: .35 });
   useEffect(() => {
     mark.current?.querySelectorAll('path').forEach((p) => p.setAttribute('pathLength', '1'));
-    if (prefersReducedMotion()) ['--d1', '--d2', '--f'].forEach((v) => mark.current?.style.setProperty(v, 1));
   }, []);
 
   return (

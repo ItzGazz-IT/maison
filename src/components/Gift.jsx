@@ -3,6 +3,7 @@ import { SETS, formatPrice } from '../data/site.js';
 import { useStore } from '../store.jsx';
 import Reveal from './Reveal.jsx';
 import Logo from './Logo.jsx';
+import ScentSwitch from './ScentSwitch.jsx';
 
 const TABLE = new URL('../assets/set-gift-table.webp', import.meta.url).href;
 const TABLE960 = new URL('../assets/set-gift-table-960.webp', import.meta.url).href;
@@ -40,6 +41,7 @@ export default function Gift() {
             <span className="count">{msg.length}/{MAXLEN}</span>
             <label htmlFor="gift-from">From</label>
             <input id="gift-from" maxLength={30} value={from} onChange={(e) => setFrom(e.target.value)} placeholder="Your name" />
+            <ScentSwitch label="Gift Set in" />
             <button className="btn" onClick={buy}>Add the Gift Set in {scent.name} {gift.price != null && <span>{formatPrice(gift.price)}</span>}</button>
           </Reveal>
         </div>
@@ -52,7 +54,7 @@ export default function Gift() {
                 {[...shown].map((ch, i) => <span key={`${i}-${ch}`} style={{ '--i': i % 12 }}>{ch}</span>)}
               </p>
               {from && <p className="gift-from">— {from}</p>}
-              <span className="gift-word">MAISON D’OR</span>
+              <span className="gift-word">MAISON D’OR · <em>{scent.name}</em></span>
             </div>
           </div>
         </div>

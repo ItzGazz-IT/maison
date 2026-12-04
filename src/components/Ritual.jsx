@@ -1,23 +1,26 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { LINKS } from '../data/site.js';
 import Reveal from './Reveal.jsx';
 import { BottleArt, DropperArt } from './BottleArt.jsx';
+import ScentSwitch, { liquid } from './ScentSwitch.jsx';
+import { useStore } from '../store.jsx';
 import { useScrollProgress, ramp, smooth } from '../hooks/useScrollProgress.js';
-import { prefersReducedMotion } from '../hooks/useSmoothScroll.js';
 
-const STEPS = [
+const steps = (name) => [
   ['Set up', 'Remove the cap, take out the plastic stopper and close the cap again. Tip the bottle once so the wooden cap soaks.'],
   ['Hang securely', 'Loop the cord over the mirror stem and slide the bead up so the bottle hangs clear of the glass.'],
-  ['Refill with the same scent', 'When the scent fades, refill from a 16 ml bottle. Keep each diffuser to one fragrance.'],
+  ['Refill with the same scent', `When ${name} fades, top it up from its 16 ml refill. Keep each diffuser to one fragrance.`],
 ];
 const lerp = (a, b, t) => a + (b - a) * t;
 const bump = (t, a, b, c, d) => smooth(t, a, b) * (1 - smooth(t, c, d));
 
 /* Thirty seconds to set up, played by your scroll: the section pins and the drawing acts out each step. */
 export default function Ritual() {
-  const reduce = useRef(prefersReducedMotion()).current;
-  const [p, setP] = useState(reduce ? 1 : 0);
-  const ref = useScrollProgress((v) => { if (!reduce) setP(v); });
+  const { scent } = useStore();
+  const STEPS = steps(scent.name);
+  const tone = liquid(scent.accent);
+  const [p, setP] = useState(0);
+  const ref = useScrollProgress(setP);
 
   const s1 = ramp(p, 0, .3), s2 = ramp(p, .33, .64), s3 = ramp(p, .67, .97);
   const step = p < .32 ? 0 : p < .66 ? 1 : 2;
@@ -40,20 +43,23 @@ export default function Ritual() {
   const drops = [0, 1, 2].map((k) => ((s3 * 7 + k / 3) % 1));
 
   return (
-    <section className={`ritual ${reduce ? 'still' : ''}`} ref={ref}>
+    <section className="ritual" ref={ref}>
       <div className="ritual-stick">
         <div className="wrap ritual-in">
           <div>
             <Reveal as="h2">Thirty seconds<br />to set up.</Reveal>
             <ol>
               {STEPS.map(([t, d], i) => (
-                <li key={t} className={i === step || reduce ? 'on' : i < step ? 'seen' : ''}>
+                <li key={t} className={i === step ? 'on' : i < step ? 'seen' : ''}>
                   <i aria-hidden="true">{['i', 'ii', 'iii'][i]}</i>
                   <div><h3>{t}</h3><p>{d}</p></div>
                 </li>
               ))}
             </ol>
-            <a className="text-link light" href={LINKS.care}>View the care guide</a>
+            <div className="ritual-foot">
+              <a className="text-link light" href={LINKS.care}>View the care guide</a>
+              <ScentSwitch />
+            </div>
           </div>
           <svg className="ritual-art" viewBox="0 0 400 420" aria-hidden="true">
             <g className="mirror" style={{ '--d': mirror }}>
@@ -62,10 +68,10 @@ export default function Ritual() {
               <path pathLength="1" className="ln draw faint" d="M120 40 H320" />
             </g>
             <g transform={`translate(${gx} ${gy}) rotate(${tip1 + swing} 100 ${92 - cord})`}>
-              <BottleArt id="rit" fill={fill} capLift={capLift + open3 * 46} stopper={stopper} cord={cord} wave={Math.abs(swing) / 6 + (s3 > .45 && s3 < .95 ? .6 : 0)} />
+              <BottleArt id="rit" fill={fill} capLift={capLift + open3 * 46} stopper={stopper} cord={cord} wave={Math.abs(swing) / 6 + (s3 > .45 && s3 < .95 ? .6 : 0)} tone={tone} />
             </g>
             <g style={{ opacity: dropIn }} transform={`translate(${lerp(380, 234, dropIn)} ${lerp(150, 216, dropIn)}) rotate(${lerp(60, 34, dropIn)}) scale(.72)`}>
-              <DropperArt />
+              <DropperArt tone={tone[0]} />
             </g>
             {s3 > .45 && s3 < .95 && drops.map((t, k) => (
               <circle key={k} className="drop" cx={234 - t * 2} cy={220 + t * 46} r={2.6 - t} style={{ opacity: 1 - t }} />

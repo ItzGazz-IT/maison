@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { prefersReducedMotion, scrollToY } from '../hooks/useSmoothScroll.js';
+import { scrollToY } from '../hooks/useSmoothScroll.js';
 
 /*
   The scrollbar is a Maison d'Or bottle: it fills with scent as you go down the page.
@@ -13,7 +13,6 @@ export default function ScrollBottle() {
 
   useEffect(() => {
     const el = wrap.current; if (!el) return;
-    const reduce = prefersReducedMotion();
     const root = document.documentElement;
     const max = () => Math.max(1, root.scrollHeight - window.innerHeight);
     let raf = 0, lvl = window.scrollY / max(), tilt = 0, tv = 0, amp = .4, lastY = window.scrollY, hideT = 0, drag = false;
@@ -25,13 +24,10 @@ export default function ScrollBottle() {
       const p = Math.min(1, Math.max(0, window.scrollY / max()));
       const vy = window.scrollY - lastY; lastY = window.scrollY;
       const t = (now - t0) / 1000;
-      if (reduce) { lvl = p; tilt = 0; amp = 0; }
-      else {
-        lvl += (p - lvl) * .14;
-        tv += (Math.max(-30, Math.min(30, vy)) * -.011 - tilt) * .09; tv *= .87;      // a sloshing spring
-        tilt = Math.max(-.38, Math.min(.38, tilt + tv));
-        amp += (.35 + Math.min(2.6, Math.abs(vy) * .07) - amp) * .07;
-      }
+      lvl += (p - lvl) * .14;
+      tv += (Math.max(-30, Math.min(30, vy)) * -.011 - tilt) * .09; tv *= .87;      // a sloshing spring
+      tilt = Math.max(-.38, Math.min(.38, tilt + tv));
+      amp += (.35 + Math.min(2.6, Math.abs(vy) * .07) - amp) * .07;
       const ys = BOT - 2 - lvl * (BOT - TOP - 6);
       let top = '';
       for (let i = 0; i <= SEG; i++) {
