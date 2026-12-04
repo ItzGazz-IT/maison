@@ -25,7 +25,7 @@ export default function BagDrawer() {
         {bag.length === 0 ? (
           <div className="empty">
             <p>Nothing here yet.</p>
-            <a className="text-link" href="#collection" onClick={() => setBagOpen(false)} tabIndex={bagOpen ? 0 : -1}>Browse the six fragrances</a>
+            <a className="text-link" href="#/shop/fragrances" onClick={() => setBagOpen(false)} tabIndex={bagOpen ? 0 : -1}>Browse the six fragrances</a>
           </div>
         ) : (
           <>

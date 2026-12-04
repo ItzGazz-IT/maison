@@ -88,6 +88,16 @@ export const SCENTS = SCENT_LIST.map((s) => ({
 }));
 export const scentById = (id) => SCENTS.find((s) => s.id === id);
 
+/* "Pairs well with" on each fragrance page: one for him, one for her, deep against bright. */
+export const PAIRS = {
+  noir:    ['rouge',   'Two after-dark scents: leather and oud beside saffron and amberwood.'],
+  bleu:    ['liberte', 'Two fresh ones: grapefruit and cedar, then lavender and orange blossom.'],
+  intense: ['belle',   'Pepper and bergamot for the day, pear and praline for the evening.'],
+  belle:   ['intense', 'Something sweet and something bright, for the two ends of the day.'],
+  liberte: ['bleu',    'A soft scent and a crisp one: lavender beside grapefruit and incense.'],
+  rouge:   ['noir',    'The two deepest in the collection, for city nights.'],
+};
+
 /*
   The sets and offers, from the catalogue. Prices are the catalogue's (provisional, ZAR) until Shopify
   is synced, then Shopify's. `scent` fixes a set to one fragrance; `pick` is how many the visitor chooses.
@@ -113,7 +123,7 @@ export const SETS = [
   ...s,
   price: priceOf(s.id, s.price),
   live: onSale(s.id),
-  img: img(`set-${s.id === 'b2g1' ? 'build' : s.id}`), img960: img(`set-${s.id === 'b2g1' ? 'build' : s.id}-960`),
+  img: img(`set-${s.id === 'b2g1' ? 'discovery' : s.id}`), img960: img(`set-${s.id === 'b2g1' ? 'discovery' : s.id}-960`),   // the buy-2-get-1 photo is the builder's empty cloth, so its tile shows three
 }));
 export const setById = (id) => SETS.find((s) => s.id === id);
 export const DISCOVERY = { him: ['noir', 'bleu', 'intense'], her: ['belle', 'liberte', 'rouge'] };
@@ -142,7 +152,7 @@ export const LINKS = {
   cart: `${STORE_URL}/cart`,
   account: `${STORE_URL}/account`,
   search: `${STORE_URL}/search`,
-  care: `${STORE_URL}/pages/care-guide`,       // TODO: create this page in Shopify, or change the link
+  care: '#/care',
   contact: `${STORE_URL}/pages/contact`,
   shipping: `${STORE_URL}/policies/shipping-policy`,
   returns: `${STORE_URL}/policies/refund-policy`,

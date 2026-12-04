@@ -7,9 +7,11 @@ let lenis = null;
 export const scrollToId = (id) => {
   const el = document.getElementById(id);
   if (!el) return;
-  if (lenis) lenis.scrollTo(el, { offset: -60, duration: 1.4 });
+  if (lenis) { lenis.resize(); lenis.scrollTo(el, { offset: -60, duration: 1.4 }); }   // re-measure first: the page may have just changed
   else el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
 };
+
+export const scrollToTop = () => { if (lenis) { lenis.resize(); lenis.scrollTo(0, { immediate: true, force: true }); } else window.scrollTo(0, 0); };
 
 export const scrollToY = (y) => {
   if (lenis) lenis.scrollTo(y, { immediate: true });
@@ -26,9 +28,11 @@ export function useSmoothScroll() {
     id = requestAnimationFrame(raf);
     const onClick = (e) => {
       const a = e.target.closest('a[href^="#"]');
-      if (!a || a.getAttribute('href').length < 2) return;
+      if (!a) return;
+      const target = a.getAttribute('href').slice(1);
+      if (!target || target.startsWith('/') || !document.getElementById(target)) return;   // page links and sections on other pages: let the router handle them
       e.preventDefault();
-      scrollToId(a.getAttribute('href').slice(1));
+      scrollToId(target);
     };
     document.addEventListener('click', onClick);
     return () => { cancelAnimationFrame(id); document.removeEventListener('click', onClick); lenis.destroy(); lenis = null; };

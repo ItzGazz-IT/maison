@@ -9,9 +9,10 @@ const Icon = {
   bag: <svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12.5H6.2z" /><path d="M9 8V6.5a3 3 0 0 1 6 0V8" /></svg>,
 };
 
-const MENU = [['Shop', '#collection'], ['Find yours', '#finder'], ['Sets', '#sets'], ['The bottle', '#anatomy'], ['Our story', '#story']];
+// [label, link, the page it belongs to]
+const MENU = [['Shop', '#/shop', 'shop'], ['Find yours', '#finder'], ['Gifts', '#/gift', 'gift'], ['Care', '#/care', 'care'], ['Our story', '#story']];
 
-export default function Nav() {
+export default function Nav({ page }) {
   const { count, setBagOpen, flash } = useStore();
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
@@ -24,6 +25,7 @@ export default function Nav() {
   }, []);
   useEffect(() => { if (!flash) return; setBump(true); const t = setTimeout(() => setBump(false), 600); return () => clearTimeout(t); }, [flash]);
   useEffect(() => { document.body.classList.toggle('lock', open); }, [open]);
+  useEffect(() => { setOpen(false); }, [page]);
 
   return (
     <>
@@ -31,9 +33,9 @@ export default function Nav() {
       <header className={`nav ${solid ? 'solid' : ''} ${open ? 'menu-open' : ''}`}>
         <nav className="nav-left" aria-label="Primary">
           <button className="burger" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}><i /><i /></button>
-          <ul>{MENU.map(([t, h]) => <li key={h}><a href={h}>{t}</a></li>)}</ul>
+          <ul>{MENU.map(([t, h, pg]) => <li key={h}><a href={h} className={pg && pg === page ? 'on' : ''} aria-current={pg && pg === page ? 'page' : undefined}>{t}</a></li>)}</ul>
         </nav>
-        <a className="brand" href="#top" aria-label="Maison d’Or Fragrances, home"><Logo /></a>
+        <a className="brand" href="#/" aria-label="Maison d’Or Fragrances, home"><Logo /></a>
         <div className="nav-right">
           <a className="icon hide-sm" href={LINKS.search} aria-label="Search">{Icon.search}</a>
           <a className="icon hide-sm" href={LINKS.account} aria-label="Account">{Icon.user}</a>

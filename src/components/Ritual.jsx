@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { LINKS } from '../data/site.js';
+import { href } from '../router.js';
 import Reveal from './Reveal.jsx';
 import { BottleArt, DropperArt } from './BottleArt.jsx';
 import ScentSwitch, { liquid } from './ScentSwitch.jsx';
@@ -57,7 +57,7 @@ export default function Ritual() {
               ))}
             </ol>
             <div className="ritual-foot">
-              <a className="text-link light" href={LINKS.care}>View the care guide</a>
+              <a className="text-link light" href={href.shop('refills')}>Shop refills</a>
               <ScentSwitch />
             </div>
           </div>
@@ -77,7 +77,7 @@ export default function Ritual() {
               <circle key={k} className="drop" cx={234 - t * 2} cy={220 + t * 46} r={2.6 - t} style={{ opacity: 1 - t }} />
             ))}
             {s1 > .3 && s1 < .62 && <text className="art-note" x="200" y="410" textAnchor="middle">the stopper comes out</text>}
-            {s3 > 0 && s3 < .3 && <text className="art-note" x="200" y="410" textAnchor="middle">four to six weeks later</text>}
+            {s3 > 0 && s3 < .3 && <text className="art-note" x="200" y="410" textAnchor="middle">weeks later</text>}
           </svg>
         </div>
       </div>

@@ -3,6 +3,7 @@ import { SCENTS, bagItem, formatPrice } from '../data/site.js';
 import { useStore } from '../store.jsx';
 import Reveal from './Reveal.jsx';
 import Tilt from './Tilt.jsx';
+import { href } from '../router.js';
 
 const FILTERS = [['all', 'All six'], ['him', 'For him'], ['her', 'For her']];
 const LAYERS = ['Top', 'Heart', 'Base'];
@@ -12,7 +13,7 @@ const fine = () => window.matchMedia('(hover: hover) and (pointer: fine)').match
   Each card holds its scent's drive. Hover it (or, on a phone, let it reach the middle of the screen)
   and the still turns into the drive, while the notes rise through the card like vapour: top, heart, base.
 */
-function Card({ s, i, onAdd, mine, onPick }) {
+export function Card({ s, i, onAdd, mine, onPick }) {
   const [live, setLive] = useState(false);
   const box = useRef(null), vid = useRef(null);
   const motion = useRef(!(navigator.connection && navigator.connection.saveData));
@@ -39,7 +40,7 @@ function Card({ s, i, onAdd, mine, onPick }) {
     <Reveal as="li" delay={(i % 4) * 70} className={`card ${live ? 'live' : ''} ${mine ? 'mine' : ''}`} style={{ '--accent': s.accent }}
             onPointerEnter={hover(true)} onPointerLeave={hover(false)}>
       <Tilt className="card-tilt" max={10}>
-        <div className="card-img z1" ref={box} onClick={() => onPick(s)}>
+        <div className="card-img z1" ref={box} onClick={() => { window.location.hash = href.scent(s.id); }}>
           <button className="card-pick" onClick={(e) => { e.stopPropagation(); onPick(s); }} aria-pressed={mine}>{mine ? 'Your scent' : 'Make it mine'}</button>
           <img src={s.img} alt={`${s.name} diffuser`} loading="lazy" />
           <video ref={vid} className="card-vid" muted loop playsInline preload="none" aria-hidden="true" />
@@ -53,10 +54,11 @@ function Card({ s, i, onAdd, mine, onPick }) {
         </div>
         <div className="card-body z2">
           <span className="fam">{s.family === 'him' ? 'For him' : 'For her'}</span>
-          <h3 className="serif">{s.name}</h3>
+          <h3 className="serif"><a href={href.scent(s.id)}>{s.name}</a></h3>
           <p>{s.allNotes}</p>
           <div className="card-foot">
             <span className="price">{formatPrice(s.price)}</span>
+            <a className="quick more" href={href.scent(s.id)}>Discover</a>
             <button className="quick" onClick={() => onAdd(s)}>Add to bag</button>
           </div>
         </div>
@@ -65,25 +67,33 @@ function Card({ s, i, onAdd, mine, onPick }) {
   );
 }
 
-export default function Collection() {
+/* The six cards, filtered. Used on the home page and in the shop. */
+export function ScentGrid({ family = 'all' }) {
   const { add, setScentId, scent, picked } = useStore();
-  const [f, setF] = useState('all');
-  const list = SCENTS.filter((s) => f === 'all' || s.family === f);
+  const list = SCENTS.filter((s) => family === 'all' || s.family === family);
   const onAdd = (s) => { setScentId(s.id); add(bagItem('diffuser', s.id)); };
+  return (
+    <ul className="grid wrap">
+      {list.map((s, i) => <Card key={s.id} s={s} i={i} onAdd={onAdd} mine={picked && scent.id === s.id} onPick={(x) => setScentId(x.id)} />)}
+    </ul>
+  );
+}
+
+export default function Collection() {
+  const [f, setF] = useState('all');
   return (
     <section id="collection" className="collection">
       <header className="sec-head wrap">
         <Reveal as="h2">The collection</Reveal>
-        <Reveal as="p" delay={80} className="lede">Six fragrances, each made for a closed cabin, not a dressing table. Each one comes with its own drive. Make one yours and the rest of the page follows it.</Reveal>
+        <Reveal as="p" delay={80} className="lede">Six fragrances, each made for a closed cabin, not a dressing table. Each one comes with its own drive: open one to step inside it.</Reveal>
         <div className="filters" role="tablist" aria-label="Filter scents">
           {FILTERS.map(([id, label]) => (
             <button key={id} role="tab" aria-selected={f === id} className={f === id ? 'on' : ''} onClick={() => setF(id)}>{label}</button>
           ))}
         </div>
       </header>
-      <ul className="grid wrap">
-        {list.map((s, i) => <Card key={s.id} s={s} i={i} onAdd={onAdd} mine={picked && scent.id === s.id} onPick={(x) => setScentId(x.id)} />)}
-      </ul>
+      <ScentGrid family={f} />
+      <div className="wrap sec-more"><a className="text-link light" href={href.shop()}>Shop everything: sets, gifts and refills</a></div>
     </section>
   );
 }

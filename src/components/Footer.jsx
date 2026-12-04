@@ -1,17 +1,20 @@
 import { LINKS } from '../data/site.js';
 import Logo from './Logo.jsx';
+import { href } from '../router.js';
+import { SCENTS } from '../data/site.js';
 
 const COLS = [
-  ['Shop', [['All scents', '#collection'], ['Sets', '#sets'], ['Full store', LINKS.collection]]],
-  ['Help', [['Care guide', LINKS.care], ['Shipping', LINKS.shipping], ['Returns', LINKS.returns], ['Contact', LINKS.contact]]],
-  ['Brand', [['Our story', '#story'], ['The bottle', '#anatomy'], ['Account', LINKS.account]]],
+  ['Shop', [['Everything', href.shop()], ['Sets & offers', href.shop('sets')], ['Gifts', href.shop('gifts')], ['Refills', href.shop('refills')]]],
+  ['Fragrances', SCENTS.map((s) => [s.name, href.scent(s.id)])],
+  ['Help', [['Care guide', href.care], ['Shipping', LINKS.shipping], ['Returns', LINKS.returns], ['Contact', LINKS.contact]]],
+  ['Brand', [['Our story', '#story'], ['The bottle', '#anatomy'], ['Find your scent', '#finder'], ['Account', LINKS.account]]],
 ];
 
 export default function Footer() {
   return (
     <footer className="footer">
       <div className="wrap foot-in">
-        <a href="#top" className="foot-brand" aria-label="Back to top"><Logo variant="stack" /></a>
+        <a href="#/" className="foot-brand" aria-label="Maison d’Or, home"><Logo variant="stack" /></a>
         {COLS.map(([h, links]) => (
           <nav key={h} aria-label={h}>
             <h4>{h}</h4>
