@@ -2,8 +2,8 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import { SCENTS } from './data/site.js';
 
 const Ctx = createContext(null);
-const KEY = 'md-bag-v1';
-const PICK = 'md-scent-v1';
+const KEY = 'md-bag-v2';   // v2: the catalogue lineup (six fragrances)
+const PICK = 'md-scent-v2';
 
 function readBag() {
   try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; }

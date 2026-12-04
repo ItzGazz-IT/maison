@@ -27,7 +27,7 @@ export default function Nav() {
 
   return (
     <>
-      <div className="announce" id="top">Eight scents for the car · Clear glass, wooden cap, braided cord</div>
+      <div className="announce" id="top">Six fragrances for the car · 8 ml glass, wooden cap and cord · R89.99</div>
       <header className={`nav ${solid ? 'solid' : ''} ${open ? 'menu-open' : ''}`}>
         <nav className="nav-left" aria-label="Primary">
           <button className="burger" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}><i /><i /></button>

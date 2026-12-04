@@ -6,11 +6,12 @@ import { useStore } from '../store.jsx';
 import { useScrollProgress, ramp } from '../hooks/useScrollProgress.js';
 
 /* The weeks, told in the visitor's own scent: its top note first, then the heart, then the base. */
+const verb = (note, one, many) => `${cap(note)} ${/ and /.test(note) ? many : one}`;   // "Pear leads", "Oud and leather come through"
 const weeks = ({ name, notes: [top, heart, base] }) => [
-  ['Week 1', 'Bright', `${cap(top)} leads. Keep the cap closed for the first few days; it is at its strongest.`],
-  ['Weeks 2–3', 'Settled', `${cap(heart)} comes through. This is how ${name} will smell most of the time.`],
-  ['Week 4', 'Softer', `${cap(base)} lingers. Loosen the cap a quarter turn to bring it back up.`],
-  ['Weeks 5–6', 'The last of it', `A faint trace of ${base} in the mornings. Time to top it up from the ${name} refill.`],
+  ['Week 1', 'Bright', `${verb(top, 'leads', 'lead')}. Keep the cap closed for the first few days; it is at its strongest.`],
+  ['Weeks 2–3', 'Settled', `${verb(heart, 'comes', 'come')} through. This is how ${name} will smell most of the time.`],
+  ['Week 4', 'Softer', `${verb(base, 'lingers', 'linger')}. Loosen the cap a quarter turn to bring it back up.`],
+  ['Weeks 5–6', 'The last of it', `A faint trace of ${base} in the mornings. Time to top it up with a ${name} refill.`],
 ];
 
 /* One fill, four to six weeks: scroll and watch a month and a half of driving go by. */

@@ -9,7 +9,7 @@ import { useScrollProgress, ramp, smooth } from '../hooks/useScrollProgress.js';
 const steps = (name) => [
   ['Set up', 'Remove the cap, take out the plastic stopper and close the cap again. Tip the bottle once so the wooden cap soaks.'],
   ['Hang securely', 'Loop the cord over the mirror stem and slide the bead up so the bottle hangs clear of the glass.'],
-  ['Refill with the same scent', `When ${name} fades, top it up from its 16 ml refill. Keep each diffuser to one fragrance.`],
+  ['Refill with the same scent', `When ${name} fades, top it up with an 8 ml refill of the same fragrance. Keep each diffuser to one scent.`],
 ];
 const lerp = (a, b, t) => a + (b - a) * t;
 const bump = (t, a, b, c, d) => smooth(t, a, b) * (1 - smooth(t, c, d));

@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
   the low rumble of tyres on tarmac, a soft engine drone, wind along the glass, and rain on the
   windscreen when the hero is showing a wet drive. Quieter once you scroll past the hero.
 */
-const RAINY = new Set(['mirror', 'brise', 'iris']);
+const RAINY = new Set(['mirror', 'liberte']);   // the drives with rain on the glass
 
 function build() {
   const ctx = new (window.AudioContext || window.webkitAudioContext)();

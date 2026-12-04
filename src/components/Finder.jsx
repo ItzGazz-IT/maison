@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { MIRROR_LOOP, SCENTS, formatPrice } from '../data/site.js';
+import { MIRROR_LOOP, SCENTS, bagItem, formatPrice } from '../data/site.js';
 import { useStore } from '../store.jsx';
 import { useInView } from '../hooks/useInView.js';
 import Reveal from './Reveal.jsx';
@@ -8,25 +8,26 @@ import Reveal from './Reveal.jsx';
   "Pick your drive": three taps, and the road behind the questions changes with every answer
   until it settles on the scent that fits.
 */
+// weights per fragrance, from the catalogue notes: fresh (BLEU, INTENSE), deep (NOIR), warm and sweet (BELLE, ROUGE), soft (LIBERTÉ)
 const QUESTIONS = [
   { q: 'When do you drive most?', a: [
-    ['Early morning', { sillage: 3, fleur: 3, brise: 1 }],
-    ['Through the day', { brise: 3, fleur: 1, sillage: 1, vanille: 1 }],
-    ['As the sun goes down', { vanille: 3, rose: 3, bois: 1, iris: 1 }],
-    ['After dark', { pierre: 3, bois: 3, iris: 1 }],
+    ['Early morning', { bleu: 3, liberte: 2, intense: 1 }],
+    ['Through the day', { intense: 3, bleu: 2, belle: 1 }],
+    ['As the sun goes down', { belle: 3, rouge: 2, intense: 1 }],
+    ['After dark', { noir: 3, rouge: 2 }],
   ] },
   { q: 'Where does the road take you?', a: [
-    ['Along the coast', { sillage: 3, fleur: 3 }],
-    ['Through the city', { pierre: 3, rose: 3 }],
-    ['Into the mountains', { bois: 3, brise: 1 }],
-    ['Wide, open roads', { vanille: 3, iris: 1 }],
-    ['Forest and rain', { brise: 3, iris: 3 }],
+    ['Along the coast', { bleu: 3, liberte: 1 }],
+    ['Through the city', { rouge: 3, noir: 2 }],
+    ['Into the mountains', { intense: 3, noir: 1 }],
+    ['Wide, open roads', { belle: 3, intense: 1 }],
+    ['Forest and rain', { liberte: 3, bleu: 1 }],
   ] },
   { q: 'How should the cabin feel?', a: [
-    ['Fresh and clean', { sillage: 3, brise: 3, fleur: 1 }],
-    ['Warm and golden', { vanille: 3, fleur: 2, bois: 1 }],
-    ['Deep and bold', { pierre: 3, bois: 3 }],
-    ['Soft and quiet', { iris: 3, rose: 3 }],
+    ['Fresh and clean', { bleu: 3, intense: 2, liberte: 1 }],
+    ['Warm and sweet', { belle: 3, rouge: 1 }],
+    ['Deep and bold', { noir: 3, intense: 1, rouge: 1 }],
+    ['Soft and calm', { liberte: 3, belle: 1 }],
   ] },
 ];
 
@@ -64,7 +65,7 @@ export default function Finder() {
   const roads = [{ id: 'mirror', ...MIRROR_LOOP }, ...SCENTS.map((s) => ({ id: s.id, ...s.scene }))];
   const choose = (w) => setPicks((p) => [...p, w]);
   const again = () => setPicks([]);
-  const buy = () => { setScentId(best.id); add({ key: `scent:${best.id}`, name: best.name, detail: '8 ml diffuser', price: best.price, img: best.img, variantId: best.variantId }); };
+  const buy = () => { setScentId(best.id); add(bagItem('diffuser', best.id)); };
 
   return (
     <section id="finder" className="finder" ref={ref} aria-label="Find your scent">
@@ -98,7 +99,8 @@ export default function Finder() {
               <span className="label">Your scent · {best.family === 'him' ? 'For him' : 'For her'}</span>
               <h2 className="serif">{best.name}</h2>
               <p className="place">{best.place}</p>
-              <p className="notes">{best.notes.join(' · ')}</p>
+              <p className="line">{best.line}</p>
+              <p className="notes">{best.allNotes}</p>
               <div className="finder-ctas">
                 <button className="btn" onClick={buy}>Add to bag <span>{formatPrice(best.price)}</span></button>
                 <button className="text-link light" onClick={again}>Start again</button>

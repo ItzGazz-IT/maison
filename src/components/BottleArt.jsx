@@ -39,7 +39,7 @@ export function BottleArt({ fill = 1, capLift = 0, capShift = 0, stopper = 0, co
   );
 }
 
-/* The 16 ml refill: a clear dropper bottle with a black collar and bulb. Tip of the pipette at (0, 0). */
+/* The refill: a clear dropper bottle with a black collar and bulb. Tip of the pipette at (0, 0). */
 export function DropperArt({ tone = '#C9973F' }) {
   return (
     <g className="art-dropper">

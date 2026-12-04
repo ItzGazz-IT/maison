@@ -16,7 +16,7 @@ const parts = (scent) => [
   { id: 'cord',  y: 38, lift: -16, t: 'Braided cord',      d: 'Black and gold, long enough to clear any mirror stem. Loops on in a second.' },
   { id: 'bead',  y: 47, lift: -11, t: 'Wooden bead',       d: 'Slides down to set the drop, so the bottle never touches the windscreen.' },
   { id: 'cap',   y: 64, lift: -3,  t: 'Ribbed wooden cap', d: 'Loosen it a quarter turn for a stronger scent; close it when the car is parked.' },
-  { id: 'crest', y: 84, lift: 8,   t: 'The crest',         d: 'Our shield and monogram in gold, printed straight onto the glass.' },
+  { id: 'crest', y: 84, lift: 8,   t: 'The label',          d: `Black and gold, with the heritage crest, the name and number (${scent.name}) and its accent colour.` },
   { id: 'glass', y: 95, lift: 8,   t: '8 ml clear glass',  d: `Heavy, clear and refillable. Holds 8 ml of ${scent.name}: about four to six weeks.` },
 ];
 const COUNT = 5;

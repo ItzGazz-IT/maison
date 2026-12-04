@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { IMAGES, MIRROR_LOOP, SCENTS, formatPrice } from '../data/site.js';
+import { IMAGES, MIRROR_LOOP, SCENTS, bagItem, formatPrice } from '../data/site.js';
 import { useStore } from '../store.jsx';
 import { useInView } from '../hooks/useInView.js';
 import { prefersReducedMotion } from '../hooks/useSmoothScroll.js';
@@ -65,7 +65,7 @@ export default function Hero() {
     return () => { window.removeEventListener('pointermove', move); window.removeEventListener('scroll', q); cancelAnimationFrame(raf); };
   }, []);
 
-  const addScent = (s) => add({ key: `scent:${s.id}`, name: s.name, detail: '8 ml diffuser', price: s.price, img: s.img, variantId: s.variantId });
+  const addScent = (s) => add(bagItem('diffuser', s.id));
   const alt = (s, i) => (i === 0 ? 'A Maison d’Or diffuser hanging from a car’s rear-view mirror at dusk, after rain'
     : `The ${s.name} diffuser hanging from the rear-view mirror: ${s.place.toLowerCase()}`);
 
@@ -94,10 +94,10 @@ export default function Hero() {
 
       <div className="hero-rail">
         <div className="now" key={scene.id}>
-          <span className="label">{idx === 0 ? 'The diffuser' : `No. ${String(idx).padStart(2, '0')} · ${scene.family === 'him' ? 'For him' : 'For her'}`}</span>
+          <span className="label">{idx === 0 ? 'The diffuser' : `${scene.family === 'him' ? 'For him' : 'For her'} · 8 ml`}</span>
           <b className="serif">{scene.name}</b>
           <span className="place">{scene.place}</span>
-          {idx > 0 && <span className="sub">{scene.notes.join(' · ')}</span>}
+          {idx > 0 && <span className="sub">{scene.line}</span>}
           {idx > 0 && <button className="add" onClick={() => addScent(scene)}>Add to bag <span>{formatPrice(scene.price)}</span></button>}
         </div>
         <ol className="scenes" aria-label="Choose a scent">

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { SCENTS, SETS, formatPrice, variantFor } from '../data/site.js';
+import { DISCOVERY, SCENTS, bagItem, formatPrice, scentById, setById } from '../data/site.js';
 import { useStore } from '../store.jsx';
 import Reveal from './Reveal.jsx';
 import Tilt from './Tilt.jsx';
@@ -18,83 +18,117 @@ function Picker({ value, onChange, label }) {
   );
 }
 
-function SetPhoto({ set, scent }) {
+function SetPhoto({ set, accent }) {
   return (
-    <div className="set-photo z1" style={{ '--accent': scent.accent }}>
+    <div className="set-photo z1" style={{ '--accent': accent }}>
       <img src={set.img} srcSet={`${set.img960} 960w, ${set.img} 1504w`} sizes="(max-width: 899px) 100vw, 50vw"
-           alt={`${set.name}: ${set.desc.toLowerCase()}`} loading="lazy" />
+           alt={`${set.name}: ${set.desc}`} loading="lazy" />
       <span className="accent-light" />
     </div>
   );
 }
 
+const GOLD = '#C9AA70';
+const Price = ({ set }) => (set.price != null ? <span>{formatPrice(set.price)}</span> : null);
+/* The add button: "Coming soon" while the product is still a draft in Shopify. */
+function Add({ set, onClick, children, className = 'btn' }) {
+  if (!set.live) return <span className="soon">Coming soon</span>;
+  return <button className={className} onClick={onClick}>{children}</button>;
+}
+
+/* The catalogue's sets and offers. The fragrance picked here (or anywhere on the page) makes up the refill and the duo. */
 export default function Sets() {
   const { scent, setScentId, add } = useStore();
-  const [second, setSecond] = useState(SCENTS[5].id);
-  const two = SCENTS.find((s) => s.id === second);
-  const buy = (set, scents) => {
-    const v = variantFor(set.id, scents[0].id, scents[1]?.id);
-    add({
-      key: `set:${set.id}:${scents.map((s) => s.id).join('+')}`, name: set.name,
-      detail: scents.map((s) => s.name).join(' + '), price: v?.price ?? set.price, img: set.img960, variantId: v?.id ?? null,
-    });
-  };
-  const [drive, duo, ...rest] = SETS;
+  const [second, setSecond] = useState('rouge');
+  const [edition, setEdition] = useState(scent.family);
+  const two = scentById(second);
+  const [carkit, duo, discovery, six, refill, newcar] = ['carkit', 'duo', 'discovery', 'six', 'refill', 'newcar'].map(setById);
+  const trio = DISCOVERY[edition].map(scentById);
 
   return (
     <section id="sets" className="sets">
       <header className="sec-head wrap">
         <Reveal as="h2">Sets, made up <em>for you.</em></Reveal>
-        <Reveal as="p" delay={80} className="lede">Choose a scent once and every set below is made up in it.</Reveal>
+        <Reveal as="p" delay={80} className="lede">Choose a fragrance once and the refill and duo below are made up in it. The signature sets carry NOIR 01.</Reveal>
       </header>
       <div className="wrap">
-        <Picker value={scent.id} onChange={setScentId} label="Your scent" />
+        <Picker value={scent.id} onChange={setScentId} label="Your fragrance" />
         <div className="set-feature">
           <Reveal>
             <Tilt className="set big" max={5}>
-              <SetPhoto set={drive} scent={scent} />
+              <SetPhoto set={carkit} accent={scentById('noir').accent} />
               <div className="set-body z2">
-                <span className="tag">Most chosen</span>
-                <h3 className="serif">{drive.name}</h3>
-                <p>{drive.desc}</p>
-                <p className="chosen">In <b>{scent.name}</b></p>
-                <button className="btn" onClick={() => buy(drive, [scent])} disabled={!drive.live}>{drive.live ? <>Add the set {drive.price != null && <span>{formatPrice(drive.price)}</span>}</> : 'Coming soon'}</button>
+                <span className="tag">{carkit.tag}</span>
+                <h3 className="serif">{carkit.name}</h3>
+                <p>{carkit.desc}</p>
+                <Add set={carkit} onClick={() => add(bagItem('carkit'))}>Add the kit <Price set={carkit} /></Add>
               </div>
             </Tilt>
           </Reveal>
           <Reveal delay={100}>
             <Tilt className="set big" max={5}>
-              <SetPhoto set={duo} scent={two} />
+              <SetPhoto set={duo} accent={two.accent} />
               <div className="set-body z2">
-                <span className="tag">For two cars</span>
+                <span className="tag">{duo.tag}</span>
                 <h3 className="serif">{duo.name}</h3>
                 <p>{duo.desc}</p>
                 <div className="pair">
                   <p className="chosen"><b>{scent.name}</b> and</p>
-                  <select value={second} onChange={(e) => setSecond(e.target.value)} aria-label="Second scent">
-                    {SCENTS.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+                  <select value={second} onChange={(e) => setSecond(e.target.value)} aria-label="Second fragrance">
+                    {SCENTS.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
                   </select>
                 </div>
-                <button className="btn" onClick={() => buy(duo, [scent, two])} disabled={!duo.live}>{duo.live ? <>Add the duo {duo.price != null && <span>{formatPrice(duo.price)}</span>}</> : 'Coming soon'}</button>
+                <Add set={duo} onClick={() => add(bagItem('duo', [scent.id, second]))}>Add the duo <Price set={duo} /></Add>
               </div>
             </Tilt>
           </Reveal>
         </div>
         <ul className="set-row">
-          {rest.map((set, i) => (
-            <Reveal as="li" key={set.id} delay={i * 80}>
-              <Tilt className="set small" max={7}>
-                <SetPhoto set={set} scent={scent} />
-                <div className="set-body z2">
-                  <h3 className="serif">{set.name}</h3>
-                  <p>{set.desc}</p>
-                  {set.live
-                    ? <button className="text-link light" onClick={() => buy(set, [scent])}>Add in {scent.name} {set.price != null && `· ${formatPrice(set.price)}`}</button>
-                    : <span className="soon">Coming soon</span>}
+          <Reveal as="li">
+            <Tilt className="set small" max={7}>
+              <SetPhoto set={discovery} accent={trio[1].accent} />
+              <div className="set-body z2">
+                <h3 className="serif">{discovery.name}</h3>
+                <div className="edition" role="radiogroup" aria-label="Which Discovery Set">
+                  {[['him', 'For Him'], ['her', 'For Her']].map(([k, t]) => (
+                    <button key={k} role="radio" aria-checked={edition === k} className={edition === k ? 'on' : ''} onClick={() => setEdition(k)}>{t}</button>
+                  ))}
                 </div>
-              </Tilt>
-            </Reveal>
-          ))}
+                <p className="trio">{trio.map((x) => <span key={x.id} style={{ '--accent': x.accent }}>{x.name}</span>)}</p>
+                <Add set={discovery} className="text-link light" onClick={() => add(bagItem('discovery', edition))}>Add {edition === 'him' ? 'For Him' : 'For Her'} · {formatPrice(discovery.price)}</Add>
+              </div>
+            </Tilt>
+          </Reveal>
+          <Reveal as="li" delay={80}>
+            <Tilt className="set small" max={7}>
+              <SetPhoto set={six} accent={GOLD} />
+              <div className="set-body z2">
+                <h3 className="serif">The Complete Six</h3>
+                <p>{six.desc}</p>
+                <Add set={six} className="text-link light" onClick={() => add(bagItem('six'))}>Add all six · {formatPrice(six.price)}</Add>
+              </div>
+            </Tilt>
+          </Reveal>
+          <Reveal as="li" delay={160}>
+            <Tilt className="set small" max={7}>
+              <SetPhoto set={refill} accent={scent.accent} />
+              <div className="set-body z2">
+                <h3 className="serif">{refill.name}</h3>
+                <p>{refill.desc}</p>
+                <Add set={refill} className="text-link light" onClick={() => add(bagItem('refill', scent.id))}>Add {scent.name} refill · {formatPrice(refill.price)}</Add>
+              </div>
+            </Tilt>
+          </Reveal>
+          <Reveal as="li" delay={240}>
+            <Tilt className="set small" max={7}>
+              <SetPhoto set={newcar} accent={GOLD} />
+              <div className="set-body z2">
+                <h3 className="serif">{newcar.name}</h3>
+                <p>{newcar.desc}</p>
+                <Add set={newcar} className="text-link light" onClick={() => add(bagItem('newcar'))}>Add the gift · {formatPrice(newcar.price)}</Add>
+              </div>
+            </Tilt>
+          </Reveal>
         </ul>
         <SetBuilder />
       </div>

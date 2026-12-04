@@ -12,14 +12,28 @@ export const STORE_URL = 'https://8dzcgw-ex.myshopify.com';
 */
 import SHOP from './shop.json';
 export const SHOP_SYNCED = !!SHOP.synced;
-const HANDLES = { diffuser: 'car-diffuser', refill: 'refill-16ml', drive: 'the-drive-set', gift: 'the-gift-set', duo: 'the-two-car-duo' };
+const HANDLES = {
+  diffuser: 'car-diffuser', refill: 'fragrance-refill', duo: 'mix-and-match-duo', discovery: 'discovery-set', six: 'complete-collection',
+  gift: 'signature-gift-set', carkit: 'signature-car-kit', newcar: 'new-car-gift', b2g1: 'buy-2-get-1-free',
+};
+const ORDER = ['noir', 'bleu', 'intense', 'belle', 'liberte', 'rouge'];
 const NAMES = {};   // scent id -> name (the option value in Shopify), filled from the scent list below
 
-/* The Shopify variant for a product in one scent (or two, for the duo): { id, price, available }, or null. */
-export function variantFor(kind, scentId, scent2Id) {
+/*
+  The Shopify variant for a product: { id, price, available }, or null.
+  pick: a scent id (diffuser, refill), several scent ids (duo, buy 2 get 1: "NOIR 01 + BLEU 02", in catalogue
+  order), 'him' / 'her' (discovery set), or nothing (single-variant products).
+*/
+export function optionFor(pick) {
+  if (!pick) return null;
+  if (pick === 'him' || pick === 'her') return pick === 'him' ? 'For Him' : 'For Her';
+  if (Array.isArray(pick)) return [...pick].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b)).map((id) => NAMES[id]).join(' + ');
+  return NAMES[pick];
+}
+export function variantFor(kind, pick) {
   const p = SHOP.products[HANDLES[kind]]; if (!p) return null;
-  const want = [NAMES[scentId], scent2Id && NAMES[scent2Id]].filter(Boolean);
-  return p.variants.find((v) => want.every((w, i) => v.options[i] === w)) || null;
+  const want = optionFor(pick);
+  return (want ? p.variants.find((v) => v.options[0] === want) : p.variants[0]) || null;
 }
 /* Is the product on sale yet? Before the first sync everything counts as available. */
 export const onSale = (kind) => !SHOP_SYNCED || !!SHOP.products[HANDLES[kind]];
@@ -40,42 +54,69 @@ const ext = typeof document !== 'undefined' && document.createElement('video').c
 const loop = (id) => ({ video: media(`${id}-plate.${ext}`), poster: media(`${id}-plate.webp`), mobile: media(`${id}-m.${ext}`), mobilePoster: media(`${id}-m.webp`) });
 
 // every drive is framed the same way: bottle right of centre, copy on the left
-const FRAMES = Object.fromEntries(['sillage', 'pierre', 'brise', 'bois', 'vanille', 'rose', 'fleur', 'iris'].map((id) => [id, [1, .7, .45]]));
+const FRAME = [1, .7, .45];
 
+/*
+  The six fragrances, from the Maison d’Or product catalogue. `name` is the label on the bottle and the
+  option value in Shopify, so keep the two spelled the same. `notes` are top, heart and base (for the
+  page's animations); `allNotes` is the full list as the catalogue gives it. `media` picks the drive
+  footage and photographs for each scent.
+*/
 const SCENT_LIST = [
-  { id: 'sillage', name: 'Sillage d’Argent', family: 'him', notes: ['Citrus', 'pepper', 'cedar'],            accent: '#A9ADB3', setting: 'Brushed steel', place: 'Coast road, first light' },
-  { id: 'pierre',  name: 'Pierre de Nuit',   family: 'him', notes: ['Bergamot', 'pepper', 'amberwood'],      accent: '#6B737D', setting: 'Slate',         place: 'Night road, the lights ahead' },
-  { id: 'brise',   name: 'Brise Verte',      family: 'him', notes: ['Grapefruit', 'rosemary', 'vetiver'],    accent: '#8BA43F', setting: 'Green glass',   place: 'Forest pass, after rain' },
-  { id: 'bois',    name: 'Bois de Minuit',   family: 'him', notes: ['Cardamom', 'iris', 'sandalwood'],       accent: '#9A6238', setting: 'Walnut',        place: 'Mountain road, blue hour' },
-  { id: 'vanille', name: 'Vanille de Nuit',  family: 'her', notes: ['Orange blossom', 'jasmine', 'vanilla'], accent: '#D08A33', setting: 'Amber light',   place: 'The Karoo, sundown' },
-  { id: 'rose',    name: 'Rose Velours',     family: 'her', notes: ['Rose', 'raspberry', 'white musk'],      accent: '#9B2436', setting: 'Velvet',        place: 'Dusk, as the lights come on' },
-  { id: 'fleur',   name: 'Fleur Dorée',      family: 'her', notes: ['Neroli', 'orange blossom', 'tonka'],    accent: '#D9C29A', setting: 'Travertine',    place: 'Coast road, morning' },
-  { id: 'iris',    name: 'Iris de Soie',     family: 'her', notes: ['Iris', 'white tea', 'sandalwood'],      accent: '#A49BD1', setting: 'Silk',          place: 'Lavender hour, soft rain' },
+  { id: 'noir',    name: 'NOIR 01',    family: 'him', media: 'pierre',  accent: '#9A9CA3', place: 'Night road, the lights ahead',
+    line: 'Dark oud and smooth leather settle into warm amber.', notes: ['Cardamom', 'oud and leather', 'amber and sandalwood'], allNotes: 'Oud, leather, sandalwood, amber and cardamom' },
+  { id: 'bleu',    name: 'BLEU 02',    family: 'him', media: 'sillage', accent: '#3E63B0', place: 'Coast road, first light',
+    line: 'Crisp grapefruit opens into dry woods and soft incense.', notes: ['Grapefruit', 'cedarwood and incense', 'sandalwood'], allNotes: 'Grapefruit, cedarwood, incense and sandalwood' },
+  { id: 'intense', name: 'INTENSE 03', family: 'him', media: 'bois',    accent: '#A86B35', place: 'Mountain road, blue hour',
+    line: 'Bright bergamot and pepper give way to a dry, ambery finish.', notes: ['Calabrian bergamot', 'pepper', 'ambroxan'], allNotes: 'Calabrian bergamot, pepper and ambroxan' },
+  { id: 'belle',   name: 'BELLE 04',   family: 'her', media: 'vanille', accent: '#D99AA8', place: 'The Karoo, sundown',
+    line: 'Juicy pear and soft iris lead into a sweet praline and vanilla finish.', notes: ['Pear', 'iris', 'praline and vanilla'], allNotes: 'Pear, iris, praline and vanilla' },
+  { id: 'liberte', name: 'LIBERTÉ 05', family: 'her', media: 'iris',    accent: '#9583D3', place: 'Lavender hour, soft rain',
+    line: 'Fresh lavender and orange blossom soften into warm vanilla and musk.', notes: ['Lavender', 'orange blossom', 'vanilla and musk'], allNotes: 'Lavender, orange blossom, vanilla and musk' },
+  { id: 'rouge',   name: 'ROUGE 06',   family: 'her', media: 'rose',    accent: '#A3202F', place: 'Dusk, as the lights come on',
+    line: 'Airy jasmine and saffron give way to warm amberwood and dry cedar.', notes: ['Saffron', 'jasmine', 'amberwood and cedar'], allNotes: 'Saffron, jasmine, amberwood and cedar' },
 ];
 for (const s of SCENT_LIST) NAMES[s.id] = s.name;
 
 export const SCENTS = SCENT_LIST.map((s) => ({
   ...s,
-  // each car is framed a little differently: [zoom, focus x, focus y] of the 1448 x 1086 shot
-  frame: FRAMES[s.id],
-  scene: { img: img(`mirror-${s.id}`), img900: img(`mirror-${s.id}-900`), frame: FRAMES[s.id], ...loop(s.id) },
-  img: img(`scent-${s.id}`),
+  frame: FRAME,
+  scene: { img: img(`mirror-${s.media}`), img900: img(`mirror-${s.media}-900`), frame: FRAME, ...loop(s.media) },
+  img: img(`scent-${s.media}`),
   price: variantFor('diffuser', s.id)?.price ?? DIFFUSER_PRICE,
   variantId: variantFor('diffuser', s.id)?.id ?? null,
 }));
+export const scentById = (id) => SCENTS.find((s) => s.id === id);
 
+/*
+  The sets and offers, from the catalogue. Prices are the catalogue's (provisional, ZAR) until Shopify
+  is synced, then Shopify's. `scent` fixes a set to one fragrance; `pick` is how many the visitor chooses.
+*/
 export const SETS = [
-  { id: 'drive',    name: 'The Drive Set',    desc: 'Diffuser, 16 ml refill and black microfibre cloth', feature: true },
-  { id: 'duo',      name: 'The Two-Car Duo',  desc: 'Two diffusers, two cloths. Pick each scent.',        feature: true, pickTwo: true },
-  { id: 'diffuser', name: 'The Diffuser',     desc: 'One 8 ml diffuser in your chosen scent.' },
-  { id: 'refill',   name: 'The Refill',       desc: '16 ml of your chosen fragrance.' },
-  { id: 'gift',     name: 'The Gift Set',     desc: 'Two diffusers, a cloth and a gift note.' },
+  { id: 'carkit',    name: 'Signature Car Kit',                 price: 139.99, scent: 'noir', feature: true, tag: 'The signature',
+    desc: 'NOIR 01 and a black branded microfibre cloth for everyday interior care.' },
+  { id: 'duo',       name: 'Mix & Match Duo',                   price: 159.99, pick: 2, feature: true, tag: 'Save R19.99',
+    desc: 'Any two scents, matching pairs included. Two 8 ml diffusers in a slim black box with gold ribbon.' },
+  { id: 'discovery', name: 'Discovery Set',                     price: 239.99, editions: true,
+    desc: 'Three 8 ml diffusers in a black presentation box: the For Him or the For Her trio.' },
+  { id: 'six',       name: 'Complete Six-Fragrance Collection', price: 449.99,
+    desc: 'Six 8 ml diffusers, one of each fragrance, in a black presentation box.' },
+  { id: 'refill',    name: 'Fragrance Refill',                  price: 49.99, pick: 1,
+    desc: '8 ml of fragrance oil to top up your diffuser. Sealed, in a small black carton.' },
+  { id: 'newcar',    name: 'The New-Car Gift',                  price: 109.99, scent: 'noir',
+    desc: 'NOIR 01 with a congratulations card, for dealerships and detailers handing over the keys.' },
+  { id: 'gift',      name: 'Signature Gift Set',                price: 119.99, scent: 'noir',
+    desc: 'NOIR 01 in a gift box with a fitted insert and an ivory scent card for your message.' },
+  { id: 'b2g1',      name: 'Buy 2, Get 1 Free',                 price: 179.98, pick: 3, promo: true,
+    desc: 'Three 8 ml diffusers for the price of two. Save R89.99. Limited time.' },
 ].map((s) => ({
   ...s,
-  price: priceOf(s.id, s.id === 'diffuser' ? DIFFUSER_PRICE : null),
+  price: priceOf(s.id, s.price),
   live: onSale(s.id),
-  img: img(`set-${s.id}`), img960: img(`set-${s.id}-960`),
+  img: img(`set-${s.id === 'b2g1' ? 'build' : s.id}`), img960: img(`set-${s.id === 'b2g1' ? 'build' : s.id}-960`),
 }));
+export const setById = (id) => SETS.find((s) => s.id === id);
+export const DISCOVERY = { him: ['noir', 'bleu', 'intense'], her: ['belle', 'liberte', 'rouge'] };
 
 export const MIRROR_LOOP = loop('mirror');
 
@@ -110,31 +151,30 @@ export const LINKS = {
 
 /*
   A Shopify cart link for the bag: /cart/ID:QTY,ID:QTY?note=…  It fills the store's checkout.
-  An item is one variant (variantId) or several (lines: [[variantId, qty], …] per item, for a set you built).
-  Notes (gift messages) go on the order. If anything in the bag isn't linked yet, the store opens instead.
+  Each bag item says what it is (kind) and which scents (pick); the variant is looked up here, so it is
+  always the current one. Notes (gift messages) go on the order. If anything in the bag isn't on sale
+  in Shopify yet, the store opens instead.
 */
-/* Work the Shopify lines out from a bag key, for items added before the store was linked. */
-function linesFromKey(key = '') {
-  const [kind, a, b] = key.split(':');
-  const one = (v) => (v ? [[v.id, 1]] : null);
-  if (kind === 'scent') return one(variantFor('diffuser', a));
-  if (kind === 'set') { const [x, y] = (b || '').split('+'); return one(variantFor(a, x, a === 'duo' ? y : undefined)); }
-  if (kind === 'build') {
-    const vs = a.split('+').map((id) => variantFor('diffuser', id));
-    return vs.every(Boolean) ? vs.map((v) => [v.id, 1]) : null;
-  }
-  return null;
-}
-
 export function checkoutUrl(items) {
   const qty = new Map();
   for (const it of items) {
-    const lines = it.lines || (it.variantId ? [[it.variantId, 1]] : null) || linesFromKey(it.key);
-    if (!lines) return LINKS.collection;
-    for (const [id, n] of lines) qty.set(id, (qty.get(id) || 0) + n * it.qty);
+    const v = it.kind && variantFor(it.kind, it.pick);
+    if (!v) return LINKS.collection;
+    qty.set(v.id, (qty.get(v.id) || 0) + it.qty);
   }
   if (!qty.size) return LINKS.collection;
   const notes = items.filter((i) => i.note).map((i) => i.note);
   const q = notes.length ? `?note=${encodeURIComponent(notes.join('\n'))}` : '';
   return `${STORE_URL}/cart/${[...qty].map(([id, n]) => `${id}:${n}`).join(',')}${q}`;
+}
+
+/* A bag item for a product: kind (see HANDLES), pick (scent id, ids, or 'him' / 'her'), extra fields. */
+export function bagItem(kind, pick, extra = {}) {
+  const set = SETS.find((s) => s.id === kind);
+  const v = variantFor(kind, pick);
+  const ids = Array.isArray(pick) ? pick : pick && pick !== 'him' && pick !== 'her' ? [pick] : [];
+  const base = kind === 'diffuser'
+    ? { name: NAMES[pick], detail: '8 ml diffuser', img: SCENTS.find((s) => s.id === pick)?.img, price: v?.price ?? DIFFUSER_PRICE }
+    : { name: set.name, detail: optionFor(pick) || set.desc.split('.')[0], img: set.img960, price: v?.price ?? set.price };
+  return { key: `${kind}:${ids.length ? [...ids].sort().join('+') : pick || ''}`, kind, pick, ...base, ...extra };
 }

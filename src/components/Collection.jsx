@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { SCENTS, formatPrice } from '../data/site.js';
+import { SCENTS, bagItem, formatPrice } from '../data/site.js';
 import { useStore } from '../store.jsx';
 import Reveal from './Reveal.jsx';
 import Tilt from './Tilt.jsx';
 
-const FILTERS = [['all', 'All eight'], ['him', 'For him'], ['her', 'For her']];
+const FILTERS = [['all', 'All six'], ['him', 'For him'], ['her', 'For her']];
 const LAYERS = ['Top', 'Heart', 'Base'];
 const fine = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
@@ -54,7 +54,7 @@ function Card({ s, i, onAdd, mine, onPick }) {
         <div className="card-body z2">
           <span className="fam">{s.family === 'him' ? 'For him' : 'For her'}</span>
           <h3 className="serif">{s.name}</h3>
-          <p>{s.notes.join(', ')}</p>
+          <p>{s.allNotes}</p>
           <div className="card-foot">
             <span className="price">{formatPrice(s.price)}</span>
             <button className="quick" onClick={() => onAdd(s)}>Add to bag</button>
@@ -69,12 +69,12 @@ export default function Collection() {
   const { add, setScentId, scent, picked } = useStore();
   const [f, setF] = useState('all');
   const list = SCENTS.filter((s) => f === 'all' || s.family === f);
-  const onAdd = (s) => { setScentId(s.id); add({ key: `scent:${s.id}`, name: s.name, detail: '8 ml diffuser', price: s.price, img: s.img, variantId: s.variantId }); };
+  const onAdd = (s) => { setScentId(s.id); add(bagItem('diffuser', s.id)); };
   return (
     <section id="collection" className="collection">
       <header className="sec-head wrap">
         <Reveal as="h2">The collection</Reveal>
-        <Reveal as="p" delay={80} className="lede">Eight fragrances, each made for a closed cabin, not a dressing table. Each one comes with its own drive. Make one yours and the rest of the page follows it.</Reveal>
+        <Reveal as="p" delay={80} className="lede">Six fragrances, each made for a closed cabin, not a dressing table. Each one comes with its own drive. Make one yours and the rest of the page follows it.</Reveal>
         <div className="filters" role="tablist" aria-label="Filter scents">
           {FILTERS.map(([id, label]) => (
             <button key={id} role="tab" aria-selected={f === id} className={f === id ? 'on' : ''} onClick={() => setF(id)}>{label}</button>
