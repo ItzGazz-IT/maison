@@ -7,7 +7,6 @@ import Collection from './components/Collection.jsx';
 import Finder from './components/Finder.jsx';
 import Anatomy from './components/Anatomy.jsx';
 import Gift from './components/Gift.jsx';
-import Lasts from './components/Lasts.jsx';
 import Ambience from './components/Ambience.jsx';
 import Sets from './components/Sets.jsx';
 import Ritual from './components/Ritual.jsx';
@@ -30,7 +29,6 @@ export default function App() {
         <Anatomy />
         <Sets />
         <Gift />
-        <Lasts />
         <Ritual />
         <Story />
       </main>

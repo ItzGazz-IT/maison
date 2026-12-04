@@ -81,7 +81,7 @@ export default function Finder() {
         {!done ? (
           <div className="finder-q" key={picks.length}>
             <div className="finder-steps" aria-hidden="true">
-              {QUESTIONS.map((_, i) => <i key={i} className={i < picks.length ? 'done' : i === picks.length ? 'now' : ''} />)}
+              {QUESTIONS.map((_, i) => <i key={i} className={i < picks.length ? 'done' : i === picks.length ? 'cur' : ''} />)}
             </div>
             <h2>{step.q}</h2>
             <div className="finder-a" role="group" aria-label={step.q}>

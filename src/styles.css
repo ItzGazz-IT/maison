@@ -343,17 +343,26 @@ h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-
 .card-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; opacity: 0; transition: opacity .9s var(--ease); }
 .card.live .card-vid { opacity: 1; }
 .card.live .card-img img { opacity: 0; }
-.vapour { position: absolute; left: 0; right: 0; top: 9%; display: grid; justify-items: center; gap: 8px; pointer-events: none; z-index: 2; }
-.vapour span {
-  display: grid; justify-items: center; opacity: 0; transform: translateY(28px) scale(.94); filter: blur(8px);
-  transition: opacity .9s, transform 1.5s var(--ease), filter 1.1s; transition-delay: calc(var(--k) * .3s + .35s);
+/* the notes rise in at the bottom-left of the photo, on a dark fade, clear of the bottle and cord */
+.card-img::after {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .8s var(--ease);
+  background: linear-gradient(180deg, rgba(8, 8, 9, .55) 0%, transparent 22%, transparent 38%, rgba(8, 8, 9, .82) 72%, rgba(8, 8, 9, .96) 100%);
 }
-.card:not(.live) .vapour span { transition-delay: 0s; transition-duration: .4s; }
-.card.live .vapour span { opacity: 1; transform: none; filter: blur(0); animation: rise-drift 5s ease-in-out infinite alternate; animation-delay: calc(var(--k) * -1.7s); }
-@keyframes rise-drift { to { translate: 0 -9px; } }
-.vapour small { font-size: 9px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); text-shadow: 0 1px 10px rgba(0, 0, 0, .8); }
-.vapour em { font-family: var(--serif); font-size: clamp(17px, 1.6vw, 22px); color: var(--ivory); text-shadow: 0 2px 18px rgba(0, 0, 0, .8); }
-.card-place { position: absolute; left: 16px; right: 16px; bottom: 64px; font: italic 14px var(--serif); color: var(--gold-hi); opacity: 0; transition: opacity .8s .9s; text-shadow: 0 1px 12px #000; }
+.card.live .card-img::after { opacity: 1; }
+.vapour { position: absolute; left: 18px; right: 18px; bottom: 76px; display: grid; gap: 9px; pointer-events: none; z-index: 2; }
+.vapour span {
+  display: grid; grid-template-columns: 52px 1fr; align-items: baseline; opacity: 0; transform: translateY(16px); filter: blur(6px);
+  transition: opacity .8s, transform 1.2s var(--ease), filter .9s; transition-delay: calc(var(--k) * .22s + .3s);
+}
+.vapour span + span { padding-top: 9px; border-top: 1px solid rgba(201, 170, 112, .22); }
+.card:not(.live) .vapour span { transition-delay: 0s; transition-duration: .35s; }
+.card.live .vapour span { opacity: 1; transform: none; filter: blur(0); }
+.vapour small { font-size: 9.5px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-hi); }
+.vapour em { font-family: var(--serif); font-size: clamp(17px, 1.45vw, 21px); line-height: 1.15; color: var(--ivory); text-shadow: 0 1px 8px rgba(0, 0, 0, .6); }
+.card-place {
+  position: absolute; z-index: 2; left: 18px; top: 16px; right: 120px; font: italic 15px var(--serif); color: var(--ivory);
+  opacity: 0; transition: opacity .8s .5s; text-shadow: 0 1px 10px rgba(0, 0, 0, .8);
+}
 .card.live .card-place { opacity: 1; }
 .card:not(.live) .card-place { transition-delay: 0s; }
 
@@ -375,7 +384,7 @@ h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-
 .finder-steps { display: flex; gap: 8px; margin-bottom: 24px; }
 .finder-steps i { width: 36px; height: 2px; background: var(--line); transition: background .5s; }
 .finder-steps i.done { background: var(--gold); }
-.finder-steps i.now { background: var(--ivory); }
+.finder-steps i.cur { background: var(--ivory); }
 .finder-a { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
 .finder-a button {
   padding: 14px 22px; border: 1px solid rgba(245, 239, 227, .28); border-radius: 40px; font-size: 15.5px;
@@ -520,7 +529,7 @@ h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-
 }
 
 /* =====================================================================
-   LINE ART (ritual + how long it lasts)
+   LINE ART (the ritual)
    ===================================================================== */
 .ln { fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .ln.glass { fill: rgba(245, 239, 227, .04); stroke: rgba(245, 239, 227, .55); }
@@ -555,37 +564,13 @@ h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-
 /* =====================================================================
    HOW LONG IT LASTS
    ===================================================================== */
-.lasts { position: relative; height: 300vh; }
-.lasts-stick { position: sticky; top: 0; height: 100svh; display: grid; grid-template-rows: 1fr auto; overflow: clip; padding: calc(var(--nav-h) + 20px) 0 40px; }
-.lasts-in { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
-.lasts-week { margin-top: 34px; min-height: 160px; animation: week-in .7s var(--ease) both; }
 @keyframes week-in { from { opacity: 0; transform: translateY(14px); filter: blur(4px); } }
-.lasts-week h3 { font-size: 36px; margin: 6px 0 8px; }
-.lasts-week p { color: var(--mute); max-width: 42ch; }
-.lasts-art { position: relative; display: grid; place-items: center; }
-.lasts-art svg { height: min(60svh, 520px); width: auto; overflow: visible; }
-.wisp { fill: none; stroke: color-mix(in srgb, var(--accent, #E8C27E) 55%, #E8C27E); stroke-opacity: .6; transition: stroke .8s; stroke-width: 2.2; stroke-linecap: round; filter: blur(1.4px); stroke-dasharray: 40 140; animation: wisp 3.8s linear infinite; animation-delay: calc(var(--i) * -1.25s); }
-@keyframes wisp { from { stroke-dashoffset: 180; opacity: 0; } 30% { opacity: 1; } to { stroke-dashoffset: 0; opacity: 0; } }
-.lasts-day { position: absolute; right: 4%; top: 12%; display: grid; text-align: right; }
-.lasts-day b { font: 400 40px var(--serif); color: var(--gold-hi); }
-.lasts-day span { color: var(--faint); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
-.lasts-line .track { position: relative; height: 1px; background: var(--line); }
-.lasts-line .track span { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, var(--gold-lo), var(--gold-hi)); box-shadow: 0 0 12px var(--gold); }
-.lasts-line ol { display: flex; justify-content: space-between; margin-top: 12px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--faint); }
-.lasts-line li { transition: color .4s; }
-.lasts-line li.on { color: var(--gold-hi); }
-.lasts .wisp { animation-play-state: running; }
 @media (max-width: 899px) {
-  .ritual-in, .lasts-in { grid-template-columns: 1fr; gap: 10px; }
+  .ritual-in { grid-template-columns: 1fr; gap: 10px; }
   .ritual-art { order: -1; max-height: 34svh; }
   .ritual ol { margin: 16px 0 14px; }
   .ritual li { padding: 10px 0; }
   .ritual-in h2 { font-size: 30px; }
-  .lasts-art { order: -1; }
-  .lasts-art svg { height: 32svh; }
-  .lasts-week { margin-top: 14px; min-height: 0; }
-  .lasts-day b { font-size: 28px; }
-  .lasts-line ol li:nth-child(even) { visibility: hidden; }
 }
 
 /* =====================================================================
