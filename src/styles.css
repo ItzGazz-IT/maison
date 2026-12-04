@@ -174,6 +174,16 @@ h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-
 .scene img, .mirror-gl { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 42%; }
 .mirror-img { transform: scale(calc(var(--z, 1) * 1.02)) translate(calc(var(--px) * -6px), calc(var(--py) * -4px)); }
 .scene-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+/* life on top of the footage: a slow push-in on each drive, the scene leaning with the pointer, light across the glass */
+.scene { transform: translate3d(calc(var(--px) * -10px), calc(var(--py) * -6px), 0) scale(1.03); }
+.scene.on .scene-vid { animation: push 10s cubic-bezier(.3, .1, .3, 1) both; }
+@keyframes push { from { transform: scale(1); } to { transform: scale(1.075); } }
+.hero-glint {
+  position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 238, 210, .09) 48%, rgba(255, 238, 210, .03) 54%, transparent 62%) 0 0 / 260% 100% no-repeat;
+  animation: glint 12s ease-in-out infinite;
+}
+@keyframes glint { 0% { background-position: 120% 0; } 55%, 100% { background-position: -40% 0; } }
 .mirror-gl { display: block; opacity: 0; transition: opacity .8s var(--ease); }
 .gl-on .mirror-gl { opacity: 1; }
 .gl-on .scene { transition: none; }
@@ -496,5 +506,6 @@ body.lock .scroll-bottle { opacity: 0; pointer-events: none; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .2s !important; }
   .reveal, .tilt, .hero-stage, .hero-copy { transform: none !important; }
   .hero-stage { filter: none; }
-  .mirror-img { transform: none; }
+  .mirror-img, .scene, .scene-vid { transform: none !important; animation: none !important; }
+  .hero-glint { display: none; }
 }
