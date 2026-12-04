@@ -1,5 +1,6 @@
 import { StoreProvider } from './store.jsx';
 import { useSmoothScroll } from './hooks/useSmoothScroll.js';
+import AmbientField from './components/AmbientField.jsx';
 import Nav from './components/Nav.jsx';
 import Hero from './components/Hero.jsx';
 import Collection from './components/Collection.jsx';
@@ -14,6 +15,7 @@ export default function App() {
   useSmoothScroll();
   return (
     <StoreProvider>
+      <AmbientField />
       <a className="skip" href="#collection">Skip to the collection</a>
       <Nav />
       <main>

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { SCENTS, formatPrice } from '../data/site.js';
 import { useStore } from '../store.jsx';
 import Reveal from './Reveal.jsx';
+import Tilt from './Tilt.jsx';
 
 const FILTERS = [['all', 'All eight'], ['him', 'For him'], ['her', 'For her']];
 
@@ -23,17 +24,23 @@ export default function Collection() {
       <ul className="grid wrap">
         {list.map((s, i) => (
           <Reveal as="li" key={s.id} delay={(i % 4) * 70} className="card" style={{ '--accent': s.accent }}>
-            <div className="card-img">
-              <img src={s.img} alt={`${s.name} diffuser`} loading="lazy" />
-              <button className="quick" onClick={() => { setScentId(s.id); add({ key: `scent:${s.id}`, name: s.name, detail: '8 ml diffuser', price: s.price, img: s.img, variantId: s.variantId }); }}>
-                Add to bag
-              </button>
-            </div>
-            <div className="card-body">
-              <h3 className="serif">{s.name}</h3>
-              <p>{s.notes.join(', ')}</p>
-              <span className="price">{formatPrice(s.price)}</span>
-            </div>
+            <Tilt className="card-tilt" max={10}>
+              <div className="card-img z1">
+                <img src={s.img} alt={`${s.name} diffuser`} loading="lazy" />
+                <span className="card-tint" />
+              </div>
+              <div className="card-body z2">
+                <span className="fam">{s.family === 'him' ? 'For him' : 'For her'}</span>
+                <h3 className="serif">{s.name}</h3>
+                <p>{s.notes.join(', ')}</p>
+                <div className="card-foot">
+                  <span className="price">{formatPrice(s.price)}</span>
+                  <button className="quick" onClick={() => { setScentId(s.id); add({ key: `scent:${s.id}`, name: s.name, detail: '8 ml diffuser', price: s.price, img: s.img, variantId: s.variantId }); }}>
+                    Add to bag
+                  </button>
+                </div>
+              </div>
+            </Tilt>
           </Reveal>
         ))}
       </ul>

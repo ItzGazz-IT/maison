@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { IMAGES } from '../data/site.js';
 import Reveal from './Reveal.jsx';
+import Tilt from './Tilt.jsx';
 
 const SPOTS = [
   { x: 50.8, y: 16,   t: 'Braided cord',      d: 'Black and gold, long enough to clear any mirror stem. Loops on in a second.' },
@@ -14,15 +15,15 @@ export default function Anatomy() {
   const [on, setOn] = useState(0);
   return (
     <section id="anatomy" className="anatomy">
-      <div className="anat-media">
-        <img src={IMAGES.studio} alt="The Maison d’Or diffuser photographed in the studio" loading="lazy" />
+      <Tilt className="anat-media" max={4}>
+        <img className="z1" src={IMAGES.studio} alt="The Maison d’Or diffuser photographed in the studio" loading="lazy" />
         {SPOTS.map((s, i) => (
-          <button key={s.t} className={`spot ${on === i ? 'on' : ''}`} style={{ left: `${s.x}%`, top: `${s.y}%` }}
+          <button key={s.t} className={`spot z3 ${on === i ? 'on' : ''}`} style={{ left: `${s.x}%`, top: `${s.y}%` }}
                   onClick={() => setOn(i)} onMouseEnter={() => setOn(i)} aria-label={s.t} aria-pressed={on === i}>
             <span />
           </button>
         ))}
-      </div>
+      </Tilt>
       <div className="anat-copy">
         <Reveal as="h2">Made to hang<br /><em className="serif">beautifully.</em></Reveal>
         <ol className="parts">

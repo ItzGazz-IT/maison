@@ -14,6 +14,11 @@ export const DIFFUSER_PRICE = 89.99;
 // While an ID is missing, checkout opens the store's collection page instead.
 
 const img = (name) => new URL(`../assets/${name}.webp`, import.meta.url).href;
+// Hero loops live in /public/media (8-second seamless loops, rendered from the same photograph).
+const media = (name) => `./media/${name}`;
+// H.264 where the browser has it (Safari, Chrome, Edge), VP9 WebM elsewhere.
+const ext = typeof document !== 'undefined' && document.createElement('video').canPlayType('video/mp4; codecs="avc1.640028"') ? 'mp4' : 'webm';
+const loop = (id) => ({ video: media(`${id}-plate.${ext}`), poster: media(`${id}-plate.webp`), mobile: media(`${id}-m.${ext}`), mobilePoster: media(`${id}-m.webp`) });
 
 export const SCENTS = [
   { id: 'sillage', name: 'Sillage d’Argent', family: 'him', notes: ['Citrus', 'pepper', 'cedar'],            accent: '#A9ADB3', setting: 'Brushed steel', place: 'Coast road, first light' },
@@ -26,9 +31,8 @@ export const SCENTS = [
   { id: 'iris',    name: 'Iris de Soie',     family: 'her', notes: ['Iris', 'white tea', 'sandalwood'],      accent: '#A49BD1', setting: 'Silk',          place: 'Lavender hour, soft rain' },
 ].map((s) => ({
   ...s,
-  scene: { img: img(`mirror-${s.id}`), img900: img(`mirror-${s.id}-900`), plate: img(`mirror-${s.id}-plate`), bottle: img(`mirror-${s.id}-bottle`) },
+  scene: { img: img(`mirror-${s.id}`), img900: img(`mirror-${s.id}-900`), bottle: img(`mirror-${s.id}-bottle`), ...loop(s.id) },
   img: img(`scent-${s.id}`),
-  bg: img(`scent-${s.id}-bg`),
   price: DIFFUSER_PRICE,
   variantId: null,
 }));
@@ -39,12 +43,13 @@ export const SETS = [
   { id: 'diffuser', name: 'The Diffuser',     desc: 'One 8 ml diffuser in your chosen scent.',            price: DIFFUSER_PRICE, variantId: null },
   { id: 'refill',   name: 'The Refill',       desc: '16 ml of your chosen fragrance.',                    price: null, variantId: null },
   { id: 'gift',     name: 'The Gift Set',     desc: 'Two diffusers, a cloth and a gift note.',            price: null, variantId: null },
-];
+].map((s) => ({ ...s, img: img(`set-${s.id}`), img960: img(`set-${s.id}-960`) }));
+
+export const MIRROR_LOOP = loop('mirror');
 
 export const IMAGES = {
   mirror: img('mirror'),
   mirror900: img('mirror-900'),
-  mirrorPlate: img('mirror-plate'),
   mirrorBottle: img('mirror-bottle'),
   studio: img('studio'),
 };

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { IMAGES, SCENTS, formatPrice } from '../data/site.js';
+import { IMAGES, MIRROR_LOOP, SCENTS, formatPrice } from '../data/site.js';
 import { useStore } from '../store.jsx';
 import { useInView } from '../hooks/useInView.js';
 import { prefersReducedMotion } from '../hooks/useSmoothScroll.js';
@@ -8,11 +8,21 @@ import MirrorScene from './MirrorScene.jsx';
 // Scene 0 is the original photograph; then one world per scent, same car, same bottle.
 const SCENES = [
   { id: 'mirror', name: 'On the mirror', place: 'Country road, golden hour',
-    scene: { img: IMAGES.mirror, img900: IMAGES.mirror900, plate: IMAGES.mirrorPlate, bottle: IMAGES.mirrorBottle } },
+    scene: { img: IMAGES.mirror, img900: IMAGES.mirror900, bottle: IMAGES.mirrorBottle, ...MIRROR_LOOP } },
   ...SCENTS,
 ];
 const GL_SCENES = SCENES.map((s) => s.scene);
-const HOLD = 7000;
+const HOLD = 8000;                                    // one full loop of each world
+
+/* Phones: the portrait loop with the bottle swinging in it. Only the visible one plays. */
+function PhoneLoop({ scene, on, alt }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const v = ref.current; if (!v) return;
+    if (on) { v.currentTime = 0; v.play().catch(() => {}); } else v.pause();
+  }, [on]);
+  return <video ref={ref} className="scene-vid" src={scene.mobile} poster={scene.mobilePoster} muted loop playsInline preload={on ? 'auto' : 'metadata'} aria-label={alt} />;
+}
 
 export default function Hero() {
   const { add, setScentId } = useStore();
@@ -21,6 +31,9 @@ export default function Hero() {
   const [seen, setSeen] = useState(() => new Set([0, 1]));
   const [gl, setGl] = useState(() => document.documentElement.classList.contains('has-gl'));
   const [glReady, setGlReady] = useState(false);
+  const [phone] = useState(() => !document.documentElement.classList.contains('has-gl')
+    && window.matchMedia('(max-width: 899px)').matches && !prefersReducedMotion()
+    && !(navigator.connection && navigator.connection.saveData));
   const [viewRef, inView] = useInView({ live: true, margin: '0px' });
   const stage = useRef(null);
   const scene = SCENES[idx];
@@ -35,9 +48,9 @@ export default function Hero() {
 
   const choose = (i) => { setAuto(false); setIdx(i); if (i > 0) setScentId(SCENES[i].id); };
 
-  // Pointer parallax for the photo fallback, plus scroll depth. One rAF per frame at most.
+  // Pointer parallax and scroll depth as CSS variables. One rAF per frame at most.
   useEffect(() => {
-    const el = stage.current; if (!el || prefersReducedMotion()) return;
+    const el = stage.current?.parentElement; if (!el || prefersReducedMotion()) return;   // vars on the section: stage and copy both use them
     let raf = 0, px = 0, py = 0;
     const apply = () => {
       raf = 0;
@@ -52,18 +65,18 @@ export default function Hero() {
   }, []);
 
   const addScent = (s) => add({ key: `scent:${s.id}`, name: s.name, detail: '8 ml diffuser', price: s.price, img: s.img, variantId: s.variantId });
+  const alt = (s, i) => (i === 0 ? 'A Maison d’Or diffuser hanging from a car’s rear-view mirror at golden hour'
+    : `The ${s.name} diffuser hanging from the rear-view mirror: ${s.place.toLowerCase()}`);
 
   return (
     <section className={`hero ${glReady ? 'gl-on' : ''}`} ref={viewRef} aria-label="Maison d’Or">
       <div className="hero-stage" ref={stage}>
         {SCENES.map((s, i) => (
           <div key={s.id} className={`scene ${idx === i ? 'on' : ''}`} aria-hidden={idx !== i}>
-            {seen.has(i) && (
-              <img className="mirror-img" src={s.scene.img} srcSet={`${s.scene.img900} 900w, ${s.scene.img} 1448w`} sizes="100vw"
-                   alt={i === 0 ? 'A Maison d’Or diffuser hanging from a car’s rear-view mirror at golden hour'
-                                : `The ${s.name} diffuser hanging from the rear-view mirror: ${s.place.toLowerCase()}`}
-                   fetchpriority={i === 0 ? 'high' : undefined} />
-            )}
+            {seen.has(i) && (phone
+              ? <PhoneLoop scene={s.scene} on={idx === i && inView} alt={alt(s, i)} />
+              : <img className="mirror-img" src={s.scene.img} srcSet={`${s.scene.img900} 900w, ${s.scene.img} 1448w`} sizes="100vw"
+                     alt={alt(s, i)} fetchpriority={i === 0 ? 'high' : undefined} />)}
           </div>
         ))}
         {gl && <MirrorScene scenes={GL_SCENES} index={idx} active={inView} onReady={() => setGlReady(true)} onFail={() => setGl(false)} />}
