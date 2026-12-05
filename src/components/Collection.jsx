@@ -20,7 +20,8 @@ export function Card({ s, i, onAdd, mine, onPick }) {
 
   useEffect(() => {
     if (fine() || !motion.current) return;
-    const io = new IntersectionObserver(([e]) => setLive(e.isIntersecting), { rootMargin: '-38% 0px -38% 0px' });
+    // phones: the card in the middle of the screen comes alive (the side margins keep it to the one in view when swiping)
+    const io = new IntersectionObserver(([e]) => setLive(e.isIntersecting), { rootMargin: '-38% -22% -38% -22%' });
     io.observe(box.current);
     return () => io.disconnect();
   }, []);
@@ -72,10 +73,25 @@ export function ScentGrid({ family = 'all' }) {
   const { add, setScentId, scent, picked } = useStore();
   const list = SCENTS.filter((s) => family === 'all' || s.family === family);
   const onAdd = (s) => { setScentId(s.id); add(bagItem('diffuser', s.id)); };
+  // on phones the grid is a row you swipe through; the dots follow it and take you to a card
+  const row = useRef(null);
+  const [at, setAt] = useState(0);
+  const step = () => { const el = row.current; const c = el?.children[1]; return c ? c.offsetLeft - el.children[0].offsetLeft : 1; };
+  const onScroll = () => { const el = row.current; if (el) setAt(Math.min(list.length - 1, Math.round(el.scrollLeft / step()))); };
+  const goTo = (i) => row.current?.scrollTo({ left: i * step(), behavior: 'smooth' });
+  useEffect(() => { row.current?.scrollTo({ left: 0 }); setAt(0); }, [family]);
   return (
-    <ul className="grid wrap">
-      {list.map((s, i) => <Card key={s.id} s={s} i={i} onAdd={onAdd} mine={picked && scent.id === s.id} onPick={(x) => setScentId(x.id)} />)}
-    </ul>
+    <>
+      <ul className="grid wrap" ref={row} onScroll={onScroll}>
+        {list.map((s, i) => <Card key={s.id} s={s} i={i} onAdd={onAdd} mine={picked && scent.id === s.id} onPick={(x) => setScentId(x.id)} />)}
+      </ul>
+      <div className="grid-dots" role="group" aria-label="Fragrances">
+        {list.map((s, i) => (
+          <button key={s.id} className={i === at ? 'on' : ''} style={{ '--accent': s.accent }} onClick={() => goTo(i)} aria-label={`Show ${s.name}`} aria-current={i === at} />
+        ))}
+        <span>{String(at + 1).padStart(2, '0')} / {String(list.length).padStart(2, '0')}</span>
+      </div>
+    </>
   );
 }
 

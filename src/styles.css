@@ -959,3 +959,72 @@ a.set-photo { display: block; }
   .refills { grid-template-columns: repeat(2, 1fr); }
   .card-foot .more { margin: 0; }
 }
+
+/* =====================================================================
+   PHONES — the collection becomes a row of large cards you swipe through
+   ===================================================================== */
+.grid-dots { display: none; }
+@media (max-width: 699px) {
+  .grid {
+    display: flex; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+    scroll-padding-left: var(--pad); scrollbar-width: none; perspective: none; padding-bottom: 6px;
+  }
+  .grid::-webkit-scrollbar { display: none; }
+  .grid::after { content: ''; flex: 0 0 2px; }                 /* room after the last card */
+  .grid > li { flex: 0 0 min(80vw, 340px); scroll-snap-align: start; }
+  .grid .reveal { transform: none; }
+  .card-img { aspect-ratio: 4 / 5; }
+  .card-body { padding: 18px 18px 16px; margin-top: -64px; }
+  .card-body h3 { font-size: 28px; }
+  .card-body p { font-size: 14px; }
+  .card-foot { flex-direction: row; align-items: center; flex-wrap: nowrap; gap: 14px; }
+  .card-foot .more { margin: 0 0 0 auto; }
+  .card-foot .quick:not(.more) { padding: 9px 14px; border: 1px solid var(--gold-lo); background: rgba(201, 170, 112, .1); }
+  .vapour { left: 18px; right: 18px; bottom: 84px; }
+  .vapour em { font-size: 19px; }
+  .card-place { right: 128px; font-size: 15px; line-height: 1.25; }
+  .grid-dots { display: flex; align-items: center; gap: 8px; padding: 22px var(--pad) 0; }
+  .grid-dots button { width: 7px; height: 7px; border-radius: 4px; background: var(--line); transition: width .4s var(--ease), background .4s; }
+  .grid-dots button.on { width: 26px; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+  .grid-dots span { margin-left: auto; font: italic 15px var(--serif); color: var(--mute); }
+
+  /* hero buttons on one line each */
+  .hero-ctas { gap: 18px; }
+  .hero-ctas .btn { height: 48px; padding: 0 18px; font-size: 12px; white-space: nowrap; }
+  .hero-ctas .text-link { white-space: nowrap; font-size: 12px; }
+
+  /* a fragrance's page */
+  .sp-notes { padding: 70px 0 50px; }
+  .sp-layers { margin-top: 34px; gap: 26px; }
+  .sp-more { padding: 50px 0 40px; }
+  .sp-pair { padding: 30px 0; }
+  .sp-pair-in { gap: 26px; }
+  .sp-pair img { max-width: 200px; }
+  .sp-pair h2 { font-size: 52px; }
+  .sp-next { grid-template-columns: 1fr; }
+  .sp-next a { min-height: 180px; }
+  .sp-next a + a { text-align: left; border-left: 0; border-top: 1px solid var(--line); }
+  .sp-next b { font-size: 40px; white-space: nowrap; }
+  .shop-hero h1 { font-size: clamp(40px, 11.5vw, 60px); }
+  .shop-block { padding-top: 64px; }
+}
+@media (max-width: 699px) {
+  /* sets on a fragrance page, the home teaser and the gift page: a row you swipe, like the collection */
+  .sp-more .set-row, .sets .set-row, .gift-page .set-row {
+    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+    margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad) 6px; scroll-padding-left: var(--pad); perspective: none;
+  }
+  .sp-more .set-row::-webkit-scrollbar, .sets .set-row::-webkit-scrollbar, .gift-page .set-row::-webkit-scrollbar { display: none; }
+  .sp-more .set-row > li, .sets .set-row > li, .gift-page .set-row > li { flex: 0 0 min(82vw, 340px); scroll-snap-align: start; }
+  .sp-more .set-row::after, .sets .set-row::after, .gift-page .set-row::after { content: ''; flex: 0 0 2px; }
+  .sp-more .set-row .reveal, .sets .set-row .reveal, .gift-page .set-row .reveal { transform: none; }
+  .sp-more { padding-top: 30px; }
+  .swipe-hint { display: block; }
+}
+.swipe-hint { display: none; margin-top: 14px; font: italic 15px var(--serif); color: var(--mute); }
+/* tablets: two tiles a row, and a smaller bottle diagram that stays clear of the words */
+@media (min-width: 700px) and (max-width: 899px) {
+  .set-row, .set-row.three, .set-feature { grid-template-columns: repeat(2, 1fr); }
+  .anat-media { width: 128vw; bottom: -4svh; }
+  .anat-copy { max-width: 62%; }
+}

@@ -17,7 +17,7 @@ const parts = (scent) => [
   { id: 'bead',  y: 47, lift: -11, t: 'Wooden bead',       d: 'Slides down to set the drop, so the bottle never touches the windscreen.' },
   { id: 'cap',   y: 64, lift: -3,  t: 'Ribbed wooden cap', d: 'Loosen it a quarter turn for a stronger scent; close it when the car is parked.' },
   { id: 'crest', y: 84, lift: 8,   t: 'The label',          d: `Black and gold, with the heritage crest, the name and number (${scent.name}) and its accent colour.` },
-  { id: 'glass', y: 95, lift: 8,   t: '8 ml clear glass',  d: `Heavy, clear and refillable. Holds 8 ml of ${scent.name}: about four to six weeks.` },
+  { id: 'glass', y: 95, lift: 8,   t: '8 ml clear glass',  d: `Heavy, clear and refillable. Holds 8 ml of ${scent.name}.` },
 ];
 const COUNT = 5;
 const MOVE = { cord: -16, bead: -11, cap: -3, glass: 8 };

@@ -129,6 +129,7 @@ export default function ScentPage({ id }) {
             <DiscoveryTile edition={s.family} delay={160} key={`dsc-${s.id}`} />
             <SixTile delay={240} />
           </ul>
+          <p className="swipe-hint" aria-hidden="true">Swipe for more →</p>
         </div>
       </section>
 

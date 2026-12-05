@@ -16,6 +16,7 @@ export default function SetsTeaser() {
           <GiftTile delay={80} />
           <OfferTile delay={160} />
         </ul>
+          <p className="swipe-hint" aria-hidden="true">Swipe for more →</p>
         <p className="sec-more"><a className="btn" href={href.shop()}>Visit the shop</a></p>
       </div>
     </section>

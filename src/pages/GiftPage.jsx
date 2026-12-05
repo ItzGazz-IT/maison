@@ -19,6 +19,7 @@ export default function GiftPage() {
             <NewCarTile delay={80} />
             <DiscoveryTile delay={160} />
           </ul>
+          <p className="swipe-hint" aria-hidden="true">Swipe for more →</p>
           <p className="sec-more"><a className="text-link light" href={href.shop()}>Back to the shop</a></p>
         </div>
       </section>
