@@ -145,6 +145,10 @@ export const MIRROR = {
   glass: [0.082, 0.691, 0.903, 0.976],
 };
 
+// Shopify shipping (South Africa): standard R100, free from R770; express R150. Keep in step with Shopify.
+export const FREE_DELIVERY = 770;
+export const formatRand = (n) => `R${Math.round(n)}`;
+
 export const formatPrice = (n) => (n == null ? '' : `R${n.toFixed(2)}`);
 
 export const LINKS = {

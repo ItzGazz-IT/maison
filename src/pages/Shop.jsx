@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { SCENTS, bagItem, formatPrice, setById } from '../data/site.js';
+import { FREE_DELIVERY, SCENTS, bagItem, formatPrice, formatRand, setById } from '../data/site.js';
 import { href, replaceHash } from '../router.js';
 import { useStore } from '../store.jsx';
 import { scrollToId } from '../hooks/useSmoothScroll.js';
@@ -64,7 +64,7 @@ export default function Shop({ param }) {
         <div className="wrap shop-hero-in">
           <p className="eyebrow">Maison d’Or · the shop</p>
           <h1>Six fragrances,<br /><em>every way to give them.</em></h1>
-          <p className="lede">Car diffusers, sets, gifts and refills. Everything is 8 ml of fragrance in glass, with a wooden cap and cord.</p>
+          <p className="lede">Car diffusers, sets, gifts and refills. Everything is 8 ml of fragrance in glass, with a wooden cap and cord. Free delivery in South Africa over {formatRand(FREE_DELIVERY)}.</p>
         </div>
       </section>
 

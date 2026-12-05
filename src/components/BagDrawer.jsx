@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useStore } from '../store.jsx';
-import { checkoutUrl, formatPrice, LINKS } from '../data/site.js';
+import { FREE_DELIVERY, checkoutUrl, formatPrice, formatRand, LINKS } from '../data/site.js';
 
 export default function BagDrawer() {
   const { bag, setQty, bagOpen, setBagOpen } = useStore();
@@ -48,7 +48,13 @@ export default function BagDrawer() {
             </ul>
             <footer>
               <div className="subtotal"><span>Subtotal</span><b>{formatPrice(subtotal)}{!allPriced && ' +'}</b></div>
-              <p>Delivery is worked out at checkout.</p>
+              <div className={`free ${subtotal >= FREE_DELIVERY ? 'done' : ''}`} aria-live="polite">
+                <p>{subtotal >= FREE_DELIVERY
+                  ? <>Your delivery is <b>free</b>.</>
+                  : <>Add <b>{formatPrice(FREE_DELIVERY - subtotal)}</b> for free delivery.</>}</p>
+                <span className="free-bar" aria-hidden="true"><i style={{ transform: `scaleX(${Math.min(1, subtotal / FREE_DELIVERY)})` }} /></span>
+                <small>Standard delivery in South Africa: R100, free over {formatRand(FREE_DELIVERY)}. Express R150.</small>
+              </div>
               <a className="btn wide" href={checkoutUrl(bag)} tabIndex={bagOpen ? 0 : -1}>Checkout</a>
               <a className="text-link" href={LINKS.cart} tabIndex={bagOpen ? 0 : -1}>View the store cart</a>
             </footer>

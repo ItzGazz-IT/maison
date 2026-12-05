@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import Logo from './Logo.jsx';
 import { useStore } from '../store.jsx';
-import { LINKS } from '../data/site.js';
+import { FREE_DELIVERY, LINKS, formatRand } from '../data/site.js';
 
 const Icon = {
   search: <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>,
@@ -29,7 +29,7 @@ export default function Nav({ page }) {
 
   return (
     <>
-      <div className="announce" id="top">Six fragrances for the car · 8 ml glass, wooden cap and cord · R89.99</div>
+      <div className="announce" id="top">Free delivery over {formatRand(FREE_DELIVERY)} in South Africa · Six fragrances for the car</div>
       <header className={`nav ${solid ? 'solid' : ''} ${open ? 'menu-open' : ''}`}>
         <nav className="nav-left" aria-label="Primary">
           <button className="burger" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}><i /><i /></button>

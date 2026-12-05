@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { PAIRS, SCENTS, bagItem, formatPrice, scentById } from '../data/site.js';
+import { FREE_DELIVERY, PAIRS, SCENTS, bagItem, formatPrice, formatRand, scentById } from '../data/site.js';
 import { href } from '../router.js';
 import { useStore } from '../store.jsx';
 import { useScrollProgress, ramp } from '../hooks/useScrollProgress.js';
@@ -110,7 +110,7 @@ export default function ScentPage({ id }) {
             <button className="btn" onClick={() => { setScentId(s.id); add(bagItem('diffuser', s.id)); }}>Add to bag <span>{formatPrice(s.price)}</span></button>
             <button className={`sp-mine ${mine ? 'on' : ''}`} aria-pressed={mine} onClick={() => setScentId(s.id)}>{mine ? 'Your scent' : 'Make it mine'}</button>
           </div>
-          <p className="sp-spec">8 ml glass · wooden cap and cord · in a matte black carton</p>
+          <p className="sp-spec">8 ml glass · wooden cap and cord · free delivery over {formatRand(FREE_DELIVERY)}</p>
         </div>
         <button className="sp-down" onClick={() => scrollToId('notes')} aria-label="Scroll to the notes"><i /></button>
       </section>

@@ -1028,3 +1028,12 @@ a.set-photo { display: block; }
   .anat-media { width: 128vw; bottom: -4svh; }
   .anat-copy { max-width: 62%; }
 }
+
+/* ---------- free delivery, in the bag ---------- */
+.drawer .free { display: grid; gap: 8px; padding: 14px 0 4px; }
+.drawer .free p { font-size: 14.5px; color: var(--ivory); }
+.drawer .free b { color: var(--gold-hi); font-weight: 600; }
+.drawer .free small { font-size: 12px; color: var(--faint); }
+.free-bar { display: block; height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.free-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold-lo), var(--gold-hi)); transform-origin: left; transition: transform 1s var(--ease); }
+.free.done .free-bar i { box-shadow: 0 0 12px var(--gold); }
