@@ -2,8 +2,8 @@
    Everything editable lives here: store links, prices, scents, sets.
    ===================================================================== */
 
-// Your Shopify store. Swap for your live domain once the password is removed.
-export const STORE_URL = 'https://8dzcgw-ex.myshopify.com';
+// Your Shopify store, on its own address.
+export const STORE_URL = 'https://shop.maisondor.co.za';   // Shopify (checkout, accounts); the site itself is maisondor.co.za
 
 /*
   Products, variant IDs and prices come from Shopify: `npm run sync-shop` writes them to shop.json
