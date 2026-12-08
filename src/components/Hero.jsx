@@ -87,7 +87,7 @@ export default function Hero() {
       <div className="hero-copy">
         <h1>A scent<br />for the drive.</h1>
         <div className="hero-ctas">
-          <a className="btn" href="#/shop">Shop the collection</a>
+          <a className="btn" href="/shop/">Shop the collection</a>
           <a className="text-link light" href="#finder">Find your scent</a>
         </div>
       </div>

@@ -3,7 +3,7 @@ import { SCENTS, bagItem, formatPrice } from '../data/site.js';
 import { useStore } from '../store.jsx';
 import Reveal from './Reveal.jsx';
 import Tilt from './Tilt.jsx';
-import { href } from '../router.js';
+import { href, navigate } from '../router.js';
 
 const FILTERS = [['all', 'All six'], ['him', 'For him'], ['her', 'For her']];
 const LAYERS = ['Top', 'Heart', 'Base'];
@@ -41,7 +41,7 @@ export function Card({ s, i, onAdd, mine, onPick }) {
     <Reveal as="li" delay={(i % 4) * 70} className={`card ${live ? 'live' : ''} ${mine ? 'mine' : ''}`} style={{ '--accent': s.accent }}
             onPointerEnter={hover(true)} onPointerLeave={hover(false)}>
       <Tilt className="card-tilt" max={10}>
-        <div className="card-img z1" ref={box} onClick={() => { window.location.hash = href.scent(s.id); }}>
+        <div className="card-img z1" ref={box} onClick={() => navigate(href.scent(s.id))}>
           <button className="card-pick" onClick={(e) => { e.stopPropagation(); onPick(s); }} aria-pressed={mine}>{mine ? 'Your scent' : 'Make it mine'}</button>
           <img src={s.img} alt={`${s.name} diffuser`} loading="lazy" />
           <video ref={vid} className="card-vid" muted loop playsInline preload="none" aria-hidden="true" />

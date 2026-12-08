@@ -34,7 +34,7 @@ export default function Gift() {
     <section id="gift" className="gift">
       <div className="wrap gift-in">
         <div className="gift-copy">
-          <Reveal as="h2">Giving it?<br /><em>Write the note.</em></Reveal>
+          <Reveal as="h1">Giving it?<br /><em>Write the note.</em></Reveal>
           <Reveal as="p" delay={80} className="lede">The Signature Gift Set: {scent.name} in a gift box with gold ribbon, and an ivory scent card for your message. Type your words and see them on it.</Reveal>
           <Reveal delay={140} className="gift-form">
             <label htmlFor="gift-msg">Your message</label>

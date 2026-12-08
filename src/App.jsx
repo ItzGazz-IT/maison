@@ -20,14 +20,21 @@ import ScentPage from './pages/ScentPage.jsx';
 import GiftPage from './pages/GiftPage.jsx';
 import CarePage from './pages/CarePage.jsx';
 
-const BRAND = 'Maison d’Or Fragrances';
-const titleFor = ({ page, param }) => ({
-  home: `${BRAND} · A scent for the drive`,
-  shop: `Shop · ${BRAND}`,
-  scent: `${scentById(param)?.name || 'Fragrance'} · ${BRAND}`,
-  gift: `Signature Gift Set · ${BRAND}`,
-  care: `Care guide · ${BRAND}`,
-}[page]);
+import { applyMeta } from './seo.js';
+import { href } from './router.js';
+
+function NotFound() {
+  return (
+    <section className="missing">
+      <div className="wrap">
+        <p className="eyebrow">Page not found</p>
+        <h1>This road<br /><em>doesn’t go anywhere.</em></h1>
+        <p className="lede">The page may have moved. The six fragrances, the sets and the gifts are all in the shop.</p>
+        <p className="sec-more"><a className="btn" href={href.shop()}>Visit the shop</a> <a className="text-link light" href={href.home}>Back to the start</a></p>
+      </div>
+    </section>
+  );
+}
 
 function Home() {
   return (
@@ -44,7 +51,8 @@ function Home() {
 
 function Page({ route }) {
   if (route.page === 'shop') return <Shop param={route.param} />;
-  if (route.page === 'scent') return <ScentPage id={route.param} />;
+  if (route.page === 'scent') return scentById(route.param) ? <ScentPage id={route.param} /> : <NotFound />;
+  if (route.page === 'missing') return <NotFound />;
   if (route.page === 'gift') return <GiftPage />;
   if (route.page === 'care') return <CarePage />;
   return <Home />;
@@ -59,12 +67,12 @@ export default function App() {
 
   // a new page starts at the top, behind a gold sweep; a home section (#finder) is scrolled to once it exists
   useLayoutEffect(() => {
-    document.title = titleFor(route);
     if (first.current) { first.current = false; if (route.anchor) setTimeout(() => scrollToId(route.anchor), 400); return; }
     setSweep((n) => n + 1);
     if (route.anchor) setTimeout(() => scrollToId(route.anchor), 120);
     else scrollToTop();
   }, [view]);   // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { applyMeta(route.page !== 'scent' || scentById(route.param) ? route : { page: 'missing' }); }, [route.page, route.param]);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (route.page === 'home' && route.anchor && view === 'home') scrollToId(route.anchor); }, [route.anchor]);   // eslint-disable-line react-hooks/exhaustive-deps
 
   return (

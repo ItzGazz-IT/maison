@@ -26,15 +26,6 @@ export function useSmoothScroll() {
     let id;
     const raf = (t) => { lenis.raf(t); id = requestAnimationFrame(raf); };
     id = requestAnimationFrame(raf);
-    const onClick = (e) => {
-      const a = e.target.closest('a[href^="#"]');
-      if (!a) return;
-      const target = a.getAttribute('href').slice(1);
-      if (!target || target.startsWith('/') || !document.getElementById(target)) return;   // page links and sections on other pages: let the router handle them
-      e.preventDefault();
-      scrollToId(target);
-    };
-    document.addEventListener('click', onClick);
-    return () => { cancelAnimationFrame(id); document.removeEventListener('click', onClick); lenis.destroy(); lenis = null; };
+    return () => { cancelAnimationFrame(id); lenis.destroy(); lenis = null; };   // links (and #sections) are handled in router.js
   }, []);
 }

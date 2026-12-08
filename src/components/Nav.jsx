@@ -10,7 +10,7 @@ const Icon = {
 };
 
 // [label, link, the page it belongs to]
-const MENU = [['Shop', '#/shop', 'shop'], ['Find yours', '#finder'], ['Gifts', '#/gift', 'gift'], ['Care', '#/care', 'care'], ['Our story', '#story']];
+const MENU = [['Shop', '/shop/', 'shop'], ['Find yours', '/#finder'], ['Gifts', '/gift/', 'gift'], ['Care', '/care/', 'care'], ['Our story', '/#story']];
 
 export default function Nav({ page }) {
   const { count, setBagOpen, flash } = useStore();
@@ -35,7 +35,7 @@ export default function Nav({ page }) {
           <button className="burger" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}><i /><i /></button>
           <ul>{MENU.map(([t, h, pg]) => <li key={h}><a href={h} className={pg && pg === page ? 'on' : ''} aria-current={pg && pg === page ? 'page' : undefined}>{t}</a></li>)}</ul>
         </nav>
-        <a className="brand" href="#/" aria-label="Maison d’Or Fragrances, home"><Logo /></a>
+        <a className="brand" href="/" aria-label="Maison d’Or Fragrances, home"><Logo /></a>
         <div className="nav-right">
           <a className="icon hide-sm" href={LINKS.search} aria-label="Search">{Icon.search}</a>
           <a className="icon hide-sm" href={LINKS.account} aria-label="Account">{Icon.user}</a>

@@ -48,7 +48,7 @@ export const DIFFUSER_PRICE = priceOf('diffuser', 89.99) ?? 89.99;
 
 const img = (name) => new URL(`../assets/${name}.webp`, import.meta.url).href;
 // Hero loops live in /public/media (8-second seamless loops, rendered from the same photograph).
-const media = (name) => `./media/${name}`;
+const media = (name) => `/media/${name}`;
 // H.264 where the browser has it (Safari, Chrome, Edge), VP9 WebM elsewhere.
 const ext = typeof document !== 'undefined' && document.createElement('video').canPlayType('video/mp4; codecs="avc1.640028"') ? 'mp4' : 'webm';
 const loop = (id) => ({ video: media(`${id}-plate.${ext}`), poster: media(`${id}-plate.webp`), mobile: media(`${id}-m.${ext}`), mobilePoster: media(`${id}-m.webp`) });
@@ -156,7 +156,7 @@ export const LINKS = {
   cart: `${STORE_URL}/cart`,
   account: `${STORE_URL}/account`,
   search: `${STORE_URL}/search`,
-  care: '#/care',
+  care: '/care/',
   contact: `${STORE_URL}/pages/contact`,
   shipping: `${STORE_URL}/policies/shipping-policy`,
   returns: `${STORE_URL}/policies/refund-policy`,

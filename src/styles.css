@@ -54,6 +54,8 @@ main { position: relative; z-index: 1; }
 
 h2 { font-size: clamp(34px, 4.6vw, 64px); line-height: 1.02; letter-spacing: -.02em; font-weight: 300; }
 h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; color: var(--gold-hi); }
+.gift-copy h1 { font-size: clamp(34px, 4.6vw, 64px); line-height: 1.02; letter-spacing: -.02em; font-weight: 300; }
+.gift-copy h1 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; color: var(--gold-hi); }
 .lede { max-width: 46ch; font-size: clamp(16px, 1.25vw, 18px); color: var(--mute); }
 
 /* ---------- Buttons & links ---------- */
@@ -1037,3 +1039,24 @@ a.set-photo { display: block; }
 .free-bar { display: block; height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; }
 .free-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold-lo), var(--gold-hi)); transform-origin: left; transition: transform 1s var(--ease); }
 .free.done .free-bar i { box-shadow: 0 0 12px var(--gold); }
+
+/* ---------- Page not found ---------- */
+.missing { min-height: 86vh; display: flex; align-items: center; padding: 140px 0 80px; }
+.missing h1 { font-size: clamp(40px, 6vw, 88px); line-height: 1; letter-spacing: -.02em; font-weight: 300; margin: 14px 0 22px; }
+.missing h1 em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--gold-hi); }
+.missing .sec-more { display: flex; gap: 26px; align-items: center; flex-wrap: wrap; margin-top: 34px; }
+
+/* ---------- Pre-rendered page (scripts/prerender.mjs) ----------
+   Each page's HTML file carries its words for search engines and for anyone without JavaScript.
+   The live page replaces it at once; it only fades in if the script is slow or switched off. */
+.pre { max-width: 980px; margin: 0 auto; padding: 120px 24px 80px; opacity: 0; animation: pre-in .6s 1.6s forwards; }
+@keyframes pre-in { to { opacity: 1; } }
+.pre nav { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 48px; }
+.pre nav a, .pre a { color: var(--gold-hi); }
+.pre h1 { font-size: clamp(40px, 6vw, 80px); line-height: 1; font-weight: 300; margin-bottom: 20px; }
+.pre h2 { font-size: clamp(26px, 3vw, 38px); margin: 48px 0 16px; }
+.pre p, .pre li { color: var(--mute); max-width: 62ch; }
+.pre ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 22px; }
+.pre img { width: 100%; height: auto; border-radius: 6px; display: block; margin-bottom: 10px; }
+.pre ul.plain { display: block; } .pre ul.plain li { margin: 6px 0; }
+.pre footer { margin-top: 64px; font-size: 14px; }

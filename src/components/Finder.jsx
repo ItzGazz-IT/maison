@@ -103,7 +103,7 @@ export default function Finder() {
               <p className="notes">{best.allNotes}</p>
               <div className="finder-ctas">
                 <button className="btn" onClick={buy}>Add to bag <span>{formatPrice(best.price)}</span></button>
-                <a className="text-link light" href={`#/scent/${best.id}`}>Step into {best.name}</a>
+                <a className="text-link light" href={`/scent/${best.id}/`}>Step into {best.name}</a>
                 <button className="text-link light" onClick={again}>Start again</button>
               </div>
             </div>

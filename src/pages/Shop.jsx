@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { FREE_DELIVERY, SCENTS, bagItem, formatPrice, formatRand, setById } from '../data/site.js';
-import { href, replaceHash } from '../router.js';
+import { href, replacePath } from '../router.js';
+import { applyMeta } from '../seo.js';
 import { useStore } from '../store.jsx';
 import { scrollToId } from '../hooks/useSmoothScroll.js';
 import Reveal from '../components/Reveal.jsx';
@@ -50,7 +51,8 @@ export default function Shop({ param }) {
 
   const choose = (k) => {
     setF(k);
-    replaceHash(href.shop(k));
+    replacePath(href.shop(k));
+    applyMeta({ page: 'shop', param: k });
     if (bar.current && bar.current.getBoundingClientRect().top < 80) scrollToId('shop-list');
   };
   const show = (k) => f === 'all' || f === k;
