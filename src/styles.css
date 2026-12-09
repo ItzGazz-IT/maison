@@ -1078,7 +1078,7 @@ a.set-photo { display: block; }
 .xmas-card { position: absolute; left: 0; top: 0; transform-origin: 0 0; display: grid; align-content: center; justify-items: center; gap: 6px; padding: 10px 18px; text-align: center; }
 .xmas-msg { font-family: 'Allura', 'Cormorant Garamond', cursive; line-height: 1.05; color: #2a221c; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; text-shadow: 0 .5px 0 rgba(42, 34, 28, .25); }
 .xmas-msg span { animation: ink .7s ease-out both; }
-.xmas-from { font: italic 15px var(--serif); color: #5d4c3a; }
+.xmas-from { font: italic 18px var(--serif); color: #5d4c3a; }
 .xmas-twinkle { position: absolute; inset: 0 0 55% 0; pointer-events: none; mix-blend-mode: screen;
   background:
     radial-gradient(3px 3px at 8% 12%, #fff6dd, transparent), radial-gradient(2px 2px at 88% 10%, #ffe9b8, transparent),

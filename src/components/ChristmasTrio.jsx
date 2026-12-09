@@ -40,7 +40,7 @@ export default function ChristmasTrio({ id = 'christmas' }) {
   const stage = useRef(null);
   const choose = (i, v) => setPicks((p) => p.map((x, k) => (k === i ? v : x)));
   const shown = msg.trim() ? msg : 'Merry Christmas';
-  const size = Math.max(17, Math.min(38, 38 - Math.max(0, shown.length - 16) * 0.55));
+  const size = Math.max(24, Math.min(58, 58 - Math.max(0, shown.length - 14) * 0.9));
 
   // keep the writing layer the same size as the photograph
   useEffect(() => {
