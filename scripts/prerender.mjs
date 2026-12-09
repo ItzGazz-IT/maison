@@ -19,7 +19,7 @@ const dist = join(root, 'dist');
 
 // Load the site's own data and SEO text through Vite (it understands the JSON and asset imports).
 const vite = await createServer({ root, logLevel: 'error', server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { disabled: true } });
-const { SCENTS, SETS, PAIRS, DISCOVERY, FREE_DELIVERY, formatPrice, formatRand, scentById, setById, variantFor } = await vite.ssrLoadModule('/src/data/site.js');
+const { SCENTS, SETS, PAIRS, DISCOVERY, FREE_DELIVERY, CONTACT, SOCIAL, formatPrice, formatRand, scentById, setById, variantFor, isPaused } = await vite.ssrLoadModule('/src/data/site.js');
 const { SITE, BRAND, TAGLINE, SHOP_FILTERS, metaFor } = await vite.ssrLoadModule('/src/seo.js');
 await vite.close();
 
@@ -40,10 +40,18 @@ const FREE = `Free delivery in South Africa over ${formatRand(FREE_DELIVERY)}.`;
 const TODAY = new Date().toISOString().slice(0, 10);
 
 /* ---------- Structured data (schema.org) ---------- */
+const EAST_RAND = ['Germiston', 'Boksburg', 'Benoni', 'Kempton Park', 'Edenvale', 'Alberton', 'Brakpan', 'Springs'];
 const ORG = {
-  '@type': 'Organization', '@id': `${SITE}/#org`, name: BRAND, url: `${SITE}/`,
-  logo: `${SITE}/apple-touch-icon.png`, image: `${SITE}/share.jpg`, areaServed: 'ZA',
-  description: 'Luxury car fragrances in 8 ml glass hanging diffusers, made in South Africa.',
+  '@type': 'OnlineStore', '@id': `${SITE}/#org`, name: BRAND, alternateName: 'Maison d’Or', url: `${SITE}/`,
+  logo: `${SITE}/apple-touch-icon.png`, image: `${SITE}/share.jpg`,
+  description: 'Luxury car fragrances, car perfume and car air fresheners in 8 ml glass hanging diffusers, made in South Africa. Delivered nationwide, with hand delivery on the East Rand.',
+  email: CONTACT.email, telephone: CONTACT.phoneIntl,
+  founder: [{ '@type': 'Person', name: 'Gareth' }, { '@type': 'Person', name: 'Kgomotso' }],
+  address: { '@type': 'PostalAddress', addressLocality: 'Germiston', addressRegion: 'Gauteng', postalCode: '1401', addressCountry: 'ZA' },
+  areaServed: [{ '@type': 'Country', name: 'South Africa' }, ...EAST_RAND.map((name) => ({ '@type': 'City', name }))],
+  contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer service', email: CONTACT.email, telephone: CONTACT.phoneIntl, areaServed: 'ZA', availableLanguage: ['en'] }],
+  sameAs: Object.values(SOCIAL),
+  knowsAbout: ['Car fragrances', 'Car air fresheners', 'Car perfume', 'Hanging car diffusers'],
 };
 const WEBSITE = { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: BRAND, inLanguage: 'en-ZA', publisher: { '@id': `${SITE}/#org` } };
 const crumbs = (...items) => ({
@@ -71,6 +79,19 @@ const scentList = (list) => ({
   '@type': 'ItemList', itemListElement: list.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`/scent/${s.id}/`), name: s.name })),
 });
 
+const XMAS_URL = 'https://shop.maisondor.co.za/products/christmas-gift-set';
+const xmasSet = setById('xmas');
+const XMAS_LD = xmasSet && {
+  '@type': 'Product', '@id': `${SITE}/#christmas-gift-set`, name: 'The Christmas Gift Set: two luxury car fragrances',
+  description: `${xmasSet.desc} Choose any two of the six Maison d’Or scents. Order by 15 December for courier delivery, or 23 December for East Rand hand delivery.`,
+  image: [abs(asset(xmasSet.img))], brand: { '@type': 'Brand', name: BRAND }, category: 'Car air fresheners',
+  offers: { ...offer(xmasSet.price, true, '/'), url: XMAS_URL },
+};
+const XMAS_HTML = xmasSet ? `<section id="christmas"><h2>The Christmas Gift Set: a car fragrance gift for anyone who drives</h2>
+<img src="${asset(xmasSet.img960)}" alt="The Maison d’Or Christmas Gift Set: two car fragrances, a black microfibre cloth and a handwritten note in a black gift box with gold ribbon" loading="lazy" />
+<p>${esc(xmasSet.desc)} Pick any two scents and write your message on the card. ${esc(formatPrice(xmasSet.price))}.</p>
+<p>Order by 15 December for courier delivery anywhere in South Africa, or by 23 December for hand delivery on the East Rand (${EAST_RAND.join(', ')}). <a href="${XMAS_URL}">Order the Christmas Gift Set</a>.</p></section>` : '';
+
 /* ---------- The words on each page ---------- */
 const NAV = `<nav aria-label="Main"><a href="/">Home</a><a href="/shop/">Shop</a><a href="/shop/fragrances/">Fragrances</a><a href="/shop/sets/">Sets</a><a href="/gift/">Gifts</a><a href="/shop/refills/">Refills</a><a href="/care/">Care guide</a><a href="/#finder">Find your scent</a><a href="/#story">Our story</a></nav>`;
 const FOOT = `<footer><p>${esc(BRAND)} · Luxury car fragrances from South Africa. ${esc(FREE)} Standard delivery R100, express R150.</p>
@@ -82,7 +103,7 @@ const setCard = (x, link = '/shop/sets/') => `<li><a href="${link}"><img src="${
 <h3>${esc(x.name)}</h3><p>${esc(x.desc)} ${esc(formatPrice(x.price))}</p></li>`;
 const page = (body) => `<div class="pre">${NAV}${body}${FOOT}</div>`;
 
-const live = (ids) => ids.map(setById).filter((x) => x && x.live);
+const live = (ids) => ids.map(setById).filter((x) => x && x.live && !isPaused(x.id));
 const SECTIONS = {
   fragrances: (list = SCENTS) => `<h2>The fragrances</h2><ul>${list.map(scentCard).join('')}</ul>`,
   sets: () => `<h2>Sets and offers</h2><ul>${live(['duo', 'discovery', 'six', 'b2g1', 'carkit']).map((x) => setCard(x)).join('')}</ul>`,
@@ -97,14 +118,17 @@ const add = (route, extra) => ROUTES.push({ ...metaFor(route), ...extra });
 
 add({ page: 'home' }, {
   image: '/share.jpg', imageAlt: 'A Maison d’Or diffuser hanging from a car’s rear-view mirror at dusk', priority: '1.0',
-  ld: [ORG, WEBSITE, scentList(SCENTS)],
+  ld: [ORG, WEBSITE, scentList(SCENTS), ...(XMAS_LD ? [XMAS_LD] : [])],
   body: page(`<h1>A scent for the drive.</h1>
+<p>Luxury car fragrances, car perfume and car air fresheners from South Africa.</p>
 <p>Maison d’Or makes luxury fragrances for the car: six scents in 8 ml glass diffusers with a wooden cap and cord, made to hang from your rear-view mirror. Three for him, three for her, from ${esc(formatPrice(SCENTS[0].price))}. ${esc(FREE)}</p>
+${XMAS_HTML}
 ${SECTIONS.fragrances()}
 <h2>Find your scent</h2><p>Answer three questions about how you drive and we’ll point you to the fragrance for it.</p>
 <h2>The bottle</h2><p>Heavy, clear and refillable glass holding 8 ml of fragrance, a wooden cap that carries the scent, and a cord that loops over the mirror stem.</p>
 ${SECTIONS.sets()}
-<h2>Our story</h2><p>We started Maison d’Or with a simple idea: the scent inside your car should feel as considered as the rest of it. Founded by Gareth and Kgomotso.</p>`),
+<h2>Our story</h2><p>We started Maison d’Or with a simple idea: the scent inside your car should feel as considered as the rest of it. Founded by Gareth and Kgomotso in Germiston, Gauteng.</p>
+<h2>Delivery across South Africa</h2><p>We courier our car air fresheners to every province: standard delivery R100, express R150, free over ${esc(formatRand(FREE_DELIVERY))}. On the East Rand we hand-deliver for R75 to ${EAST_RAND.join(', ')} and nearby suburbs.</p>`),
 });
 
 for (const k of Object.keys(SHOP_FILTERS)) {
@@ -148,10 +172,11 @@ add({ page: 'gift' }, {
   ld: [{
     '@type': 'Product', '@id': `${SITE}/gift/#product`, name: gift.name, description: gift.desc, image: [abs(asset(gift.img))],
     brand: { '@type': 'Brand', name: BRAND }, category: 'Car air fresheners', offers: offer(gift.price, variantFor('gift')?.available, '/gift/'),
-  }, crumbs(['Gifts', '/gift/'])],
+  }, crumbs(['Gifts', '/gift/']), ...(XMAS_LD ? [XMAS_LD] : [])],
   body: page(`<h1>Giving it? Write the note.</h1>
 <img src="${asset(gift.img960)}" alt="The Signature Gift Set: a diffuser in a gift box with gold ribbon and an ivory card" loading="eager" />
 <p>The ${esc(gift.name)}: ${esc(gift.desc)} Write your message and we print it on the card. ${esc(formatPrice(gift.price))}. ${esc(FREE)}</p>
+${XMAS_HTML}
 <h2>More to give</h2><ul>${live(['carkit', 'newcar', 'discovery']).map((x) => setCard(x)).join('')}</ul>`),
 });
 

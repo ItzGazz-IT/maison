@@ -1,4 +1,4 @@
-import { LINKS, CONTACT } from '../data/site.js';
+import { LINKS, CONTACT, SOCIAL } from '../data/site.js';
 import Logo from './Logo.jsx';
 import { href } from '../router.js';
 import { SCENTS } from '../data/site.js';
@@ -20,6 +20,7 @@ export default function Footer() {
             <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
             <a href={`tel:${CONTACT.phoneIntl}`}>{CONTACT.phone}</a>
             <a href={`https://wa.me/${CONTACT.phoneIntl.replace('+', '')}`} target="_blank" rel="noopener">WhatsApp us</a>
+            {Object.entries(SOCIAL).map(([n, u]) => <a key={n} href={u} target="_blank" rel="noopener me">{n}</a>)}
           </address>
         </div>
         {COLS.map(([h, links]) => (

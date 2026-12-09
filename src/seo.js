@@ -15,12 +15,12 @@ export const TAGLINE = {
 };
 
 export const SHOP_FILTERS = {
-  all:        ['Shop car fragrances', `Shop Maison d’Or car fragrances: six 8 ml glass hanging diffusers, sets, gifts and refills, from ${formatPrice(SCENTS[0].price)}. ${FREE}`],
+  all:        ['Shop car fragrances & air fresheners', `Shop Maison d’Or car fragrances: six 8 ml glass hanging diffusers, sets, gifts and refills, from ${formatPrice(SCENTS[0].price)}. ${FREE}`],
   fragrances: ['The six car fragrances', `All six Maison d’Or car fragrances in 8 ml glass diffusers with a wooden cap and cord. Three for him, three for her. ${FREE}`],
   him:        ['Car fragrances for him', 'NOIR 01, BLEU 02 and INTENSE 03: oud and leather, grapefruit and cedar, bergamot and pepper. Luxury 8 ml car diffusers.'],
   her:        ['Car fragrances for her', 'BELLE 04, LIBERTÉ 05 and ROUGE 06: pear and vanilla, lavender and musk, saffron and amberwood. Luxury 8 ml car diffusers.'],
   sets:       ['Car fragrance sets and offers', `Mix & Match Duo, Discovery Sets, the Complete Six-Fragrance Collection and Buy 2, Get 1 Free. ${FREE}`],
-  gifts:      ['Car fragrance gifts', `Gifts for drivers: the Signature Gift Set with a written card, the Signature Car Kit and the New-Car Gift. ${FREE}`],
+  gifts:      ['Car fragrance gifts for drivers', `Gifts for anyone who drives: the Christmas Gift Set (${formatPrice(setById('xmas').price)}), the Signature Gift Set with a written card, the Car Kit and the New-Car Gift. ${FREE}`],
   refills:    ['Car diffuser refills', `8 ml fragrance oil refills for your Maison d’Or diffuser, in all six scents, ${formatPrice(setById('refill').price)} each. ${FREE}`],
 };
 
@@ -29,7 +29,7 @@ export function metaFor({ page, param }) {
     const s = scentById(param);
     if (s) return {
       path: `/scent/${s.id}/`,
-      title: `${s.name} · ${TAGLINE[s.id]} car fragrance | Maison d’Or`,
+      title: `${s.name} · ${TAGLINE[s.id]} car air freshener | Maison d’Or`,
       description: `${s.name} by Maison d’Or: ${s.line} An 8 ml glass car diffuser with a wooden cap, ${formatPrice(s.price)}. ${FREE}`,
     };
   }
@@ -38,7 +38,7 @@ export function metaFor({ page, param }) {
     return { path: k === 'all' ? '/shop/' : `/shop/${k}/`, title: `${SHOP_FILTERS[k][0]} | Maison d’Or`, description: SHOP_FILTERS[k][1] };
   }
   if (page === 'gift') return {
-    path: '/gift/', title: 'Signature Gift Set with a written card | Maison d’Or',
+    path: '/gift/', title: 'Car fragrance gift sets with a written card | Maison d’Or',
     description: `A Maison d’Or car fragrance in a gift box with gold ribbon and an ivory card carrying your message, ${formatPrice(setById('gift').price)}. ${FREE}`,
   };
   if (page === 'care') return {
@@ -47,8 +47,8 @@ export function metaFor({ page, param }) {
   };
   if (page === 'missing') return { path: null, title: `Page not found | ${BRAND}`, description: 'This page has moved or no longer exists.' };
   return {
-    path: '/', title: `${BRAND} | Luxury car fragrances, South Africa`,
-    description: `Luxury car fragrances from South Africa. Six scents in 8 ml glass hanging diffusers with a wooden cap, plus sets, gifts and refills. ${FREE}`,
+    path: '/', title: `${BRAND} | Luxury car fragrances & air fresheners, South Africa`,
+    description: `Luxury car perfume and air fresheners from South Africa: six scents in 8 ml glass hanging diffusers. Christmas Gift Set ${formatPrice(setById('xmas').price)}. ${FREE}`,
   };
 }
 
