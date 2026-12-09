@@ -136,6 +136,10 @@ export const SETS = [
   img: img(`set-${s.id === 'b2g1' ? 'discovery' : s.id}`), img960: img(`set-${s.id === 'b2g1' ? 'discovery' : s.id}-960`),   // the buy-2-get-1 photo is the builder's empty cloth, so its tile shows three
 }));
 export const setById = (id) => SETS.find((s) => s.id === id);
+
+/* Offers paused over Christmas so the Christmas Gift Set leads; they come back by themselves on 26 December. */
+const PAUSED_UNTIL = new Date('2026-12-26T00:00:00+02:00');
+export const isPaused = (id) => ['duo', 'b2g1'].includes(id) && new Date() < PAUSED_UNTIL;
 export const DISCOVERY = { him: ['noir', 'bleu', 'intense'], her: ['belle', 'liberte', 'rouge'] };
 
 export const MIRROR_LOOP = loop('mirror');

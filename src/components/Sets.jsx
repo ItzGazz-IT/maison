@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { DISCOVERY, PAIRS, SCENTS, bagItem, formatPrice, scentById, setById } from '../data/site.js';
+import { DISCOVERY, PAIRS, SCENTS, bagItem, formatPrice, isPaused, scentById, setById } from '../data/site.js';
 import { href } from '../router.js';
 import { useStore } from '../store.jsx';
 import Reveal from './Reveal.jsx';
@@ -72,7 +72,23 @@ export function CarKitTile({ big, delay }) {
   );
 }
 
-export function DuoTile({ big, delay, first }) {
+/* The Christmas Gift Set as a tile; it stands in for the offers paused over Christmas. */
+export function ChristmasTile({ big, delay }) {
+  const set = setById('xmas');
+  const to = `${href.home}#christmas`;
+  return (
+    <Tile set={set} big={big} delay={delay} tag="Christmas" to={to}>
+      <p>{set.desc}</p>
+      <a className={big ? 'btn' : 'text-link light'} href={to}>Choose your scents {big ? <Price set={set} /> : `· ${formatPrice(set.price)}`}</a>
+    </Tile>
+  );
+}
+
+export function DuoTile(props) {
+  return isPaused('duo') ? <ChristmasTile big={props.big} delay={props.delay} /> : <DuoTileLive {...props} />;
+}
+
+function DuoTileLive({ big, delay, first }) {
   const store = useStore();
   const scent = scentById(first) || store.scent, add = store.add;
   const set = setById('duo');
@@ -163,6 +179,7 @@ export function GiftTile({ big, delay }) {
 
 /* Buy 2, get 1 free is built on its own cloth (SetBuilder); this tile points to it. */
 export function OfferTile({ big, delay }) {
+  if (isPaused('b2g1')) return <ChristmasTile big={big} delay={delay} />;
   const set = setById('b2g1');
   return (
     <Tile set={set} big={big} delay={delay} tag="Limited time" to={href.shop('sets')}>

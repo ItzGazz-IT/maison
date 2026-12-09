@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { DIFFUSER_PRICE, SCENTS, bagItem, formatPrice, setById } from '../data/site.js';
+import { DIFFUSER_PRICE, SCENTS, bagItem, formatPrice, isPaused, setById } from '../data/site.js';
 import { useStore } from '../store.jsx';
 import Reveal from './Reveal.jsx';
 
@@ -17,7 +17,12 @@ const SLOTS = {
 };
 
 /* Buy 2, Get 1 Free: tap three fragrances, each is set down on the cloth, and the third is on us. */
+/* Paused over Christmas so the Christmas Gift Set leads; back on 26 December. */
 export default function SetBuilder() {
+  return isPaused('b2g1') ? null : <SetBuilderLive />;
+}
+
+function SetBuilderLive() {
   const { add, scent, picked: chosen } = useStore();
   // once the visitor has a scent, it starts on the cloth for them
   const [picked, setPicked] = useState(() => (chosen ? [{ uid: -1, id: scent.id }] : []));  // [{ uid, id }]
