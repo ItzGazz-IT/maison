@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { formatPrice, setById } from '../data/site.js';
-import { href } from '../router.js';
+import { href, navigate } from '../router.js';
+import { scrollToId } from '../hooks/useSmoothScroll.js';
 
 const IMG = new URL('../assets/xmas-popup.webp', import.meta.url).href;
 const KEY = 'md-xmas-popup';                       // remembers a close for a few days, per browser
@@ -43,6 +44,13 @@ export default function ChristmasPopup({ page }) {
   }, [page]);   // eslint-disable-line react-hooks/exhaustive-deps
 
   const close = () => { store.set(); setOpen(false); };
+  // to the Christmas section on the home page: scroll if we are there, otherwise go there first
+  const go = (e) => {
+    e.preventDefault(); e.stopPropagation(); close();
+    if (window.location.pathname === href.home && document.getElementById('christmas')) {
+      window.history.replaceState(null, '', `${href.home}#christmas`); scrollToId('christmas');
+    } else navigate(`${href.home}#christmas`);
+  };
 
   useEffect(() => {
     if (!open) return undefined;
@@ -68,7 +76,7 @@ export default function ChristmasPopup({ page }) {
             <li><b>23 Dec</b> Order by for East Rand hand delivery</li>
           </ul>
           <div className="xpop-ctas">
-            <a className="btn" href={`${href.home}#christmas`} onClick={close}>Choose your scents</a>
+            <a className="btn" href={`${href.home}#christmas`} onClick={go}>Choose your scents</a>
             <button className="text-link light" onClick={close}>Not now</button>
           </div>
         </div>
