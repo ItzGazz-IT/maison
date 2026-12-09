@@ -38,8 +38,8 @@ export function metaFor({ page, param }) {
     return { path: k === 'all' ? '/shop/' : `/shop/${k}/`, title: `${SHOP_FILTERS[k][0]} | Maison d’Or`, description: SHOP_FILTERS[k][1] };
   }
   if (page === 'gift') return {
-    path: '/gift/', title: 'Signature Gift Set with a written card | Maison d’Or',
-    description: `A Maison d’Or car fragrance in a gift box with gold ribbon and an ivory card carrying your message, ${formatPrice(setById('gift').price)}. ${FREE}`,
+    path: '/gift/', title: 'Car Fragrance Gifts & Personalised Notes | Maison d’Or',
+    description: `Shop personalised car fragrance gifts, including two 8 ml diffusers of your choice and a handwritten note in the Christmas Gift Set for ${formatPrice(setById('xmas').price)}. ${FREE}`,
   };
   if (page === 'care') return {
     path: '/care/', title: 'How to use and refill your car diffuser | Maison d’Or',
