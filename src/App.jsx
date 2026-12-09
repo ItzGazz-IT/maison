@@ -12,6 +12,7 @@ import Anatomy from './components/Anatomy.jsx';
 import Ambience from './components/Ambience.jsx';
 import SetsTeaser from './components/SetsTeaser.jsx';
 import ChristmasTrio from './components/ChristmasTrio.jsx';
+import ChristmasPopup from './components/ChristmasPopup.jsx';
 import Story from './components/Story.jsx';
 import Footer from './components/Footer.jsx';
 import ScrollBottle from './components/ScrollBottle.jsx';
@@ -90,6 +91,7 @@ export default function App() {
       <ScrollBottle />
       <Ambience />
       <BagDrawer />
+      <ChristmasPopup page={view} />
     </StoreProvider>
   );
 }
