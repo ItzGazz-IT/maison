@@ -22,7 +22,7 @@ export const SHOP_SYNCED = !!SHOP.synced;
 const HANDLES = {
   diffuser: 'car-diffuser', refill: 'fragrance-refill', duo: 'mix-and-match-duo', discovery: 'discovery-set', six: 'complete-collection',
   gift: 'signature-gift-set', carkit: 'signature-car-kit', newcar: 'new-car-gift', b2g1: 'buy-2-get-1-free',
-  xmas: 'christmas-duo',
+  xmas: 'christmas-gift-set',
 };
 const ORDER = ['noir', 'bleu', 'intense', 'belle', 'liberte', 'rouge'];
 const NAMES = {};   // scent id -> name (the option value in Shopify), filled from the scent list below
@@ -125,7 +125,7 @@ export const SETS = [
     desc: 'NOIR 01 with a congratulations card, for dealerships and detailers handing over the keys.' },
   { id: 'gift',      name: 'Signature Gift Set',                price: 119.99, scent: 'noir',
     desc: 'NOIR 01 in a gift box with a fitted insert and an ivory scent card for your message.' },
-  { id: 'xmas',      name: 'The Christmas Duo',                 price: 179.99, pick: 2, tag: 'Christmas',
+  { id: 'xmas',      name: 'The Christmas Gift Set',            price: 179.99, pick: 2, tag: 'Christmas',
     desc: 'Two 8 ml diffusers of your choice, a black microfibre cloth and a note with your Christmas message.' },
   { id: 'b2g1',      name: 'Buy 2, Get 1 Free',                 price: 179.98, pick: 3, promo: true,
     desc: 'Three 8 ml diffusers for the price of two. Save R89.99. Limited time.' },

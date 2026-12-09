@@ -1072,22 +1072,19 @@ a.set-photo { display: block; }
 .xmas { position: relative; padding: clamp(90px, 11vw, 160px) 0; }
 .xmas::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(60% 50% at 30% 45%, rgba(201, 170, 112, .10), transparent 70%); }
 .xmas-in { display: grid; grid-template-columns: .95fr 1.05fr; gap: clamp(30px, 5vw, 80px); align-items: center; }
-.xmas-stage { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border: 1px solid var(--line); background: #0a0908; box-shadow: 0 50px 90px -50px #000, 0 0 0 1px rgba(201, 170, 112, .08); }
-.xmas-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: xmas-breathe 9s ease-in-out infinite alternate; }
-@keyframes xmas-breathe { to { transform: scale(1.035); filter: brightness(1.08); } }
-.xmas-twinkle { position: absolute; inset: 0 0 45% 0; pointer-events: none; mix-blend-mode: screen;
+.xmas-stage { position: relative; aspect-ratio: 1122 / 1010; overflow: hidden; border: 1px solid var(--line); background: #0a0908; box-shadow: 0 50px 90px -50px #000, 0 0 0 1px rgba(201, 170, 112, .08); --k: .5; }
+.xmas-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.xmas-layer { position: absolute; left: 0; top: 0; width: 1122px; height: 1010px; transform: scale(var(--k)); transform-origin: 0 0; pointer-events: none; }
+.xmas-card { position: absolute; left: 0; top: 0; transform-origin: 0 0; display: grid; align-content: center; justify-items: center; gap: 6px; padding: 10px 18px; text-align: center; }
+.xmas-msg { font-family: 'Allura', 'Cormorant Garamond', cursive; line-height: 1.05; color: #2a221c; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; text-shadow: 0 .5px 0 rgba(42, 34, 28, .25); }
+.xmas-msg span { animation: ink .7s ease-out both; }
+.xmas-from { font: italic 15px var(--serif); color: #5d4c3a; }
+.xmas-twinkle { position: absolute; inset: 0 0 55% 0; pointer-events: none; mix-blend-mode: screen;
   background:
-    radial-gradient(3px 3px at 18% 22%, #fff6dd, transparent), radial-gradient(2px 2px at 72% 14%, #ffe9b8, transparent),
-    radial-gradient(2px 2px at 44% 34%, #fff, transparent), radial-gradient(3px 3px at 86% 40%, #ffe2a6, transparent),
-    radial-gradient(2px 2px at 8% 48%, #fff3cf, transparent), radial-gradient(2px 2px at 60% 8%, #fff, transparent);
+    radial-gradient(3px 3px at 8% 12%, #fff6dd, transparent), radial-gradient(2px 2px at 88% 10%, #ffe9b8, transparent),
+    radial-gradient(2px 2px at 64% 6%, #fff, transparent), radial-gradient(3px 3px at 95% 40%, #ffe2a6, transparent);
   animation: xmas-twinkle 3.2s ease-in-out infinite alternate; }
 @keyframes xmas-twinkle { 0% { opacity: .25; } 50% { opacity: 1; } 100% { opacity: .4; } }
-.xmas-bottle { position: absolute; bottom: 30%; height: 37.3%; width: auto; transform: translateX(-50%); transform-origin: 50% 0;
-  filter: drop-shadow(0 18px 18px rgba(0, 0, 0, .7)) drop-shadow(0 0 26px color-mix(in srgb, var(--accent) 35%, transparent));
-    animation: xmas-drop 1.1s cubic-bezier(.3, .75, .3, 1) both; }
-.xmas-bottle.s0 { left: 36%; }
-.xmas-bottle.s1 { left: 64%; animation-delay: .1s; }
-@keyframes xmas-drop { from { opacity: 0; translate: 0 -40%; } 65% { opacity: 1; translate: 0 2%; } 82% { translate: 0 -.8%; } to { translate: 0 0; } }
 .xmas-copy .set-tag { font-size: 11px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
 .xmas-copy h2 { font-size: clamp(42px, 5vw, 76px); line-height: 1; margin: 14px 0 18px; }
 .xmas-copy .lede { color: var(--mute); max-width: 520px; }
@@ -1101,12 +1098,12 @@ a.set-photo { display: block; }
 }
 .xmas-form select:hover, .xmas-form select:focus { border-color: var(--gold); outline: none; }
 .xmas-form select option { color: var(--ivory); background: var(--char); }
-.xmas-note { margin-top: 14px; font-size: 14px; color: var(--mute); }
-.xmas-note b { color: var(--gold-hi); font-weight: 600; }
+.xmas-dates { list-style: none; margin: 18px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); display: grid; gap: 7px; font-size: 14px; color: var(--mute); }
+.xmas-dates b { display: inline-block; min-width: 128px; color: var(--gold-hi); font-weight: 600; }
 @media (max-width: 899px) {
   .xmas-in { grid-template-columns: 1fr; }
-  .xmas-stage { max-width: 520px; width: 100%; justify-self: center; }
+  .xmas-stage { width: 100%; }
 }
-@media (prefers-reduced-motion: reduce) { .xmas-bg, .xmas-twinkle, .xmas-bottle { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .xmas-twinkle, .xmas-msg span { animation: none; } }
 .gift-page .xmas { padding-top: calc(var(--nav-h) + clamp(50px, 7vw, 100px)); }
 .gift-page .xmas + .gift { padding-top: clamp(60px, 8vw, 120px); }
