@@ -633,6 +633,11 @@ body.lock .ambience { opacity: 0; pointer-events: none; }
 .foot-in { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; }
 .foot-brand { color: var(--gold); justify-self: start; }
 .foot-brand svg { width: 150px; height: auto; }
+.foot-brand > a { color: var(--gold); display: inline-block; }
+.foot-contact { font-style: normal; display: grid; gap: 4px; margin-top: 26px; }
+.foot-contact a { display: inline-block; padding: 4px 0; color: var(--mute); font-size: 14px; transition: color .3s; }
+.foot-contact a:first-child { color: var(--gold-hi); }
+.foot-contact a:hover { color: var(--ivory); }
 .footer h4 { font-size: 11.5px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
 .footer li a { display: inline-block; padding: 4px 0; color: var(--mute); transition: color .3s; }
 .footer li a:hover { color: var(--ivory); }

@@ -5,6 +5,13 @@
 // Your Shopify store, on its own address.
 export const STORE_URL = 'https://shop.maisondor.co.za';   // Shopify (checkout, accounts); the site itself is maisondor.co.za
 
+// How customers reach you (shown in the footer).
+export const CONTACT = {
+  email: 'hello@maisondor.co.za',
+  phone: '071 641 9488',
+  phoneIntl: '+27716419488',   // used for the tap-to-call and WhatsApp links
+};
+
 /*
   Products, variant IDs and prices come from Shopify: `npm run sync-shop` writes them to shop.json
   (see scripts/sync-shop.mjs). Each product's options are the scent names below, spelled the same.

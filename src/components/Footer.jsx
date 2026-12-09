@@ -1,4 +1,4 @@
-import { LINKS } from '../data/site.js';
+import { LINKS, CONTACT } from '../data/site.js';
 import Logo from './Logo.jsx';
 import { href } from '../router.js';
 import { SCENTS } from '../data/site.js';
@@ -14,7 +14,14 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="wrap foot-in">
-        <a href="/" className="foot-brand" aria-label="Maison d’Or, home"><Logo variant="stack" /></a>
+        <div className="foot-brand">
+          <a href="/" aria-label="Maison d’Or, home"><Logo variant="stack" /></a>
+          <address className="foot-contact">
+            <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+            <a href={`tel:${CONTACT.phoneIntl}`}>{CONTACT.phone}</a>
+            <a href={`https://wa.me/${CONTACT.phoneIntl.replace('+', '')}`} target="_blank" rel="noopener">WhatsApp us</a>
+          </address>
+        </div>
         {COLS.map(([h, links]) => (
           <nav key={h} aria-label={h}>
             <h4>{h}</h4>
