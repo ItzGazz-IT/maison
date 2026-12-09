@@ -77,7 +77,7 @@ export default function ChristmasTrio({ id = 'christmas' }) {
         <div className="xmas-copy">
           <Reveal as="span" className="set-tag">Christmas · Limited edition</Reveal>
           <Reveal as="h2" delay={40}>The Christmas <em>Gift Set</em></Reveal>
-          <Reveal as="p" delay={80} className="lede">Two fragrances of your choice, a black microfibre cloth for the dashboard and a note in your words. Type your message and see it on the card.</Reveal>
+          <Reveal as="p" delay={80} className="lede">Two fragrances of your choice, a black microfibre cloth and a note in your words, in a black gift box with gold ribbon. Type your message and see it on the card.</Reveal>
           <Reveal delay={140} className="gift-form xmas-form">
             {SLOTS.map((label, i) => (
               <div className="xmas-slot" key={label}>

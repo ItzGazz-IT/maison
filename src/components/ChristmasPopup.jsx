@@ -69,7 +69,7 @@ export default function ChristmasPopup({ page }) {
         <div className="xpop-copy">
           <span className="set-tag">Christmas · Limited edition</span>
           <h2 id="xpop-title">The Christmas <em>Gift Set</em></h2>
-          <p>Two fragrances of your choice, a black microfibre cloth and a note we write by hand in your words.</p>
+          <p>Two fragrances of your choice, a black microfibre cloth and a handwritten note, in a black gift box with gold ribbon.</p>
           <p className="xpop-price">{formatPrice(set.price)} <span>the price of two diffusers</span></p>
           <ul className="xmas-dates">
             <li><b>15 Dec</b> Order by for courier delivery before Christmas</li>
