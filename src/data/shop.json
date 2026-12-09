@@ -832,6 +832,462 @@
           "available": true
         }
       ]
+    },
+    "christmas-trio": {
+      "title": "The Christmas Trio",
+      "options": [
+        "Scents"
+      ],
+      "variants": [
+        {
+          "id": 68600864964828,
+          "options": [
+            "NOIR 01 + BELLE 04 + ROUGE 06"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600864997596,
+          "options": [
+            "NOIR 01 + NOIR 01 + NOIR 01"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600865030364,
+          "options": [
+            "NOIR 01 + NOIR 01 + BLEU 02"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600865063132,
+          "options": [
+            "NOIR 01 + NOIR 01 + INTENSE 03"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600865095900,
+          "options": [
+            "NOIR 01 + NOIR 01 + BELLE 04"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600865128668,
+          "options": [
+            "NOIR 01 + NOIR 01 + LIBERTÉ 05"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600865161436,
+          "options": [
+            "NOIR 01 + NOIR 01 + ROUGE 06"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600865194204,
+          "options": [
+            "NOIR 01 + BLEU 02 + BLEU 02"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600865226972,
+          "options": [
+            "NOIR 01 + BLEU 02 + INTENSE 03"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600865259740,
+          "options": [
+            "NOIR 01 + BLEU 02 + BELLE 04"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600865292508,
+          "options": [
+            "NOIR 01 + BLEU 02 + LIBERTÉ 05"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600865325276,
+          "options": [
+            "NOIR 01 + BLEU 02 + ROUGE 06"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600865358044,
+          "options": [
+            "NOIR 01 + INTENSE 03 + INTENSE 03"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600865390812,
+          "options": [
+            "NOIR 01 + INTENSE 03 + BELLE 04"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600865423580,
+          "options": [
+            "NOIR 01 + INTENSE 03 + LIBERTÉ 05"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600865456348,
+          "options": [
+            "NOIR 01 + INTENSE 03 + ROUGE 06"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600865489116,
+          "options": [
+            "NOIR 01 + BELLE 04 + BELLE 04"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600865521884,
+          "options": [
+            "NOIR 01 + BELLE 04 + LIBERTÉ 05"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600865554652,
+          "options": [
+            "NOIR 01 + LIBERTÉ 05 + LIBERTÉ 05"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600865587420,
+          "options": [
+            "NOIR 01 + LIBERTÉ 05 + ROUGE 06"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600865620188,
+          "options": [
+            "NOIR 01 + ROUGE 06 + ROUGE 06"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600865652956,
+          "options": [
+            "BLEU 02 + BLEU 02 + BLEU 02"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600865685724,
+          "options": [
+            "BLEU 02 + BLEU 02 + INTENSE 03"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600865718492,
+          "options": [
+            "BLEU 02 + BLEU 02 + BELLE 04"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600865751260,
+          "options": [
+            "BLEU 02 + BLEU 02 + LIBERTÉ 05"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600865784028,
+          "options": [
+            "BLEU 02 + BLEU 02 + ROUGE 06"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600865816796,
+          "options": [
+            "BLEU 02 + INTENSE 03 + INTENSE 03"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600865849564,
+          "options": [
+            "BLEU 02 + INTENSE 03 + BELLE 04"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600865882332,
+          "options": [
+            "BLEU 02 + INTENSE 03 + LIBERTÉ 05"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600865915100,
+          "options": [
+            "BLEU 02 + INTENSE 03 + ROUGE 06"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600865947868,
+          "options": [
+            "BLEU 02 + BELLE 04 + BELLE 04"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600865980636,
+          "options": [
+            "BLEU 02 + BELLE 04 + LIBERTÉ 05"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600866013404,
+          "options": [
+            "BLEU 02 + BELLE 04 + ROUGE 06"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600866046172,
+          "options": [
+            "BLEU 02 + LIBERTÉ 05 + LIBERTÉ 05"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600866078940,
+          "options": [
+            "BLEU 02 + LIBERTÉ 05 + ROUGE 06"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600866111708,
+          "options": [
+            "BLEU 02 + ROUGE 06 + ROUGE 06"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600866144476,
+          "options": [
+            "INTENSE 03 + INTENSE 03 + INTENSE 03"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600866177244,
+          "options": [
+            "INTENSE 03 + INTENSE 03 + BELLE 04"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600866210012,
+          "options": [
+            "INTENSE 03 + INTENSE 03 + LIBERTÉ 05"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600866242780,
+          "options": [
+            "INTENSE 03 + INTENSE 03 + ROUGE 06"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600866275548,
+          "options": [
+            "INTENSE 03 + BELLE 04 + BELLE 04"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600866308316,
+          "options": [
+            "INTENSE 03 + BELLE 04 + LIBERTÉ 05"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600866341084,
+          "options": [
+            "INTENSE 03 + BELLE 04 + ROUGE 06"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600866373852,
+          "options": [
+            "INTENSE 03 + LIBERTÉ 05 + LIBERTÉ 05"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600866406620,
+          "options": [
+            "INTENSE 03 + LIBERTÉ 05 + ROUGE 06"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600866439388,
+          "options": [
+            "INTENSE 03 + ROUGE 06 + ROUGE 06"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600866472156,
+          "options": [
+            "BELLE 04 + BELLE 04 + BELLE 04"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600866504924,
+          "options": [
+            "BELLE 04 + BELLE 04 + LIBERTÉ 05"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600866537692,
+          "options": [
+            "BELLE 04 + BELLE 04 + ROUGE 06"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600866570460,
+          "options": [
+            "BELLE 04 + LIBERTÉ 05 + LIBERTÉ 05"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600866603228,
+          "options": [
+            "BELLE 04 + LIBERTÉ 05 + ROUGE 06"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600866635996,
+          "options": [
+            "BELLE 04 + ROUGE 06 + ROUGE 06"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600866668764,
+          "options": [
+            "LIBERTÉ 05 + LIBERTÉ 05 + LIBERTÉ 05"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600866701532,
+          "options": [
+            "LIBERTÉ 05 + LIBERTÉ 05 + ROUGE 06"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600866734300,
+          "options": [
+            "LIBERTÉ 05 + ROUGE 06 + ROUGE 06"
+          ],
+          "price": 279.99,
+          "available": true
+        },
+        {
+          "id": 68600866767068,
+          "options": [
+            "ROUGE 06 + ROUGE 06 + ROUGE 06"
+          ],
+          "price": 279.99,
+          "available": true
+        }
+      ]
     }
   }
 }

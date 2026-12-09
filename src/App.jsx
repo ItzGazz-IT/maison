@@ -11,6 +11,7 @@ import Finder from './components/Finder.jsx';
 import Anatomy from './components/Anatomy.jsx';
 import Ambience from './components/Ambience.jsx';
 import SetsTeaser from './components/SetsTeaser.jsx';
+import ChristmasTrio from './components/ChristmasTrio.jsx';
 import Story from './components/Story.jsx';
 import Footer from './components/Footer.jsx';
 import ScrollBottle from './components/ScrollBottle.jsx';
@@ -40,6 +41,7 @@ function Home() {
   return (
     <>
       <Hero />
+      <ChristmasTrio />
       <Collection />
       <Finder />
       <Anatomy />
