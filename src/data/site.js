@@ -183,6 +183,9 @@ export const LINKS = {
   always the current one. Notes (gift messages) go on the order. If anything in the bag isn't on sale
   in Shopify yet, the store opens instead.
 */
+const campaignKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id'];
+const campaign = typeof window === 'undefined' ? new URLSearchParams() : new URLSearchParams(window.location.search);
+
 export function checkoutUrl(items) {
   const qty = new Map();
   for (const it of items) {
@@ -192,8 +195,13 @@ export function checkoutUrl(items) {
   }
   if (!qty.size) return LINKS.collection;
   const notes = items.filter((i) => i.note).map((i) => i.note);
-  const q = notes.length ? `?note=${encodeURIComponent(notes.join('\n'))}` : '';
-  return `${STORE_URL}/cart/${[...qty].map(([id, n]) => `${id}:${n}`).join(',')}${q}`;
+  const url = new URL(`${STORE_URL}/cart/${[...qty].map(([id, n]) => `${id}:${n}`).join(',')}`);
+  if (notes.length) url.searchParams.set('note', notes.join('\n'));
+  for (const key of campaignKeys) {
+    const value = campaign.get(key);
+    if (value && /^[\w.-]{1,120}$/.test(value)) url.searchParams.set(key, value);
+  }
+  return url.href;
 }
 
 /* A bag item for a product: kind (see HANDLES), pick (scent id, ids, or 'him' / 'her'), extra fields. */

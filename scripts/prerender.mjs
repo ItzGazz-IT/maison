@@ -142,6 +142,7 @@ for (const s of SCENTS) {
 }
 
 const gift = setById('gift');
+const christmasGift = setById('xmas');
 add({ page: 'gift' }, {
   image: asset(gift.img), imageAlt: 'The Maison d’Or Signature Gift Set with its ivory scent card', type: 'product', priority: '0.8',
   product: { price: gift.price },
@@ -149,7 +150,11 @@ add({ page: 'gift' }, {
     '@type': 'Product', '@id': `${SITE}/gift/#product`, name: gift.name, description: gift.desc, image: [abs(asset(gift.img))],
     brand: { '@type': 'Brand', name: BRAND }, category: 'Car air fresheners', offers: offer(gift.price, variantFor('gift')?.available, '/gift/'),
   }, crumbs(['Gifts', '/gift/'])],
-  body: page(`<h1>Giving it? Write the note.</h1>
+  body: page(`<h1>Car fragrance gift sets</h1>
+<h2>${esc(christmasGift.name)}</h2>
+<img src="${asset(christmasGift.img960)}" alt="Two car diffusers, a black microfibre cloth and a handwritten card in a gift box" loading="eager" />
+<p>${esc(christmasGift.desc)} ${esc(formatPrice(christmasGift.price))}.</p>
+<h2>${esc(gift.name)}</h2>
 <img src="${asset(gift.img960)}" alt="The Signature Gift Set: a diffuser in a gift box with gold ribbon and an ivory card" loading="eager" />
 <p>The ${esc(gift.name)}: ${esc(gift.desc)} Write your message and we print it on the card. ${esc(formatPrice(gift.price))}. ${esc(FREE)}</p>
 <h2>More to give</h2><ul>${live(['carkit', 'newcar', 'discovery']).map((x) => setCard(x)).join('')}</ul>`),
