@@ -173,7 +173,7 @@ add({ page: 'gift' }, {
     '@type': 'Product', '@id': `${SITE}/gift/#product`, name: gift.name, description: gift.desc, image: [abs(asset(gift.img))],
     brand: { '@type': 'Brand', name: BRAND }, category: 'Car air fresheners', offers: offer(gift.price, variantFor('gift')?.available, '/gift/'),
   }, crumbs(['Gifts', '/gift/']), ...(XMAS_LD ? [XMAS_LD] : [])],
-  body: page(`<h1>Giving it? Write the note.</h1>
+  body: page(`<h1>Car fragrance gift sets</h1>
 <img src="${asset(gift.img960)}" alt="The Signature Gift Set: a diffuser in a gift box with gold ribbon and an ivory card" loading="eager" />
 <p>The ${esc(gift.name)}: ${esc(gift.desc)} Write your message and we print it on the card. ${esc(formatPrice(gift.price))}. ${esc(FREE)}</p>
 ${XMAS_HTML}
