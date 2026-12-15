@@ -12,6 +12,12 @@ export const CONTACT = {
   phoneIntl: '+27716419488',   // used for the tap-to-call and WhatsApp links
 };
 
+/* Social profiles: shown in the footer and given to Google as the brand's official accounts. */
+export const SOCIAL = {
+  Instagram: 'https://www.instagram.com/maisondorfragrances/',
+  Facebook: 'https://www.facebook.com/1523239540867207',
+};
+
 /*
   Products, variant IDs and prices come from Shopify: `npm run sync-shop` writes them to shop.json
   (see scripts/sync-shop.mjs). Each product's options are the scent names below, spelled the same.
