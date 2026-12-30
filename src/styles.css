@@ -1168,3 +1168,24 @@ video.wax-hero-img { object-position: 72% 28%; transform: translate3d(calc(var(-
   .wax-line, .wax-rise, .wax-hero .eyebrow, .wax-badge, .wax-col-img.in img, .wax-scents img, .wax-scroll span { animation: none !important; }
   video.wax-hero-img { transform: none; }
 }
+
+/* Wax Appeal: the Gift Collection */
+.wax-gifts { padding: clamp(70px, 9vw, 130px) 0; border-bottom: 1px solid var(--line); }
+.wax-gift-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 24px); }
+.wax-gift { display: flex; flex-direction: column; border: 1px solid var(--line-gold); background: var(--ink); transition: border-color .4s var(--ease), transform .6s var(--ease); }
+.wax-gift:hover { border-color: rgba(201,170,112,.6); transform: translateY(-4px); }
+.wax-gift-img { overflow: hidden; aspect-ratio: 4 / 3; background: var(--char); }
+.wax-gift-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; transition: transform 1.2s var(--ease); }
+.wax-gift:hover .wax-gift-img img { transform: scale(1.06); }
+.wax-gift-body { padding: 22px 22px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.wax-gift-body h3 { font-size: clamp(24px, 2vw, 30px); line-height: 1.05; }
+.wax-gift-line { color: var(--mute); font-size: 14px; }
+.wax-gift-body ul { display: grid; gap: 4px; margin: 4px 0 6px; }
+.wax-gift-body ul li { font-size: 14px; color: var(--ivory); padding-left: 16px; position: relative; }
+.wax-gift-body ul li::before { content: ''; position: absolute; left: 0; top: .62em; width: 6px; height: 1px; background: var(--gold); }
+.wax-gift-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; }
+.wax-price { font: 400 30px/1 var(--serif); color: var(--gold-hi); }
+.wax-note { margin-top: 26px; color: var(--faint); font-size: 14px; }
+@media (max-width: 1100px) { .wax-gift-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .wax-gift-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .wax-gift, .wax-gift-img img { transition: none; } .wax-gift:hover { transform: none; } }

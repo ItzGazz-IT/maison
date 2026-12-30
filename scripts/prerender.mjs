@@ -21,7 +21,7 @@ const dist = join(root, 'dist');
 const vite = await createServer({ root, logLevel: 'error', server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { disabled: true } });
 const { SCENTS, SETS, PAIRS, DISCOVERY, FREE_DELIVERY, CONTACT, SOCIAL, formatPrice, formatRand, scentById, setById, variantFor } = await vite.ssrLoadModule('/src/data/site.js');
 const { SITE, BRAND, TAGLINE, SHOP_FILTERS, metaFor } = await vite.ssrLoadModule('/src/seo.js');
-const { WAX, WAX_COLLECTIONS, WAX_COUNT, waxOrder } = await vite.ssrLoadModule('/src/data/wax.js');
+const { WAX, WAX_COLLECTIONS, WAX_COUNT, WAX_GIFTS, WAX_BURNER_NOTE, waxOrder } = await vite.ssrLoadModule('/src/data/wax.js');
 await vite.close();
 
 // Built images carry a hash in their name (scent-pierre-AbC123xy.webp): find each one's published address.
@@ -192,10 +192,15 @@ add({ page: 'wax-appeal' }, {
       '@type': 'ListItem', position: i + 1,
       item: { '@type': 'Product', name: `${s.name} wax melts`, description: `${s.scent} scented wax melts, hand-poured and moulded as ${s.shape.toLowerCase()}.`, brand: { '@type': 'Brand', name: 'Wax Appeal by Heather' }, category: 'Wax melts', image: abs(asset(s.img)) },
     })),
-  }, crumbs(['Wax Appeal by Heather', '/wax-appeal/'])],
+  }, ...WAX_GIFTS.map((g) => ({
+    '@type': 'Product', '@id': `${SITE}/wax-appeal/#${g.id}`, name: `${g.name} · Wax Appeal by Heather`, description: `${g.line} Includes: ${g.includes.join(', ')}.`,
+    image: [abs(asset(g.img))], brand: { '@type': 'Brand', name: 'Wax Appeal by Heather' }, category: 'Wax melt gift sets',
+    offers: (({ shippingDetails, ...o }) => ({ ...o, url: `${SITE}/wax-appeal/#gifts` }))(offer(g.price, true, '/wax-appeal/')),   // Heather arranges delivery herself
+  })), crumbs(['Wax Appeal by Heather', '/wax-appeal/'])],
   body: page(`<p>A new addition to the house</p><h1>Wax Appeal by Heather</h1>
 <img src="${asset(WAX.hero960)}" alt="Heather’s ceramic wax burner glowing with a tealight, with rose, heart, star, shell and bow wax melts" loading="eager" />
 <p>Hand-poured scented wax melts in ${WAX_COUNT} signature scents and four collections. Each melt is moulded in the shape of its scent. ${esc(WAX.tagline)}</p>
+<h2>The Gift Collection</h2><ul>${WAX_GIFTS.map((g) => `<li><img src="${asset(g.img800)}" alt="${esc(g.name)}: ${esc(g.includes.join(', ').toLowerCase())}" loading="lazy" /><h3>${esc(g.name)}: R${g.price}</h3><p>${esc(g.line)} Includes: ${esc(g.includes.join(', '))}.</p></li>`).join('')}</ul><p>${esc(WAX_BURNER_NOTE)}</p>
 ${WAX_COLLECTIONS.map((c) => `<h2>${esc(c.name)}</h2><p>${esc(c.line)}</p>
 <img src="${asset(c.img800)}" alt="${esc(c.name)} wax melts" loading="lazy" />
 <ul class="plain">${c.scents.map((s) => `<li><strong>${esc(s.name)}</strong>: ${esc(s.scent)}, shaped as ${esc(s.shape.toLowerCase())}</li>`).join('')}</ul>`).join('')}

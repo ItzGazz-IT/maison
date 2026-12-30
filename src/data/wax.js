@@ -43,6 +43,15 @@ export const WAX_COLLECTIONS = RAW.map(([id, name, line, scents]) => ({
   scents: scents.map(([n, scent, shape]) => ({ id: slug(n), name: n, scent, shape, img: img(`wax-melt-${slug(n)}`) })),
 }));
 
+/* The Gift Collection: Heather's gift sets and refills, ordered on WhatsApp. Ceramic burners may differ with availability. */
+export const WAX_GIFTS = [
+  ['the-little-melt', 'The Little Melt', 90, ['Ceramic burner', '3 wax melts', '2 tealights'], 'A first taste of Wax Appeal, boxed to give.'],
+  ['the-scent-affair', 'The Scent Affair', 140, ['Ceramic burner', '6 wax melts', '4 tealights'], 'Twice the melts, for someone who likes to change the mood.'],
+  ['the-ultimate-appeal', 'The Ultimate Appeal', 190, ['Ceramic burner', '10 wax melts', '6 tealights'], 'The full indulgence: a burner and ten melts to work through.'],
+  ['melt-me-again', 'Melt Me Again', 50, ['6 assorted refill melts', 'No burner'], 'Refills for the burner you already love.'],
+].map(([id, name, price, includes, line]) => ({ id, name, price, includes, line, img: img(`wax-gift-${id}`), img800: img(`wax-gift-${id}-800`) }));
+export const WAX_BURNER_NOTE = 'Ceramic burners may differ depending on availability.';
+
 export const WAX_COUNT = WAX_COLLECTIONS.reduce((n, c) => n + c.scents.length, 0);
 
 /* A WhatsApp link with the order already written, for one scent or in general. */

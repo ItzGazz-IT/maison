@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import Reveal from '../components/Reveal.jsx';
 import { useInView } from '../hooks/useInView.js';
 import { prefersReducedMotion } from '../hooks/useSmoothScroll.js';
-import { WAX, WAX_COLLECTIONS, WAX_COUNT, WAX_FLOAT, waxOrder } from '../data/wax.js';
+import { WAX, WAX_BURNER_NOTE, WAX_COLLECTIONS, WAX_COUNT, WAX_FLOAT, WAX_GIFTS, waxOrder } from '../data/wax.js';
+import { formatRand } from '../data/site.js';
 
 const STEPS = [
   ['Choose a shape', 'Place one or two melts in the dish of a wax melt burner. A rose, a star or a little bear is plenty for a room.'],
@@ -55,11 +56,11 @@ function WaxHero() {
         <h1><span className="wax-line">Wax Appeal</span><br /><em className="wax-line d2">by Heather.</em></h1>
         <p className="lede wax-rise">Hand-poured wax melts in {WAX_COUNT} signature scents and four collections. Each one is moulded in the shape of its scent: roses, berries, little clouds and stars.</p>
         <div className="wax-ctas wax-rise d2">
-          <a className="btn" href="#collections">Explore the collections</a>
+          <a className="btn" href="#gifts">Shop the gift sets</a>
           <a className="text-link light" href={waxOrder()}>Order on WhatsApp</a>
         </div>
       </div>
-      <a className="wax-scroll" href="#collections" aria-label="Scroll to the collections"><span /></a>
+      <a className="wax-scroll" href="#gifts" aria-label="Scroll to the collections"><span /></a>
     </section>
   );
 }
@@ -88,6 +89,38 @@ export default function WaxAppealPage() {
         <Reveal><Count to={WAX_COUNT} /><span>signature scents</span></Reveal>
         <Reveal delay={80}><Count to={4} /><span>collections</span></Reveal>
         <Reveal delay={160}><b>By hand</b><span>poured in small batches by Heather</span></Reveal>
+      </section>
+
+      <section className="wax-gifts" id="gifts">
+        <div className="wrap">
+          <header className="shop-block-head">
+            <div>
+              <Reveal as="p" className="eyebrow">The Gift Collection</Reveal>
+              <Reveal as="h2" delay={60}>Ready to <em>give</em></Reveal>
+            </div>
+            <Reveal as="p" delay={120} className="lede">A ceramic burner, Heather’s melts and tealights, boxed in black with the gold seal. Or refills for the burner you already have.</Reveal>
+          </header>
+          <ul className="wax-gift-grid">
+            {WAX_GIFTS.map((g, i) => (
+              <Reveal as="li" key={g.id} delay={(i % 4) * 80} className="wax-gift">
+                <div className="wax-gift-img">
+                  <img src={g.img800} srcSet={`${g.img800} 800w, ${g.img} 1600w`} sizes="(max-width: 899px) 100vw, 25vw"
+                    alt={`${g.name}: ${g.includes.join(', ').toLowerCase()}`} loading="lazy" />
+                </div>
+                <div className="wax-gift-body">
+                  <h3 className="serif">{g.name}</h3>
+                  <p className="wax-gift-line">{g.line}</p>
+                  <ul>{g.includes.map((x) => <li key={x}>{x}</li>)}</ul>
+                  <div className="wax-gift-foot">
+                    <span className="wax-price">{formatRand(g.price)}</span>
+                    <a className="wax-order" href={waxOrder(g.name)} aria-label={`Order ${g.name} on WhatsApp`}>Order</a>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </ul>
+          <p className="wax-note">{WAX_BURNER_NOTE} Choose your scents from the collections below when you order.</p>
+        </div>
       </section>
 
       <div id="collections">

@@ -48,7 +48,7 @@ export function metaFor({ page, param }) {
   };
   if (page === 'wax-appeal') return {
     path: '/wax-appeal/', title: 'Wax Appeal by Heather · Hand-poured scented wax melts | Maison d’Or',
-    description: `Hand-poured scented wax melts in ${WAX_COUNT} signature scents and four collections: Romance, Fruity, Sweet Indulgence and Fresh Escape. Rose, strawberry, vanilla ice cream, ocean and more, moulded in the shape of each scent. Order on WhatsApp.`,
+    description: `Hand-poured scented wax melts in ${WAX_COUNT} signature scents, and gift sets with a ceramic burner from R90 (refills R50). Romance, Fruity, Sweet Indulgence and Fresh Escape collections, each melt moulded in the shape of its scent. Order on WhatsApp.`,
   };
   if (page === 'missing') return { path: null, title: `Page not found | ${BRAND}`, description: 'This page has moved or no longer exists.' };
   return {
