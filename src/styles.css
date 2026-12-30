@@ -1175,7 +1175,7 @@ video.wax-hero-img { object-position: 72% 28%; transform: translate3d(calc(var(-
 .wax-gift { display: flex; flex-direction: column; border: 1px solid var(--line-gold); background: var(--ink); transition: border-color .4s var(--ease), transform .6s var(--ease); }
 .wax-gift:hover { border-color: rgba(201,170,112,.6); transform: translateY(-4px); }
 .wax-gift-img { overflow: hidden; aspect-ratio: 4 / 3; background: var(--char); }
-.wax-gift-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; transition: transform 1.2s var(--ease); }
+.wax-gift-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transition: transform 1.2s var(--ease); }
 .wax-gift:hover .wax-gift-img img { transform: scale(1.06); }
 .wax-gift-body { padding: 22px 22px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
 .wax-gift-body h3 { font-size: clamp(24px, 2vw, 30px); line-height: 1.05; }
