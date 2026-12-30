@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Reveal from '../components/Reveal.jsx';
 import { useInView } from '../hooks/useInView.js';
-import { prefersReducedMotion } from '../hooks/useSmoothScroll.js';
-import { WAX, WAX_BURNER_NOTE, WAX_COLLECTIONS, WAX_COUNT, WAX_FLOAT, WAX_GIFTS, waxOrder } from '../data/wax.js';
+import { prefersReducedMotion, scrollToId } from '../hooks/useSmoothScroll.js';
+import { WAX, WAX_BURNER_NOTE, WAX_COLLECTIONS, WAX_COUNT, WAX_FLOAT, WAX_GIFTS, WAX_SCENTS, waxOrder, waxSetOrder } from '../data/wax.js';
 import { formatRand } from '../data/site.js';
 
 const STEPS = [
@@ -57,7 +57,7 @@ function WaxHero() {
         <p className="lede wax-rise">Hand-poured wax melts in {WAX_COUNT} signature scents and four collections. Each one is moulded in the shape of its scent: roses, berries, little clouds and stars.</p>
         <div className="wax-ctas wax-rise d2">
           <a className="btn" href="#gifts">Shop the gift sets</a>
-          <a className="text-link light" href={waxOrder()}>Order on WhatsApp</a>
+          <a className="text-link light" href="#build">Build your own set</a>
         </div>
       </div>
       <a className="wax-scroll" href="#gifts" aria-label="Scroll to the collections"><span /></a>
@@ -79,8 +79,117 @@ function Count({ to }) {
   return <b ref={ref}>{n}</b>;
 }
 
+/* Build your set: pick the set, then tap scents to fill it (doubles allowed), or leave it to Heather. */
+function Builder({ set, setSet, picks, setPicks, assorted, setAssorted }) {
+  const total = Object.values(picks).reduce((a, b) => a + b, 0);
+  const left = set.melts - total;
+  const ready = assorted || left === 0;
+  const add = (id) => { if (left > 0) { setAssorted(false); setPicks({ ...picks, [id]: (picks[id] || 0) + 1 }); } };
+  const take = (id) => { const n = (picks[id] || 0) - 1; const p = { ...picks }; if (n > 0) p[id] = n; else delete p[id]; setPicks(p); };
+  const chosen = WAX_SCENTS.filter((s) => picks[s.id]);
+  return (
+    <section className="wax-build" id="build" aria-labelledby="wax-build-h">
+      <div className="wrap">
+        <header className="shop-block-head">
+          <div>
+            <Reveal as="p" className="eyebrow">Build your set</Reveal>
+            <Reveal as="h2" delay={60} id="wax-build-h">Choose your <em>scents</em></Reveal>
+          </div>
+          <Reveal as="p" delay={120} className="lede">Pick a set, then tap the scents you want. Doubles are welcome. Not sure? Leave it to Heather.</Reveal>
+        </header>
+
+        <div className="wax-build-sets" role="radiogroup" aria-label="Choose a set">
+          {WAX_GIFTS.map((g) => (
+            <button key={g.id} type="button" role="radio" aria-checked={g.id === set.id} className={`wax-set-pick ${g.id === set.id ? 'on' : ''}`} onClick={() => setSet(g.id)}>
+              <img src={g.img800} alt="" />
+              <span className="n serif">{g.name}</span>
+              <span className="m">{g.melts} melts · R{g.price}</span>
+            </button>
+          ))}
+        </div>
+
+        <div className="wax-build-main">
+          <div className="wax-build-grid">
+            {WAX_COLLECTIONS.map((c) => (
+              <div key={c.id} className="wax-build-col">
+                <p className="eyebrow">{c.name.replace('The ', '').replace(' Collection', '')}</p>
+                <ul>
+                  {c.scents.map((sc) => {
+                    const n = picks[sc.id] || 0;
+                    return (
+                      <li key={sc.id} className={n ? 'on' : ''}>
+                        <button type="button" className="wax-chip" onClick={() => add(sc.id)} disabled={left === 0 && !n} aria-label={`Add ${sc.name}`}>
+                          <img src={sc.img} alt="" width="44" height="44" />
+                          <span><b>{sc.name}</b><i>{sc.scent}</i></span>
+                        </button>
+                        {n > 0 && (
+                          <span className="wax-step">
+                            <button type="button" onClick={() => take(sc.id)} aria-label={`One less ${sc.name}`}>−</button>
+                            <output aria-live="polite">{n}</output>
+                            <button type="button" onClick={() => add(sc.id)} disabled={left === 0} aria-label={`One more ${sc.name}`}>+</button>
+                          </span>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          <aside className="wax-summary" aria-live="polite">
+            <p className="eyebrow">Your set</p>
+            <h3 className="serif">{set.name}</h3>
+            <p className="wax-sum-price">R{set.price}</p>
+            <div className="wax-slots" aria-hidden="true">
+              {Array.from({ length: set.melts }, (_, i) => {
+                const flat = chosen.flatMap((sc) => Array(picks[sc.id]).fill(sc));
+                const sc = flat[i];
+                return <span key={i} className={sc ? 'full' : ''}>{sc && <img src={sc.img} alt="" />}</span>;
+              })}
+            </div>
+            <p className="wax-count">{assorted ? 'Heather will choose your melts' : left > 0 ? `${total} of ${set.melts} chosen · ${left} to go` : 'All melts chosen'}</p>
+            {chosen.length > 0 && !assorted && <ul className="wax-chosen">{chosen.map((sc) => <li key={sc.id}>{picks[sc.id]}× {sc.name}</li>)}</ul>}
+            <label className="wax-assorted">
+              <input type="checkbox" checked={assorted} onChange={(e) => { setAssorted(e.target.checked); if (e.target.checked) setPicks({}); }} />
+              <span>Let Heather choose (assorted)</span>
+            </label>
+            <a className={`btn ${ready ? '' : 'off'}`} href={ready ? waxSetOrder(set, picks, assorted) : undefined} aria-disabled={!ready}
+               onClick={(e) => { if (!ready) e.preventDefault(); }}>Order on WhatsApp</a>
+            {!ready && <p className="wax-hint">Choose {left} more, or let Heather choose.</p>}
+            {(total > 0) && <button type="button" className="wax-clear" onClick={() => setPicks({})}>Clear scents</button>}
+          </aside>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* Wax Appeal by Heather: hand-poured wax melts in four collections, ordered on WhatsApp. */
 export default function WaxAppealPage() {
+  const [setId, setSetId] = useState('the-little-melt');
+  const [picks, setPicks] = useState({});
+  const [assorted, setAssorted] = useState(false);
+  const set = WAX_GIFTS.find((g) => g.id === setId);
+  const total = Object.values(picks).reduce((a, b) => a + b, 0);
+  const [buildRef, buildInView] = useInView({ live: true, margin: '0px' });
+  const [touched, setTouched] = useState(false);
+
+  // a smaller set keeps only as many melts as fit
+  const chooseSet = (id) => {
+    const g = WAX_GIFTS.find((x) => x.id === id); setSetId(id);
+    let room = g.melts; const p = {};
+    for (const sc of WAX_SCENTS) { const n = Math.min(picks[sc.id] || 0, room); if (n) { p[sc.id] = n; room -= n; } }
+    setPicks(p);
+  };
+  const pickSet = (id) => { chooseSet(id); setTouched(true); scrollToId('build'); };
+  const addScent = (id) => {
+    setTouched(true); setAssorted(false);
+    if (total >= set.melts) { scrollToId('build'); return; }
+    setPicks({ ...picks, [id]: (picks[id] || 0) + 1 });
+  };
+  const bar = useMemo(() => touched && !buildInView, [touched, buildInView]);
+
   return (
     <div className="wax-page">
       <WaxHero />
@@ -113,13 +222,13 @@ export default function WaxAppealPage() {
                   <ul>{g.includes.map((x) => <li key={x}>{x}</li>)}</ul>
                   <div className="wax-gift-foot">
                     <span className="wax-price">{formatRand(g.price)}</span>
-                    <a className="wax-order" href={waxOrder(g.name)} aria-label={`Order ${g.name} on WhatsApp`}>Order</a>
+                    <button type="button" className="wax-order" onClick={() => pickSet(g.id)} aria-label={`Choose scents for ${g.name}`}>Choose scents</button>
                   </div>
                 </div>
               </Reveal>
             ))}
           </ul>
-          <p className="wax-note">{WAX_BURNER_NOTE} Choose your scents from the collections below when you order.</p>
+          <p className="wax-note">{WAX_BURNER_NOTE} Choose your scents below, or let Heather choose.</p>
         </div>
       </section>
 
@@ -143,7 +252,9 @@ export default function WaxAppealPage() {
                         <h3 className="serif">{s.name}</h3>
                         <p>{s.scent} · shaped as {s.shape.toLowerCase()}</p>
                       </div>
-                      <a className="wax-order" href={waxOrder(s.name)} aria-label={`Order ${s.name} on WhatsApp`}>Order</a>
+                      <button type="button" className={`wax-order ${picks[s.id] ? 'added' : ''}`} onClick={() => addScent(s.id)} aria-label={`Add ${s.name} to your set`}>
+                        {picks[s.id] ? `Added · ${picks[s.id]}` : 'Add'}
+                      </button>
                     </Reveal>
                   ))}
                 </ul>
@@ -151,6 +262,16 @@ export default function WaxAppealPage() {
             </div>
           </section>
         ))}
+      </div>
+
+      <div ref={buildRef}>
+        <Builder set={set} setSet={chooseSet} picks={picks} setPicks={(p) => { setPicks(p); setTouched(true); }} assorted={assorted} setAssorted={setAssorted} />
+      </div>
+
+      <div className={`wax-bar ${bar ? 'show' : ''}`} aria-hidden={!bar}>
+        <span className="serif">{set.name}</span>
+        <span className="c">{assorted ? 'Heather’s choice' : `${total} of ${set.melts} melts`}</span>
+        <button type="button" className="btn" tabIndex={bar ? 0 : -1} onClick={() => scrollToId('build')}>Review your set</button>
       </div>
 
       <section className="wax-ritual">
@@ -176,8 +297,8 @@ export default function WaxAppealPage() {
         <div className="wrap">
           <Reveal><img className="wax-badge sm" src={WAX.logo} alt="" width="96" height="96" /></Reveal>
           <Reveal as="h2" delay={60}>A little heat. <em>A lot of personality.</em></Reveal>
-          <Reveal as="p" delay={120} className="lede">Tell Heather which scents you’d like and she’ll arrange your order and delivery.</Reveal>
-          <Reveal delay={180} className="sec-more"><a className="btn" href={waxOrder()}>Order on WhatsApp</a></Reveal>
+          <Reveal as="p" delay={120} className="lede">Choose a set and your scents, and Heather will arrange your order and delivery.</Reveal>
+          <Reveal delay={180} className="sec-more"><a className="btn" href="#build">Build your set</a> <a className="text-link light" href={waxOrder()}>Or just say hello on WhatsApp</a></Reveal>
         </div>
       </section>
     </div>
