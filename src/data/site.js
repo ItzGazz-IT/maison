@@ -28,6 +28,9 @@ export const SHOP_SYNCED = !!SHOP.synced;
 const HANDLES = {
   diffuser: 'car-diffuser', refill: 'fragrance-refill', duo: 'mix-and-match-duo', discovery: 'discovery-set', six: 'complete-collection',
   gift: 'signature-gift-set', carkit: 'signature-car-kit', newcar: 'new-car-gift', b2g1: 'buy-2-get-1-free',
+  // Wax Appeal by Heather: kind 'wax-<gift id>'
+  'wax-the-little-melt': 'wax-the-little-melt', 'wax-the-scent-affair': 'wax-the-scent-affair',
+  'wax-the-ultimate-appeal': 'wax-the-ultimate-appeal', 'wax-melt-me-again': 'wax-melt-me-again',
 };
 const ORDER = ['noir', 'bleu', 'intense', 'belle', 'liberte', 'rouge'];
 const NAMES = {};   // scent id -> name (the option value in Shopify), filled from the scent list below
@@ -194,7 +197,7 @@ export function checkoutUrl(items) {
     qty.set(v.id, (qty.get(v.id) || 0) + it.qty);
   }
   if (!qty.size) return LINKS.collection;
-  const notes = items.filter((i) => i.note).map((i) => i.note);
+  const notes = items.filter((i) => i.note).map((i) => (i.qty > 1 ? `${i.note} (×${i.qty})` : i.note));
   const url = new URL(`${STORE_URL}/cart/${[...qty].map(([id, n]) => `${id}:${n}`).join(',')}`);
   if (notes.length) url.searchParams.set('note', notes.join('\n'));
   for (const key of campaignKeys) {

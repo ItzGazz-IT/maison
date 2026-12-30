@@ -1,4 +1,4 @@
-import { CONTACT } from './site.js';
+import { CONTACT, variantFor } from './site.js';
 
 /*
   Wax Appeal by Heather: hand-poured wax melts, a new addition to the house.
@@ -68,4 +68,17 @@ export const waxSetOrder = (set, picks, assorted) => {
 export const waxOrder = (scent) => {
   const text = scent ? `Hi Heather, I’d like to order ${scent} wax melts from Wax Appeal.` : 'Hi Heather, I’d like to order Wax Appeal wax melts.';
   return `https://wa.me/${CONTACT.phoneIntl.replace('+', '')}?text=${encodeURIComponent(text)}`;
+};
+
+/* A bag item for a Wax Appeal set, paid at the Maison d’Or checkout. The scents travel in the order note. */
+export const waxBagItem = (set, picks, assorted) => {
+  const chosen = WAX_SCENTS.filter((s) => picks[s.id]).map((s) => `${picks[s.id]}× ${s.name}`);
+  const melts = assorted || !chosen.length ? 'Heather’s choice' : chosen.join(', ');
+  const kind = `wax-${set.id}`;
+  return {
+    key: `${kind}:${assorted ? 'assorted' : WAX_SCENTS.filter((s) => picks[s.id]).map((s) => `${s.id}${picks[s.id]}`).join('+')}`,
+    kind, name: `${set.name} · Wax Appeal`, detail: melts, img: set.img800 || set.img,
+    price: variantFor(kind)?.price ?? set.price,
+    note: `Wax Appeal · ${set.name}: ${melts}`,
+  };
 };

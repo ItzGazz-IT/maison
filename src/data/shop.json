@@ -832,6 +832,70 @@
           "available": true
         }
       ]
+    },
+    "wax-the-little-melt": {
+      "title": "The Little Melt",
+      "options": [
+        "Title"
+      ],
+      "variants": [
+        {
+          "id": 69193076965596,
+          "options": [
+            "Default Title"
+          ],
+          "price": 90,
+          "available": true
+        }
+      ]
+    },
+    "wax-the-scent-affair": {
+      "title": "The Scent Affair",
+      "options": [
+        "Title"
+      ],
+      "variants": [
+        {
+          "id": 69193077031132,
+          "options": [
+            "Default Title"
+          ],
+          "price": 140,
+          "available": true
+        }
+      ]
+    },
+    "wax-the-ultimate-appeal": {
+      "title": "The Ultimate Appeal",
+      "options": [
+        "Title"
+      ],
+      "variants": [
+        {
+          "id": 69193077096668,
+          "options": [
+            "Default Title"
+          ],
+          "price": 190,
+          "available": true
+        }
+      ]
+    },
+    "wax-melt-me-again": {
+      "title": "Melt Me Again",
+      "options": [
+        "Title"
+      ],
+      "variants": [
+        {
+          "id": 69193077162204,
+          "options": [
+            "Default Title"
+          ],
+          "price": 50,
+          "available": true
+        }
+      ]
     }
   }
 }

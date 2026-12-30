@@ -1253,3 +1253,5 @@ video.wax-hero-img { object-position: 72% 28%; transform: translate3d(calc(var(-
   .wax-set-pick .n { font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) { .wax-slots img { animation: none; } .wax-bar { transition: none; } }
+
+.wax-summary .text-link.wax-wa { display: block; margin-top: .7rem; text-align: center; font-size: .9rem; }

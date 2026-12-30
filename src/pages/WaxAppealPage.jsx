@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Reveal from '../components/Reveal.jsx';
 import { useInView } from '../hooks/useInView.js';
 import { prefersReducedMotion, scrollToId } from '../hooks/useSmoothScroll.js';
-import { WAX, WAX_BURNER_NOTE, WAX_COLLECTIONS, WAX_COUNT, WAX_FLOAT, WAX_GIFTS, WAX_SCENTS, waxOrder, waxSetOrder } from '../data/wax.js';
+import { WAX, WAX_BURNER_NOTE, WAX_COLLECTIONS, WAX_COUNT, WAX_FLOAT, WAX_GIFTS, WAX_SCENTS, waxBagItem, waxOrder, waxSetOrder } from '../data/wax.js';
+import { useStore } from '../store.jsx';
 import { formatRand } from '../data/site.js';
 
 const STEPS = [
@@ -81,6 +82,7 @@ function Count({ to }) {
 
 /* Build your set: pick the set, then tap scents to fill it (doubles allowed), or leave it to Heather. */
 function Builder({ set, setSet, picks, setPicks, assorted, setAssorted }) {
+  const { add: addToBag } = useStore();
   const total = Object.values(picks).reduce((a, b) => a + b, 0);
   const left = set.melts - total;
   const ready = assorted || left === 0;
@@ -154,8 +156,9 @@ function Builder({ set, setSet, picks, setPicks, assorted, setAssorted }) {
               <input type="checkbox" checked={assorted} onChange={(e) => { setAssorted(e.target.checked); if (e.target.checked) setPicks({}); }} />
               <span>Let Heather choose (assorted)</span>
             </label>
-            <a className={`btn ${ready ? '' : 'off'}`} href={ready ? waxSetOrder(set, picks, assorted) : undefined} aria-disabled={!ready}
-               onClick={(e) => { if (!ready) e.preventDefault(); }}>Order on WhatsApp</a>
+            <button type="button" className={`btn ${ready ? '' : 'off'}`} aria-disabled={!ready}
+               onClick={() => ready && addToBag(waxBagItem(set, picks, assorted))}>Add to bag · R{set.price}</button>
+            {ready && <a className="text-link wax-wa" href={waxSetOrder(set, picks, assorted)}>Or order on WhatsApp</a>}
             {!ready && <p className="wax-hint">Choose {left} more, or let Heather choose.</p>}
             {(total > 0) && <button type="button" className="wax-clear" onClick={() => setPicks({})}>Clear scents</button>}
           </aside>
@@ -165,7 +168,7 @@ function Builder({ set, setSet, picks, setPicks, assorted, setAssorted }) {
   );
 }
 
-/* Wax Appeal by Heather: hand-poured wax melts in four collections, ordered on WhatsApp. */
+/* Wax Appeal by Heather: hand-poured wax melts in four collections, paid at checkout or ordered on WhatsApp. */
 export default function WaxAppealPage() {
   const [setId, setSetId] = useState('the-little-melt');
   const [picks, setPicks] = useState({});

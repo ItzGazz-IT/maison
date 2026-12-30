@@ -195,7 +195,7 @@ add({ page: 'wax-appeal' }, {
   }, ...WAX_GIFTS.map((g) => ({
     '@type': 'Product', '@id': `${SITE}/wax-appeal/#${g.id}`, name: `${g.name} · Wax Appeal by Heather`, description: `${g.line} Includes: ${g.includes.join(', ')}.`,
     image: [abs(asset(g.img))], brand: { '@type': 'Brand', name: 'Wax Appeal by Heather' }, category: 'Wax melt gift sets',
-    offers: (({ shippingDetails, ...o }) => ({ ...o, url: `${SITE}/wax-appeal/#gifts` }))(offer(g.price, true, '/wax-appeal/')),   // Heather arranges delivery herself
+    offers: (({ shippingDetails, ...o }) => ({ ...o, url: `https://shop.maisondor.co.za/products/wax-${g.id}` }))(offer(g.price, true, '/wax-appeal/')),   // Heather arranges delivery herself
   })), crumbs(['Wax Appeal by Heather', '/wax-appeal/'])],
   body: page(`<p>A new addition to the house</p><h1>Wax Appeal by Heather</h1>
 <img src="${asset(WAX.hero960)}" alt="Heather’s ceramic wax burner glowing with a tealight, with rose, heart, star, shell and bow wax melts" loading="eager" />
