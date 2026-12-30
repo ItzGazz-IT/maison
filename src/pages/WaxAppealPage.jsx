@@ -170,6 +170,10 @@ function Builder({ set, setSet, picks, setPicks, assorted, setAssorted }) {
 
 /* Wax Appeal by Heather: hand-poured wax melts in four collections, paid at checkout or ordered on WhatsApp. */
 export default function WaxAppealPage() {
+  const { add: addToBag } = useStore();
+  /* One scent on its own: a Melt Me Again refill pack, all six melts in that scent. */
+  const REFILL = WAX_GIFTS.find((g) => g.id === 'melt-me-again');
+  const buySix = (id) => addToBag(waxBagItem(REFILL, { [id]: REFILL.melts }, false));
   const [setId, setSetId] = useState('the-little-melt');
   const [picks, setPicks] = useState({});
   const [assorted, setAssorted] = useState(false);
@@ -251,7 +255,7 @@ export default function WaxAppealPage() {
             <Reveal as="p" delay={120} className="lede">{WAX_SUMMER.line} Five citronella blends for long evenings on the stoep, with the mozzies kept at bay.</Reveal>
             <Reveal delay={180} className="wax-summer-cta">
               <button type="button" className="btn" onClick={summerSet}>Build a summer set · R140</button>
-              <a className="text-link light" href="#wax-summer">Meet the five scents</a>
+              <a className="text-link light" href="#wax-summer">Or buy any scent, 6 for R{REFILL.price}</a>
             </Reveal>
             <Reveal as="p" delay={220} className="wax-summer-small">One of each summer scent in The Scent Affair, with a burner and tealights. You choose the sixth melt.</Reveal>
           </div>
@@ -261,6 +265,7 @@ export default function WaxAppealPage() {
                 <img src={s.img} alt="" width="120" height="120" loading="lazy" style={{ animationDelay: `${-k * 1.1}s` }} />
                 <b className="serif">{s.name}</b>
                 <span>{s.scent}</span>
+                <button type="button" className="wax-six" onClick={() => buySix(s.id)} aria-label={`Buy 6 ${s.name} melts for R${REFILL.price}`}>6 for R{REFILL.price}</button>
               </Reveal>
             ))}
           </ul>
@@ -287,9 +292,14 @@ export default function WaxAppealPage() {
                         <h3 className="serif">{s.name}</h3>
                         <p>{s.scent} · shaped as {s.shape.toLowerCase()}</p>
                       </div>
-                      <button type="button" className={`wax-order ${picks[s.id] ? 'added' : ''}`} onClick={() => addScent(s.id)} aria-label={`Add ${s.name} to your set`}>
-                        {picks[s.id] ? `Added · ${picks[s.id]}` : 'Add'}
-                      </button>
+                      <span className="wax-buy">
+                        <button type="button" className={`wax-order ${picks[s.id] ? 'added' : ''}`} onClick={() => addScent(s.id)} aria-label={`Add ${s.name} to your set`}>
+                          {picks[s.id] ? `In set · ${picks[s.id]}` : 'Add to set'}
+                        </button>
+                        <button type="button" className="wax-six" onClick={() => buySix(s.id)} aria-label={`Buy 6 ${s.name} melts for R${REFILL.price}`}>
+                          6 for R{REFILL.price}
+                        </button>
+                      </span>
                     </Reveal>
                   ))}
                 </ul>
