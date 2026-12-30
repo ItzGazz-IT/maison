@@ -1260,8 +1260,8 @@ video.wax-hero-img { object-position: 72% 28%; transform: translate3d(calc(var(-
 .wax-new { display: inline-block; margin-left: 10px; padding: 3px 9px 2px; border-radius: 99px; background: linear-gradient(135deg, #F3B562, #E8875A); color: var(--obsidian); font-size: 10px; font-weight: 700; letter-spacing: .14em; vertical-align: 1px; }
 .wax-summer { position: relative; overflow: hidden; padding: clamp(80px, 10vw, 150px) 0; border-bottom: 1px solid var(--line); isolation: isolate;
   background: radial-gradient(120% 90% at 85% 15%, rgba(240,134,82,.28), transparent 55%), radial-gradient(90% 80% at 10% 100%, rgba(150,188,88,.14), transparent 60%), var(--ink); }
-.wax-summer-bg { position: absolute; inset: 0; z-index: -2; opacity: .22; }
-.wax-summer-bg img { width: 100%; height: 100%; object-fit: cover; filter: blur(2px) saturate(1.1); animation: wax-kenburns 24s ease-in-out infinite alternate; }
+.wax-summer-bg { position: absolute; inset: 0; z-index: -2; opacity: .1; }
+.wax-summer-bg img { width: 100%; height: 100%; object-fit: cover; filter: blur(8px) saturate(1.1); animation: wax-kenburns 24s ease-in-out infinite alternate; }
 .wax-summer-sun { position: absolute; z-index: -1; right: -8vw; top: -12vw; width: 42vw; aspect-ratio: 1; border-radius: 50%;
   background: radial-gradient(circle, rgba(255,196,120,.55), rgba(240,134,82,.18) 45%, transparent 70%); animation: wax-sun 6s ease-in-out infinite alternate; }
 @keyframes wax-sun { from { opacity: .7; transform: scale(.96); } to { opacity: 1; transform: scale(1.05); } }
