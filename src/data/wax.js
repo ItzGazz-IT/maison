@@ -13,7 +13,13 @@ export const WAX = {
   tagline: 'A little heat. A lot of personality.',
   logo: img('wax-appeal-logo'),
   hero: img('wax-hero'), hero960: img('wax-hero-960'),
+  // 8-second loop: the tealight flickers, the wax pool shimmers, scent rises (public/media, like the home page)
+  loop: { video: '/media/wax-plate', mobile: '/media/wax-m' },
 };
+
+/* The melts that float up through the opening, one of each collection's shapes. */
+export const WAX_FLOAT = ['rose-romance', 'cherry-kiss', 'lemon-stardust', 'strawberry-bliss', 'candy-clouds', 'ocean-escape',
+  'midnight-jasmine', 'bear-y-sweet', 'pure-elegance', 'blueberry-burst'].map((id) => img(`wax-melt-${id}`));
 
 const RAW = [
   ['romance', 'The Romance Collection', 'Soft florals and a sweet kiss of cherry, for slow evenings in.', [

@@ -1114,3 +1114,57 @@ a.set-photo { display: block; }
   .wax-col-in { grid-template-columns: 1fr; }
   .wax-col.flip .wax-col-img { order: 0; }
 }
+
+/* Wax Appeal: motion. The loop plays behind; melts float up; everything settles for reduced motion. */
+.wax-hero { --px: 0; --py: 0; }
+video.wax-hero-img { transform: translate3d(calc(var(--px) * -14px), calc(var(--py) * -10px), 0) scale(1.03); transition: transform .9s var(--ease); }
+.wax-float { position: absolute; inset: 0; pointer-events: none; overflow: hidden; transform: translate3d(calc(var(--px) * 26px), calc(var(--py) * 18px), 0); transition: transform 1.1s var(--ease); }
+.wax-float img { position: absolute; bottom: -90px; width: 46px; height: 46px; opacity: 0; filter: drop-shadow(0 8px 14px rgba(0,0,0,.6)); animation: wax-drift 22s linear infinite; }
+.wax-float .f0 { left: 6%;  width: 54px; height: 54px; animation-duration: 26s; animation-delay: -3s; }
+.wax-float .f1 { left: 18%; width: 34px; height: 34px; animation-duration: 19s; animation-delay: -11s; filter: blur(1.5px) drop-shadow(0 6px 10px rgba(0,0,0,.6)); }
+.wax-float .f2 { left: 31%; width: 40px; height: 40px; animation-duration: 24s; animation-delay: -17s; }
+.wax-float .f3 { left: 44%; width: 30px; height: 30px; animation-duration: 21s; animation-delay: -6s; filter: blur(2px); }
+.wax-float .f4 { left: 52%; width: 50px; height: 50px; animation-duration: 28s; animation-delay: -21s; }
+.wax-float .f5 { left: 63%; width: 38px; height: 38px; animation-duration: 23s; animation-delay: -9s; }
+.wax-float .f6 { left: 74%; width: 44px; height: 44px; animation-duration: 25s; animation-delay: -14s; filter: blur(1px) drop-shadow(0 6px 10px rgba(0,0,0,.6)); }
+.wax-float .f7 { left: 83%; width: 36px; height: 36px; animation-duration: 20s; animation-delay: -2s; }
+.wax-float .f8 { left: 91%; width: 48px; height: 48px; animation-duration: 27s; animation-delay: -19s; }
+.wax-float .f9 { left: 12%; width: 28px; height: 28px; animation-duration: 18s; animation-delay: -8s; filter: blur(2.5px); }
+@keyframes wax-drift {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+  10%  { opacity: .75; }
+  50%  { transform: translate3d(26px, -55vh, 0) rotate(160deg); }
+  85%  { opacity: .55; }
+  100% { transform: translate3d(-18px, calc(-100vh - 180px), 0) rotate(320deg); opacity: 0; }
+}
+.wax-line { display: inline-block; animation: wax-up 1.2s var(--ease) both; }
+.wax-line.d2 { animation-delay: .18s; }
+.wax-rise { animation: wax-up 1.2s .36s var(--ease) both; }
+.wax-rise.d2 { animation-delay: .5s; }
+.wax-hero .eyebrow { animation: wax-up 1s .05s var(--ease) both; }
+.wax-badge { animation: wax-badge 1.4s var(--ease) both, wax-glow 4.5s 1.4s ease-in-out infinite alternate; }
+@keyframes wax-up { from { opacity: 0; transform: translateY(34px); } }
+@keyframes wax-badge { from { opacity: 0; transform: scale(.82) rotate(-12deg); } }
+@keyframes wax-glow { to { box-shadow: 0 0 0 1px rgba(201,170,112,.5), 0 0 46px -6px rgba(201,170,112,.45), 0 20px 50px -20px rgba(0,0,0,.8); } }
+.wax-scroll { position: absolute; left: 50%; bottom: 22px; width: 26px; height: 42px; margin-left: -13px; border: 1px solid var(--line-gold); border-radius: 14px; z-index: 2; }
+.wax-scroll span { position: absolute; left: 50%; top: 8px; width: 3px; height: 8px; margin-left: -1.5px; border-radius: 2px; background: var(--gold); animation: wax-scroll 2s ease-in-out infinite; }
+@keyframes wax-scroll { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(16px); } }
+
+.wax-col-img.in img { animation: wax-kenburns 22s ease-in-out infinite alternate; }
+.wax-col.flip .wax-col-img.in img { animation-direction: alternate-reverse; }
+@keyframes wax-kenburns { from { transform: scale(1.02) translate3d(-1%, 0, 0); } to { transform: scale(1.1) translate3d(1.5%, -1%, 0); } }
+.wax-scents img { animation: wax-bob 3.6s ease-in-out infinite alternate; transition: transform .6s var(--ease); }
+@keyframes wax-bob { from { transform: translateY(-3px) rotate(-4deg); } to { transform: translateY(3px) rotate(4deg); } }
+.wax-scents li:hover img { animation-play-state: paused; transform: scale(1.18) rotate(18deg); }
+.wax-scents li { transition: background .4s var(--ease), padding .4s var(--ease); }
+.wax-scents li:hover { background: linear-gradient(90deg, rgba(201,170,112,.07), transparent 70%); }
+
+@media (max-width: 899px) {
+  .wax-float img { width: 34px !important; height: 34px !important; }
+  .wax-scroll { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wax-float, .wax-scroll { display: none; }
+  .wax-line, .wax-rise, .wax-hero .eyebrow, .wax-badge, .wax-col-img.in img, .wax-scents img, .wax-scroll span { animation: none !important; }
+  video.wax-hero-img { transform: none; }
+}
