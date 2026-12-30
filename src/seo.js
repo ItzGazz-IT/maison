@@ -1,3 +1,4 @@
+import { WAX_COUNT } from './data/wax.js';
 import { FREE_DELIVERY, SCENTS, formatPrice, formatRand, scentById, setById } from './data/site.js';
 
 /*
@@ -20,7 +21,7 @@ export const SHOP_FILTERS = {
   him:        ['Car fragrances for him', 'NOIR 01, BLEU 02 and INTENSE 03: oud and leather, grapefruit and cedar, bergamot and pepper. Luxury 8 ml car diffusers.'],
   her:        ['Car fragrances for her', 'BELLE 04, LIBERTÉ 05 and ROUGE 06: pear and vanilla, lavender and musk, saffron and amberwood. Luxury 8 ml car diffusers.'],
   sets:       ['Car fragrance sets and offers', `Mix & Match Duo, Discovery Sets, the Complete Six-Fragrance Collection and Buy 2, Get 1 Free. ${FREE}`],
-  gifts:      ['Car fragrance gifts for drivers', `Gifts for anyone who drives: the Christmas Gift Set (${formatPrice(setById('xmas').price)}), the Signature Gift Set with a written card, the Car Kit and the New-Car Gift. ${FREE}`],
+  gifts:      ['Car fragrance gifts for drivers', `Gifts for anyone who drives: the Signature Gift Set with a written card, the Car Kit, the New-Car Gift and the Discovery Sets. ${FREE}`],
   refills:    ['Car diffuser refills', `8 ml fragrance oil refills for your Maison d’Or diffuser, in all six scents, ${formatPrice(setById('refill').price)} each. ${FREE}`],
 };
 
@@ -39,16 +40,20 @@ export function metaFor({ page, param }) {
   }
   if (page === 'gift') return {
     path: '/gift/', title: 'Car Fragrance Gifts & Personalised Notes | Maison d’Or',
-    description: `Shop personalised car fragrance gifts, including two 8 ml diffusers of your choice and a handwritten note in the Christmas Gift Set for ${formatPrice(setById('xmas').price)}. ${FREE}`,
+    description: `Personalised car fragrance gifts: the Signature Gift Set with your message on an ivory card (${formatPrice(setById('gift').price)}), the Car Kit and the New-Car Gift. ${FREE}`,
   };
   if (page === 'care') return {
     path: '/care/', title: 'How to use and refill your car diffuser | Maison d’Or',
     description: 'Hang it, tip it to wet the wooden cap, and refill it when it runs low. How to get the most from your Maison d’Or car diffuser.',
   };
+  if (page === 'wax-appeal') return {
+    path: '/wax-appeal/', title: 'Wax Appeal by Heather · Hand-poured scented wax melts | Maison d’Or',
+    description: `Hand-poured scented wax melts in ${WAX_COUNT} signature scents and four collections: Romance, Fruity, Sweet Indulgence and Fresh Escape. Rose, strawberry, vanilla ice cream, ocean and more, moulded in the shape of each scent. Order on WhatsApp.`,
+  };
   if (page === 'missing') return { path: null, title: `Page not found | ${BRAND}`, description: 'This page has moved or no longer exists.' };
   return {
     path: '/', title: `${BRAND} | Luxury car fragrances & air fresheners, South Africa`,
-    description: `Luxury car perfume and air fresheners from South Africa: six scents in 8 ml glass hanging diffusers. Christmas Gift Set ${formatPrice(setById('xmas').price)}. ${FREE}`,
+    description: `Luxury car perfume and air fresheners from South Africa: six scents in 8 ml glass hanging diffusers, plus sets, gifts and refills. ${FREE}`,
   };
 }
 

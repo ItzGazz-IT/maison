@@ -11,8 +11,6 @@ import Finder from './components/Finder.jsx';
 import Anatomy from './components/Anatomy.jsx';
 import Ambience from './components/Ambience.jsx';
 import SetsTeaser from './components/SetsTeaser.jsx';
-import ChristmasTrio from './components/ChristmasTrio.jsx';
-import ChristmasPopup from './components/ChristmasPopup.jsx';
 import Story from './components/Story.jsx';
 import Footer from './components/Footer.jsx';
 import ScrollBottle from './components/ScrollBottle.jsx';
@@ -21,6 +19,7 @@ import Shop from './pages/Shop.jsx';
 import ScentPage from './pages/ScentPage.jsx';
 import GiftPage from './pages/GiftPage.jsx';
 import CarePage from './pages/CarePage.jsx';
+import WaxAppealPage from './pages/WaxAppealPage.jsx';
 
 import { applyMeta } from './seo.js';
 import { href } from './router.js';
@@ -42,7 +41,6 @@ function Home() {
   return (
     <>
       <Hero />
-      <ChristmasTrio />
       <Collection />
       <Finder />
       <Anatomy />
@@ -58,6 +56,7 @@ function Page({ route }) {
   if (route.page === 'missing') return <NotFound />;
   if (route.page === 'gift') return <GiftPage />;
   if (route.page === 'care') return <CarePage />;
+  if (route.page === 'wax-appeal') return <WaxAppealPage />;
   return <Home />;
 }
 
@@ -91,7 +90,6 @@ export default function App() {
       <ScrollBottle />
       <Ambience />
       <BagDrawer />
-      <ChristmasPopup page={view} />
     </StoreProvider>
   );
 }

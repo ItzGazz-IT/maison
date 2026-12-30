@@ -2,13 +2,13 @@ import { useEffect, useState } from 'react';
 import { scrollToId } from './hooks/useSmoothScroll.js';
 
 /*
-  Real addresses, one per page, so search engines see every page:
+  Real addresses, one per page, so search engines see every page (and /wax-appeal/ for Wax Appeal by Heather):
     /                 home            /shop/, /shop/sets/   the shop (and a filter)
     /scent/noir/      a fragrance     /gift/, /care/        the gift set, the care guide
   /#finder is a section of the home page. Each page also has its own HTML file (scripts/prerender.mjs),
   so it loads directly and carries its own title, description and product data.
 */
-export const PAGES = ['shop', 'scent', 'gift', 'care'];
+export const PAGES = ['shop', 'scent', 'gift', 'care', 'wax-appeal'];
 
 export const href = {
   home: '/',
@@ -16,6 +16,7 @@ export const href = {
   scent: (id) => `/scent/${id}/`,
   gift: '/gift/',
   care: '/care/',
+  wax: '/wax-appeal/',
   section: (id) => `/#${id}`,
 };
 

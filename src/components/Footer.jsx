@@ -7,7 +7,7 @@ const COLS = [
   ['Shop', [['Everything', href.shop()], ['Sets & offers', href.shop('sets')], ['Gifts', href.shop('gifts')], ['Refills', href.shop('refills')]]],
   ['Fragrances', SCENTS.map((s) => [s.name, href.scent(s.id)])],
   ['Help', [['Care guide', href.care], ['Shipping', LINKS.shipping], ['Returns', LINKS.returns], ['Contact', LINKS.contact]]],
-  ['Brand', [['Our story', href.section('story')], ['The bottle', href.section('anatomy')], ['Find your scent', href.section('finder')], ['Account', LINKS.account]]],
+  ['Brand', [['Our story', href.section('story')], ['Wax Appeal by Heather', href.wax], ['The bottle', href.section('anatomy')], ['Find your scent', href.section('finder')], ['Account', LINKS.account]]],
 ];
 
 export default function Footer() {

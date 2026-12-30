@@ -1,5 +1,4 @@
 import Gift from '../components/Gift.jsx';
-import ChristmasTrio from '../components/ChristmasTrio.jsx';
 import Reveal from '../components/Reveal.jsx';
 import { CarKitTile, DiscoveryTile, NewCarTile } from '../components/Sets.jsx';
 import { href } from '../router.js';
@@ -8,7 +7,6 @@ import { href } from '../router.js';
 export default function GiftPage() {
   return (
     <div className="gift-page">
-      <ChristmasTrio id="christmas-gift" />
       <Gift />
       <section className="shop-block">
         <header className="wrap shop-block-head">

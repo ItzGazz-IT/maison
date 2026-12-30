@@ -10,7 +10,7 @@ const Icon = {
 };
 
 // [label, link, the page it belongs to]
-const MENU = [['Shop', '/shop/', 'shop'], ['Find yours', '/#finder'], ['Gifts', '/gift/', 'gift'], ['Care', '/care/', 'care'], ['Our story', '/#story']];
+const MENU = [['Shop', '/shop/', 'shop'], ['Find yours', '/#finder'], ['Gifts', '/gift/', 'gift'], ['Wax Appeal', '/wax-appeal/', 'wax-appeal'], ['Care', '/care/', 'care'], ['Our story', '/#story']];
 
 export default function Nav({ page }) {
   const { count, setBagOpen, flash } = useStore();

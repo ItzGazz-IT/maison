@@ -19,8 +19,9 @@ const dist = join(root, 'dist');
 
 // Load the site's own data and SEO text through Vite (it understands the JSON and asset imports).
 const vite = await createServer({ root, logLevel: 'error', server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { disabled: true } });
-const { SCENTS, SETS, PAIRS, DISCOVERY, FREE_DELIVERY, CONTACT, SOCIAL, formatPrice, formatRand, scentById, setById, variantFor, isPaused } = await vite.ssrLoadModule('/src/data/site.js');
+const { SCENTS, SETS, PAIRS, DISCOVERY, FREE_DELIVERY, CONTACT, SOCIAL, formatPrice, formatRand, scentById, setById, variantFor } = await vite.ssrLoadModule('/src/data/site.js');
 const { SITE, BRAND, TAGLINE, SHOP_FILTERS, metaFor } = await vite.ssrLoadModule('/src/seo.js');
+const { WAX, WAX_COLLECTIONS, WAX_COUNT, waxOrder } = await vite.ssrLoadModule('/src/data/wax.js');
 await vite.close();
 
 // Built images carry a hash in their name (scent-pierre-AbC123xy.webp): find each one's published address.
@@ -79,21 +80,8 @@ const scentList = (list) => ({
   '@type': 'ItemList', itemListElement: list.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`/scent/${s.id}/`), name: s.name })),
 });
 
-const XMAS_URL = 'https://shop.maisondor.co.za/products/christmas-gift-set';
-const xmasSet = setById('xmas');
-const XMAS_LD = xmasSet && {
-  '@type': 'Product', '@id': `${SITE}/#christmas-gift-set`, name: 'The Christmas Gift Set: two luxury car fragrances',
-  description: `${xmasSet.desc} Choose any two of the six Maison d’Or scents. Order by 15 December for courier delivery, or 23 December for East Rand hand delivery.`,
-  image: [abs(asset(xmasSet.img))], brand: { '@type': 'Brand', name: BRAND }, category: 'Car air fresheners',
-  offers: { ...offer(xmasSet.price, true, '/'), url: XMAS_URL },
-};
-const XMAS_HTML = xmasSet ? `<section id="christmas"><h2>The Christmas Gift Set: a car fragrance gift for anyone who drives</h2>
-<img src="${asset(xmasSet.img960)}" alt="The Maison d’Or Christmas Gift Set: two car fragrances, a black microfibre cloth and a handwritten note in a black gift box with gold ribbon" loading="lazy" />
-<p>${esc(xmasSet.desc)} Pick any two scents and write your message on the card. ${esc(formatPrice(xmasSet.price))}.</p>
-<p>Order by 15 December for courier delivery anywhere in South Africa, or by 23 December for hand delivery on the East Rand (${EAST_RAND.join(', ')}). <a href="${XMAS_URL}">Order the Christmas Gift Set</a>.</p></section>` : '';
-
 /* ---------- The words on each page ---------- */
-const NAV = `<nav aria-label="Main"><a href="/">Home</a><a href="/shop/">Shop</a><a href="/shop/fragrances/">Fragrances</a><a href="/shop/sets/">Sets</a><a href="/gift/">Gifts</a><a href="/shop/refills/">Refills</a><a href="/care/">Care guide</a><a href="/#finder">Find your scent</a><a href="/#story">Our story</a></nav>`;
+const NAV = `<nav aria-label="Main"><a href="/">Home</a><a href="/shop/">Shop</a><a href="/shop/fragrances/">Fragrances</a><a href="/shop/sets/">Sets</a><a href="/gift/">Gifts</a><a href="/shop/refills/">Refills</a><a href="/wax-appeal/">Wax Appeal by Heather</a><a href="/care/">Care guide</a><a href="/#finder">Find your scent</a><a href="/#story">Our story</a></nav>`;
 const FOOT = `<footer><p>${esc(BRAND)} · Luxury car fragrances from South Africa. ${esc(FREE)} Standard delivery R100, express R150.</p>
 <p>Fragrances: ${SCENTS.map((s) => `<a href="/scent/${s.id}/">${esc(s.name)}</a>`).join(' · ')}</p>
 <p><a href="https://shop.maisondor.co.za/pages/contact">Contact</a> · <a href="https://shop.maisondor.co.za/policies/shipping-policy">Shipping</a> · <a href="https://shop.maisondor.co.za/policies/refund-policy">Returns</a></p></footer>`;
@@ -103,7 +91,7 @@ const setCard = (x, link = '/shop/sets/') => `<li><a href="${link}"><img src="${
 <h3>${esc(x.name)}</h3><p>${esc(x.desc)} ${esc(formatPrice(x.price))}</p></li>`;
 const page = (body) => `<div class="pre">${NAV}${body}${FOOT}</div>`;
 
-const live = (ids) => ids.map(setById).filter((x) => x && x.live && !isPaused(x.id));
+const live = (ids) => ids.map(setById).filter((x) => x && x.live);
 const SECTIONS = {
   fragrances: (list = SCENTS) => `<h2>The fragrances</h2><ul>${list.map(scentCard).join('')}</ul>`,
   sets: () => `<h2>Sets and offers</h2><ul>${live(['duo', 'discovery', 'six', 'b2g1', 'carkit']).map((x) => setCard(x)).join('')}</ul>`,
@@ -118,11 +106,10 @@ const add = (route, extra) => ROUTES.push({ ...metaFor(route), ...extra });
 
 add({ page: 'home' }, {
   image: '/share.jpg', imageAlt: 'A Maison d’Or diffuser hanging from a car’s rear-view mirror at dusk', priority: '1.0',
-  ld: [ORG, WEBSITE, scentList(SCENTS), ...(XMAS_LD ? [XMAS_LD] : [])],
+  ld: [ORG, WEBSITE, scentList(SCENTS)],
   body: page(`<h1>A scent for the drive.</h1>
 <p>Luxury car fragrances, car perfume and car air fresheners from South Africa.</p>
 <p>Maison d’Or makes luxury fragrances for the car: six scents in 8 ml glass diffusers with a wooden cap and cord, made to hang from your rear-view mirror. Three for him, three for her, from ${esc(formatPrice(SCENTS[0].price))}. ${esc(FREE)}</p>
-${XMAS_HTML}
 ${SECTIONS.fragrances()}
 <h2>Find your scent</h2><p>Answer three questions about how you drive and we’ll point you to the fragrance for it.</p>
 <h2>The bottle</h2><p>Heavy, clear and refillable glass holding 8 ml of fragrance, a wooden cap that carries the scent, and a cord that loops over the mirror stem.</p>
@@ -172,11 +159,10 @@ add({ page: 'gift' }, {
   ld: [{
     '@type': 'Product', '@id': `${SITE}/gift/#product`, name: gift.name, description: gift.desc, image: [abs(asset(gift.img))],
     brand: { '@type': 'Brand', name: BRAND }, category: 'Car air fresheners', offers: offer(gift.price, variantFor('gift')?.available, '/gift/'),
-  }, crumbs(['Gifts', '/gift/']), ...(XMAS_LD ? [XMAS_LD] : [])],
+  }, crumbs(['Gifts', '/gift/'])],
   body: page(`<h1>Car fragrance gift sets</h1>
 <img src="${asset(gift.img960)}" alt="The Signature Gift Set: a diffuser in a gift box with gold ribbon and an ivory card" loading="eager" />
 <p>The ${esc(gift.name)}: ${esc(gift.desc)} Write your message and we print it on the card. ${esc(formatPrice(gift.price))}. ${esc(FREE)}</p>
-${XMAS_HTML}
 <h2>More to give</h2><ul>${live(['carkit', 'newcar', 'discovery']).map((x) => setCard(x)).join('')}</ul>`),
 });
 
@@ -196,6 +182,26 @@ add({ page: 'care' }, {
 <li><strong>Stronger or softer.</strong> Tip the bottle once to soak the cap when you want more scent. Leave it be for a softer cabin.</li>
 <li><strong>Keep away from children.</strong> Store refills upright, sealed and out of reach. Not for use on the skin.</li></ol>
 <p><a href="/shop/refills/">Shop refills</a></p>`),
+});
+
+add({ page: 'wax-appeal' }, {
+  image: asset(WAX.hero), imageAlt: 'Wax Appeal by Heather: a glowing wax burner with rose, heart, star and shell wax melts', priority: '0.8',
+  ld: [{
+    '@type': 'ItemList', name: 'Wax Appeal by Heather: signature fragrance catalogue',
+    itemListElement: WAX_COLLECTIONS.flatMap((c) => c.scents).map((s, i) => ({
+      '@type': 'ListItem', position: i + 1,
+      item: { '@type': 'Product', name: `${s.name} wax melts`, description: `${s.scent} scented wax melts, hand-poured and moulded as ${s.shape.toLowerCase()}.`, brand: { '@type': 'Brand', name: 'Wax Appeal by Heather' }, category: 'Wax melts', image: abs(asset(s.img)) },
+    })),
+  }, crumbs(['Wax Appeal by Heather', '/wax-appeal/'])],
+  body: page(`<p>A new addition to the house</p><h1>Wax Appeal by Heather</h1>
+<img src="${asset(WAX.hero960)}" alt="Heather’s ceramic wax burner glowing with a tealight, with rose, heart, star, shell and bow wax melts" loading="eager" />
+<p>Hand-poured scented wax melts in ${WAX_COUNT} signature scents and four collections. Each melt is moulded in the shape of its scent. ${esc(WAX.tagline)}</p>
+${WAX_COLLECTIONS.map((c) => `<h2>${esc(c.name)}</h2><p>${esc(c.line)}</p>
+<img src="${asset(c.img800)}" alt="${esc(c.name)} wax melts" loading="lazy" />
+<ul class="plain">${c.scents.map((s) => `<li><strong>${esc(s.name)}</strong>: ${esc(s.scent)}, shaped as ${esc(s.shape.toLowerCase())}</li>`).join('')}</ul>`).join('')}
+<h2>How to use wax melts</h2><ol><li>Place one or two melts in the dish of a wax melt burner.</li><li>Light a tealight beneath the dish; the scent fills the room within about fifteen minutes.</li><li>Let the wax set and warm it again another evening, until the scent fades.</li></ol>
+<p>Scented wax melts are not edible. For use in a suitable wax melt burner. Never leave a lit tealight unattended.</p>
+<p><a href="${waxOrder()}">Order Wax Appeal wax melts on WhatsApp</a></p>`),
 });
 
 /* ---------- Write the files ---------- */

@@ -595,7 +595,6 @@ h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-
 .news .btn::before { display: none; }
 .news .btn:hover { color: var(--gold); box-shadow: none; }
 
-
 /* the crest draws itself; the story types itself */
 .story-mark.draw svg path { stroke: currentColor; stroke-dasharray: 1; }
 .story-mark.draw svg g[stroke] path { stroke-dashoffset: calc(1 - var(--d1, 0)); }
@@ -1066,74 +1065,52 @@ a.set-photo { display: block; }
 .pre ul.plain { display: block; } .pre ul.plain li { margin: 6px 0; }
 .pre footer { margin-top: 64px; font-size: 14px; }
 
-/* =====================================================================
-   CHRISTMAS TRIO: pick three scents, watch them land on the festive stage
-   ===================================================================== */
-.xmas { position: relative; padding: clamp(90px, 11vw, 160px) 0; }
-.xmas::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(60% 50% at 30% 45%, rgba(201, 170, 112, .10), transparent 70%); }
-.xmas-in { display: grid; grid-template-columns: .95fr 1.05fr; gap: clamp(30px, 5vw, 80px); align-items: center; }
-.xmas-stage { position: relative; aspect-ratio: 1122 / 1010; overflow: hidden; border: 1px solid var(--line); background: #0a0908; box-shadow: 0 50px 90px -50px #000, 0 0 0 1px rgba(201, 170, 112, .08); --k: .5; }
-.xmas-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.xmas-layer { position: absolute; left: 0; top: 0; width: 1122px; height: 1010px; transform: scale(var(--k)); transform-origin: 0 0; pointer-events: none; }
-.xmas-card { position: absolute; left: 0; top: 0; transform-origin: 0 0; display: grid; align-content: center; justify-items: center; gap: 6px; padding: 10px 18px; text-align: center; }
-.xmas-msg { font-family: 'Allura', 'Cormorant Garamond', cursive; line-height: 1.05; color: #2a221c; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; text-shadow: 0 .5px 0 rgba(42, 34, 28, .25); }
-.xmas-msg span { animation: ink .7s ease-out both; }
-.xmas-from { font: italic 18px var(--serif); color: #5d4c3a; }
-.xmas-twinkle { position: absolute; inset: 0 0 55% 0; pointer-events: none; mix-blend-mode: screen;
-  background:
-    radial-gradient(3px 3px at 8% 12%, #fff6dd, transparent), radial-gradient(2px 2px at 88% 10%, #ffe9b8, transparent),
-    radial-gradient(2px 2px at 64% 6%, #fff, transparent), radial-gradient(3px 3px at 95% 40%, #ffe2a6, transparent);
-  animation: xmas-twinkle 3.2s ease-in-out infinite alternate; }
-@keyframes xmas-twinkle { 0% { opacity: .25; } 50% { opacity: 1; } 100% { opacity: .4; } }
-.xmas-copy .set-tag { font-size: 11px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
-.xmas-copy h2 { font-size: clamp(42px, 5vw, 76px); line-height: 1; margin: 14px 0 18px; }
-.xmas-copy .lede { color: var(--mute); max-width: 520px; }
-.xmas-form { margin-top: 22px; }
-.xmas-slot { display: grid; gap: 6px; }
-.xmas-form select {
-  height: 48px; padding: 0 42px 0 16px; background: transparent; border: 1px solid var(--line); border-left: 3px solid var(--accent, var(--gold));
-  color: var(--ivory); font-family: var(--serif); font-size: 20px; appearance: none; border-radius: 0; cursor: pointer; transition: border-color .3s;
-  background-image: linear-gradient(45deg, transparent 50%, var(--gold) 50%), linear-gradient(135deg, var(--gold) 50%, transparent 50%);
-  background-position: calc(100% - 22px) 21px, calc(100% - 17px) 21px; background-size: 5px 5px; background-repeat: no-repeat;
-}
-.xmas-form select:hover, .xmas-form select:focus { border-color: var(--gold); outline: none; }
-.xmas-form select option { color: var(--ivory); background: var(--char); }
-.xmas-dates { list-style: none; margin: 18px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); display: grid; gap: 7px; font-size: 14px; color: var(--mute); }
-.xmas-dates b { display: inline-block; min-width: 128px; color: var(--gold-hi); font-weight: 600; }
-@media (max-width: 899px) {
-  .xmas-in { grid-template-columns: 1fr; }
-  .xmas-stage { width: 100%; }
-}
-@media (prefers-reduced-motion: reduce) { .xmas-twinkle, .xmas-msg span { animation: none; } }
-.gift-page .xmas { padding-top: calc(var(--nav-h) + clamp(50px, 7vw, 100px)); }
-.gift-page .xmas + .gift { padding-top: clamp(60px, 8vw, 120px); }
 
 /* =====================================================================
-   CHRISTMAS LIGHTBOX
+   WAX APPEAL BY HEATHER: hand-poured wax melts, a new addition
    ===================================================================== */
-.xpop { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 20px;
-  background: rgba(5, 5, 6, .78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: fade-in .45s ease-out both; }
-.xpop-box { position: relative; width: min(920px, 100%); max-height: calc(100dvh - 40px); overflow: auto; display: grid; grid-template-columns: .9fr 1.1fr;
-  background: #0d0d0f; border: 1px solid rgba(201, 170, 112, .35); box-shadow: 0 60px 120px -40px #000, 0 0 80px -30px rgba(201, 170, 112, .35);
-  animation: xpop-in .7s cubic-bezier(.2, .8, .2, 1) both; }
-@keyframes xpop-in { from { opacity: 0; transform: translateY(26px) scale(.97); } }
-.xpop-img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 100%; }
-.xpop-copy { padding: clamp(26px, 3.6vw, 48px); display: grid; align-content: center; gap: 12px; }
-.xpop-copy .set-tag { font-size: 11px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
-.xpop-copy h2 { font-size: clamp(34px, 4vw, 54px); line-height: 1; }
-.xpop-copy p { color: var(--mute); }
-.xpop-price { font: 400 30px var(--serif); color: var(--gold-hi) !important; }
-.xpop-price span { font: 13px var(--sans, inherit); letter-spacing: .04em; color: var(--mute); margin-left: 8px; }
-.xpop .xmas-dates { margin-top: 4px; }
-.xpop-ctas { display: flex; gap: 22px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
-.xpop-x { position: absolute; top: 10px; right: 12px; z-index: 2; width: 40px; height: 40px; border-radius: 50%; font-size: 26px; line-height: 1;
-  color: var(--ivory); background: rgba(0, 0, 0, .55); border: 1px solid rgba(201, 170, 112, .4); cursor: pointer; transition: background .3s, transform .3s; }
-.xpop-x:hover, .xpop-x:focus-visible { background: rgba(201, 170, 112, .25); transform: rotate(90deg); }
-@media (max-width: 760px) {
-  .xpop { align-items: end; padding: 0; }
-  .xpop-box { grid-template-columns: 1fr; max-height: 92dvh; border-left: 0; border-right: 0; border-bottom: 0; }
-  .xpop-img { height: 38vh; min-height: 0; object-position: 50% 62%; }
-  .xpop-copy { padding: 22px 20px 28px; gap: 9px; }
-  .xpop .xmas-dates b { min-width: 70px; }
+.wax-hero { position: relative; min-height: min(100svh, 940px); display: flex; align-items: center; overflow: hidden; border-bottom: 1px solid var(--line); }
+.wax-hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% 55%; }
+.wax-hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,11,12,.95) 0%, rgba(11,11,12,.78) 36%, rgba(11,11,12,0) 66%), linear-gradient(0deg, rgba(11,11,12,.7), rgba(11,11,12,0) 30%); }
+.wax-hero-in { position: relative; padding-top: calc(var(--nav-h) + 56px); padding-bottom: 72px; }
+.wax-hero h1 { font-size: clamp(52px, 7.4vw, 116px); line-height: .92; letter-spacing: -.03em; font-weight: 300; margin-bottom: 24px; }
+.wax-hero h1 em { font-family: var(--serif); font-weight: 400; color: var(--gold-hi); letter-spacing: -.01em; }
+.wax-hero .lede { max-width: 40ch; }
+.wax-badge { display: block; width: clamp(96px, 9vw, 140px); height: auto; margin-bottom: 28px; border-radius: 50%; box-shadow: 0 0 0 1px var(--line-gold), 0 20px 50px -20px rgba(0,0,0,.8); }
+.wax-badge.sm { width: 96px; margin: 0 auto 26px; }
+.wax-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 30px; margin-top: 34px; }
+
+.wax-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; padding-top: clamp(50px, 6vw, 80px); padding-bottom: clamp(50px, 6vw, 80px); border-bottom: 1px solid var(--line); }
+.wax-facts b { display: block; font: 400 clamp(36px, 4vw, 54px)/1 var(--serif); color: var(--gold); margin-bottom: 8px; }
+.wax-facts span { color: var(--mute); font-size: 15px; letter-spacing: .04em; }
+
+.wax-col { padding: clamp(70px, 9vw, 130px) 0; border-bottom: 1px solid var(--line); }
+.wax-col-in { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(30px, 5vw, 80px); align-items: center; }
+.wax-col.flip .wax-col-img { order: 2; }
+.wax-col-img { overflow: hidden; border: 1px solid var(--line-gold); }
+.wax-col-img img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: transform 1.2s var(--ease); }
+.wax-col-img:hover img { transform: scale(1.04); }
+.wax-col-copy .lede { margin-top: 16px; }
+.wax-scents { margin-top: 30px; border-top: 1px solid var(--line-gold); }
+.wax-scents li { display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 18px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.wax-scents img { width: 64px; height: 64px; object-fit: contain; filter: drop-shadow(0 6px 10px rgba(0,0,0,.55)); }
+.wax-scents h3 { font-size: clamp(22px, 1.9vw, 28px); line-height: 1.1; }
+.wax-scents p { color: var(--mute); font-size: 14px; margin-top: 2px; }
+.wax-order { font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); padding: 12px 0 12px 12px; min-height: 44px; display: inline-flex; align-items: center; }
+.wax-order:hover { color: var(--gold-hi); }
+
+.wax-ritual { padding: clamp(70px, 9vw, 130px) 0; background: var(--ink); border-bottom: 1px solid var(--line); }
+.wax-safety { margin-top: clamp(36px, 4vw, 54px); color: var(--faint); font-size: 14px; max-width: 70ch; }
+.wax-close { padding: clamp(90px, 11vw, 160px) 0; text-align: center; }
+.wax-close h2 { max-width: 16ch; margin: 0 auto; }
+.wax-close .lede { margin: 20px auto 0; }
+
+@media (max-width: 899px) {
+  .wax-hero { min-height: auto; align-items: flex-end; }
+  .wax-hero-img { object-position: 70% 50%; }
+  .wax-hero-shade { background: linear-gradient(0deg, rgba(11,11,12,.97) 0%, rgba(11,11,12,.85) 45%, rgba(11,11,12,.2) 100%); }
+  .wax-hero-in { padding-top: calc(var(--nav-h) + 38vw); }
+  .wax-facts { grid-template-columns: 1fr; gap: 22px; }
+  .wax-col-in { grid-template-columns: 1fr; }
+  .wax-col.flip .wax-col-img { order: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .xpop, .xpop-box { animation: none; } }
