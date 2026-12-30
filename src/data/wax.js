@@ -2,7 +2,7 @@ import { CONTACT, variantFor } from './site.js';
 
 /*
   Wax Appeal by Heather: hand-poured wax melts, a new addition to the house.
-  Four collections from Heather's signature fragrance catalogue. Each melt is moulded in a shape that
+  Five collections (Summer is new) from Heather's signature fragrance catalogue. Each melt is moulded in a shape that
   matches its scent (roses for Rose Romance, stars for Lemon Stardust). Orders go through WhatsApp.
 */
 const img = (name) => new URL(`../assets/${name}.webp`, import.meta.url).href;
@@ -19,7 +19,7 @@ export const WAX = {
 
 /* The melts that float up through the opening, one of each collection's shapes. */
 export const WAX_FLOAT = ['rose-romance', 'cherry-kiss', 'lemon-stardust', 'strawberry-bliss', 'candy-clouds', 'ocean-escape',
-  'midnight-jasmine', 'bear-y-sweet', 'pure-elegance', 'blueberry-burst'].map((id) => img(`wax-melt-${id}`));
+  'midnight-jasmine', 'bear-y-sweet', 'pure-elegance', 'blueberry-burst', 'sunset-appeal', 'buzz-off'].map((id) => img(`wax-melt-${id}`));
 
 const RAW = [
   ['romance', 'The Romance Collection', 'Soft florals and a sweet kiss of cherry, for slow evenings in.', [
@@ -35,10 +35,14 @@ const RAW = [
   ['fresh', 'The Fresh Escape Collection', 'Sea air, clean linen and a sparkle of lemon.', [
     ['Ocean Escape', 'Ocean', 'Seashells'], ['Pure Elegance', 'White linen', 'Bows'],
     ['Lemon Stardust', 'Lemon', 'Stars']]],
+  ['summer', 'The Summer Collection', 'Refreshing fragrances inspired by warm summer evenings and outdoor living.', [
+    ['Buzz Off', 'Citronella', 'Bees'], ['Summer Nights', 'Citronella & vanilla', 'Moons'],
+    ['The Garden Affair', 'Citronella & lemongrass', 'Leaves'], ['Sunset Appeal', 'Citronella & eucalyptus', 'Suns'],
+    ['Patio Bliss', 'Citronella & lavender', 'Daisies']], true],
 ];
 
-export const WAX_COLLECTIONS = RAW.map(([id, name, line, scents]) => ({
-  id, name, line,
+export const WAX_COLLECTIONS = RAW.map(([id, name, line, scents, isNew = false]) => ({
+  id, name, line, isNew,
   img: img(`wax-col-${id}`), img800: img(`wax-col-${id}-800`),
   scents: scents.map(([n, scent, shape]) => ({ id: slug(n), name: n, scent, shape, img: img(`wax-melt-${slug(n)}`) })),
 }));
@@ -82,3 +86,6 @@ export const waxBagItem = (set, picks, assorted) => {
     note: `Wax Appeal · ${set.name}: ${melts}`,
   };
 };
+
+/* The newest collection, featured on its own band. */
+export const WAX_SUMMER = WAX_COLLECTIONS.find((c) => c.id === 'summer');

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Reveal from '../components/Reveal.jsx';
 import { useInView } from '../hooks/useInView.js';
 import { prefersReducedMotion, scrollToId } from '../hooks/useSmoothScroll.js';
-import { WAX, WAX_BURNER_NOTE, WAX_COLLECTIONS, WAX_COUNT, WAX_FLOAT, WAX_GIFTS, WAX_SCENTS, waxBagItem, waxOrder, waxSetOrder } from '../data/wax.js';
+import { WAX, WAX_BURNER_NOTE, WAX_COLLECTIONS, WAX_COUNT, WAX_FLOAT, WAX_GIFTS, WAX_SCENTS, WAX_SUMMER, waxBagItem, waxOrder, waxSetOrder } from '../data/wax.js';
 import { useStore } from '../store.jsx';
 import { formatRand } from '../data/site.js';
 
@@ -55,7 +55,7 @@ function WaxHero() {
         <img className="wax-badge" src={WAX.logo} alt="Wax Appeal by Heather, hand-poured wax melts" width="140" height="140" />
         <p className="eyebrow">A new addition to the house</p>
         <h1><span className="wax-line">Wax Appeal</span><br /><em className="wax-line d2">by Heather.</em></h1>
-        <p className="lede wax-rise">Hand-poured wax melts in {WAX_COUNT} signature scents and four collections. Each one is moulded in the shape of its scent: roses, berries, little clouds and stars.</p>
+        <p className="lede wax-rise">Hand-poured wax melts in {WAX_COUNT} signature scents and {WAX_COLLECTIONS.length} collections. Each one is moulded in the shape of its scent: roses, berries, little clouds, stars, and now bees and suns for summer.</p>
         <div className="wax-ctas wax-rise d2">
           <a className="btn" href="#gifts">Shop the gift sets</a>
           <a className="text-link light" href="#build">Build your own set</a>
@@ -185,6 +185,12 @@ export default function WaxAppealPage() {
     for (const sc of WAX_SCENTS) { const n = Math.min(picks[sc.id] || 0, room); if (n) { p[sc.id] = n; room -= n; } }
     setPicks(p);
   };
+  /* Summer set: The Scent Affair (6 melts) with one of each summer scent, the sixth is theirs to choose. */
+  const summerSet = () => {
+    setSetId('the-scent-affair'); setAssorted(false); setTouched(true);
+    setPicks(Object.fromEntries(WAX_SUMMER.scents.map((s) => [s.id, 1])));
+    scrollToId('build');
+  };
   const pickSet = (id) => { chooseSet(id); setTouched(true); scrollToId('build'); };
   const addScent = (id) => {
     setTouched(true); setAssorted(false);
@@ -199,7 +205,7 @@ export default function WaxAppealPage() {
 
       <section className="wax-facts wrap" aria-label="At a glance">
         <Reveal><Count to={WAX_COUNT} /><span>signature scents</span></Reveal>
-        <Reveal delay={80}><Count to={4} /><span>collections</span></Reveal>
+        <Reveal delay={80}><Count to={WAX_COLLECTIONS.length} /><span>collections</span></Reveal>
         <Reveal delay={160}><b>By hand</b><span>poured in small batches by Heather</span></Reveal>
       </section>
 
@@ -235,6 +241,32 @@ export default function WaxAppealPage() {
         </div>
       </section>
 
+      <section className="wax-summer" aria-labelledby="summer-h">
+        <div className="wax-summer-bg" aria-hidden="true"><img src={WAX_SUMMER.img} alt="" loading="lazy" /></div>
+        <div className="wax-summer-sun" aria-hidden="true" />
+        <div className="wrap wax-summer-in">
+          <div className="wax-summer-copy">
+            <Reveal as="p" className="eyebrow">Just poured <span className="wax-new">New</span></Reveal>
+            <Reveal as="h2" id="summer-h" delay={60}>The Summer <em>Collection</em></Reveal>
+            <Reveal as="p" delay={120} className="lede">{WAX_SUMMER.line} Five citronella blends for long evenings on the stoep, with the mozzies kept at bay.</Reveal>
+            <Reveal delay={180} className="wax-summer-cta">
+              <button type="button" className="btn" onClick={summerSet}>Build a summer set · R140</button>
+              <a className="text-link light" href="#wax-summer">Meet the five scents</a>
+            </Reveal>
+            <Reveal as="p" delay={220} className="wax-summer-small">One of each summer scent in The Scent Affair, with a burner and tealights. You choose the sixth melt.</Reveal>
+          </div>
+          <ul className="wax-summer-melts">
+            {WAX_SUMMER.scents.map((s, k) => (
+              <Reveal as="li" key={s.id} delay={120 + k * 90}>
+                <img src={s.img} alt="" width="120" height="120" loading="lazy" style={{ animationDelay: `${-k * 1.1}s` }} />
+                <b className="serif">{s.name}</b>
+                <span>{s.scent}</span>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <div id="collections">
         {WAX_COLLECTIONS.map((c, i) => (
           <section key={c.id} className={`wax-col ${i % 2 ? 'flip' : ''}`} id={`wax-${c.id}`}>
@@ -244,7 +276,7 @@ export default function WaxAppealPage() {
                   alt={`${c.name}: ${c.scents.map((s) => s.shape.toLowerCase()).join(', ')} wax melts`} loading="lazy" />
               </Reveal>
               <div className="wax-col-copy">
-                <Reveal as="p" className="eyebrow">Collection {String(i + 1).padStart(2, '0')}</Reveal>
+                <Reveal as="p" className="eyebrow">Collection {String(i + 1).padStart(2, '0')}{c.isNew && <span className="wax-new">New</span>}</Reveal>
                 <Reveal as="h2" delay={60}>{c.name.replace(' Collection', '')} <em>Collection</em></Reveal>
                 <Reveal as="p" delay={120} className="lede">{c.line}</Reveal>
                 <ul className="wax-scents">

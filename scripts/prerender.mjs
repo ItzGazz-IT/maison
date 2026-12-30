@@ -199,7 +199,7 @@ add({ page: 'wax-appeal' }, {
   })), crumbs(['Wax Appeal by Heather', '/wax-appeal/'])],
   body: page(`<p>A new addition to the house</p><h1>Wax Appeal by Heather</h1>
 <img src="${asset(WAX.hero960)}" alt="Heather’s ceramic wax burner glowing with a tealight, with rose, heart, star, shell and bow wax melts" loading="eager" />
-<p>Hand-poured scented wax melts in ${WAX_COUNT} signature scents and four collections. Each melt is moulded in the shape of its scent. ${esc(WAX.tagline)}</p>
+<p>Hand-poured scented wax melts in ${WAX_COUNT} signature scents and ${WAX_COLLECTIONS.length} collections, including the new citronella Summer Collection. Each melt is moulded in the shape of its scent. ${esc(WAX.tagline)}</p>
 <h2>The Gift Collection</h2><ul>${WAX_GIFTS.map((g) => `<li><img src="${asset(g.img800)}" alt="${esc(g.name)}: ${esc(g.includes.join(', ').toLowerCase())}" loading="lazy" /><h3>${esc(g.name)}: R${g.price}</h3><p>${esc(g.line)} Includes: ${esc(g.includes.join(', '))}.</p></li>`).join('')}</ul><p>${esc(WAX_BURNER_NOTE)}</p>
 ${WAX_COLLECTIONS.map((c) => `<h2>${esc(c.name)}</h2><p>${esc(c.line)}</p>
 <img src="${asset(c.img800)}" alt="${esc(c.name)} wax melts" loading="lazy" />
