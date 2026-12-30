@@ -1184,7 +1184,7 @@ video.wax-hero-img { object-position: 72% 28%; transform: translate3d(calc(var(-
 .wax-gift-body ul li { font-size: 14px; color: var(--ivory); padding-left: 16px; position: relative; }
 .wax-gift-body ul li::before { content: ''; position: absolute; left: 0; top: .62em; width: 6px; height: 1px; background: var(--gold); }
 .wax-gift-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; }
-.wax-price { font: 400 30px/1 var(--serif); color: var(--gold-hi); }
+.wax-price { font: 400 30px/1 var(--serif); color: var(--gold-hi); font-variant-numeric: lining-nums; }
 .wax-note { margin-top: 26px; color: var(--faint); font-size: 14px; }
 @media (max-width: 1100px) { .wax-gift-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .wax-gift-grid { grid-template-columns: 1fr; } }
