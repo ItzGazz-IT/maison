@@ -1290,3 +1290,5 @@ video.wax-hero-img { object-position: 72% 28%; transform: translate3d(calc(var(-
   transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
 .wax-six:hover, .wax-six:focus-visible { transform: translateY(-2px); box-shadow: 0 10px 22px -10px rgba(201,170,112,.7); }
 .wax-summer-melts .wax-six { display: inline-block; margin-top: 10px; }
+
+.wax-build-col.is-new { padding: 14px; margin: -14px -14px 0; border: 1px solid rgba(240,134,82,.35); background: linear-gradient(135deg, rgba(240,134,82,.08), transparent 60%); }

@@ -112,9 +112,9 @@ function Builder({ set, setSet, picks, setPicks, assorted, setAssorted }) {
 
         <div className="wax-build-main">
           <div className="wax-build-grid">
-            {WAX_COLLECTIONS.map((c) => (
-              <div key={c.id} className="wax-build-col">
-                <p className="eyebrow">{c.name.replace('The ', '').replace(' Collection', '')}</p>
+            {[...WAX_COLLECTIONS].sort((a, b) => b.isNew - a.isNew).map((c) => (
+              <div key={c.id} className={`wax-build-col ${c.isNew ? 'is-new' : ''}`}>
+                <p className="eyebrow">{c.name.replace('The ', '').replace(' Collection', '')}{c.isNew && <span className="wax-new">New</span>}</p>
                 <ul>
                   {c.scents.map((sc) => {
                     const n = picks[sc.id] || 0;
@@ -189,10 +189,10 @@ export default function WaxAppealPage() {
     for (const sc of WAX_SCENTS) { const n = Math.min(picks[sc.id] || 0, room); if (n) { p[sc.id] = n; room -= n; } }
     setPicks(p);
   };
-  /* Summer set: The Scent Affair (6 melts) with one of each summer scent, the sixth is theirs to choose. */
+  /* Summer set: The Scent Affair (6 melts), all summer: one of each citronella blend plus a second Buzz Off. Ready to add. */
   const summerSet = () => {
     setSetId('the-scent-affair'); setAssorted(false); setTouched(true);
-    setPicks(Object.fromEntries(WAX_SUMMER.scents.map((s) => [s.id, 1])));
+    setPicks({ ...Object.fromEntries(WAX_SUMMER.scents.map((s) => [s.id, 1])), [WAX_SUMMER.scents[0].id]: 2 });
     scrollToId('build');
   };
   const pickSet = (id) => { chooseSet(id); setTouched(true); scrollToId('build'); };
@@ -257,7 +257,7 @@ export default function WaxAppealPage() {
               <button type="button" className="btn" onClick={summerSet}>Build a summer set · R140</button>
               <a className="text-link light" href="#wax-summer">Or buy any scent, 6 for R{REFILL.price}</a>
             </Reveal>
-            <Reveal as="p" delay={220} className="wax-summer-small">One of each summer scent in The Scent Affair, with a burner and tealights. You choose the sixth melt.</Reveal>
+            <Reveal as="p" delay={220} className="wax-summer-small">The Scent Affair, all summer: a burner, tealights and six citronella melts (one of each, plus an extra Buzz Off). Swap any you like before adding it to the bag.</Reveal>
           </div>
           <ul className="wax-summer-melts">
             {WAX_SUMMER.scents.map((s, k) => (
